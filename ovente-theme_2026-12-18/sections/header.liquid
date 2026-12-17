@@ -1,0 +1,143 @@
+{%- assign logo_src = 'ovente-logo.webp' | asset_url -%}
+
+<header class="ov-header" data-header data-section-id="{{ section.id }}">
+  <div class="ov-header__inner">
+    <button type="button" class="ov-iconbtn ov-burger" data-drawer-toggle aria-expanded="false" aria-label="Toggle menu">
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <a class="ov-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if logo_src != blank -%}
+        <img src="{{ logo_src }}" alt="{{ shop.name | escape }}" width="230" height="30">
+      {%- else -%}
+        <span class="ov-header__logo-text">{{ shop.name | upcase }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="ov-nav" aria-label="Main">
+      <ul class="ov-nav__list">
+        {%- for block in section.blocks -%}
+          <li class="ov-nav__item" style="--accent: {{ block.settings.accent | default: '#A62A2B' }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.groups != blank -%}
+              <button type="button" class="ov-nav__link" data-mega="{{ block.id }}" aria-expanded="false" aria-controls="mega-{{ block.id }}">
+                {{ block.settings.label }}
+              </button>
+            {%- else -%}
+              <a class="ov-nav__link" href="{{ block.settings.url | default: '/collections/all' }}">{{ block.settings.label }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="ov-header__tools">
+      <form class="ov-search" action="{{ routes.search_url }}" method="get" role="search">
+        {% render 'icon', name: 'search' %}
+        <input type="search" name="q" placeholder="{{ 'general.search_placeholder' | t }}" aria-label="Search">
+      </form>
+      <button type="button" class="ov-iconbtn" aria-label="Wishlist">
+        {% render 'icon', name: 'heart' %}<span class="ov-count" data-wish-count data-zero="true">0</span>
+      </button>
+      <a href="{{ routes.cart_url }}" class="ov-iconbtn" aria-label="Cart, {{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }}">
+        {% render 'icon', name: 'cart' %}<span class="ov-count" data-cart-count data-zero="{% if cart.item_count == 0 %}true{% else %}false{% endif %}">{{ cart.item_count }}</span>
+      </a>
+      <button type="button" class="ov-iconbtn ov-modebtn ov-modebtn--header" data-mode-toggle aria-label="Toggle light / dark mode">{% render 'icon', name: 'sun' %}{% render 'icon', name: 'moon' %}</button>
+    </div>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.groups != blank -%}
+      <div class="ov-mega" id="mega-{{ block.id }}" data-mega-panel="{{ block.id }}" style="--accent: {{ block.settings.accent | default: '#A62A2B' }}">
+        <div class="ov-mega__inner">
+          <div class="ov-mega__grid">
+            {% render 'nav-groups', groups: block.settings.groups %}
+          </div>
+        </div>
+        <div class="ov-mega__foot">
+          <button type="button" class="ov-mega__close" data-mega-close aria-label="Collapse menu">
+            <span>Close</span>{% render 'icon', name: 'close' %}
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</header>
+
+<div class="ov-drawer" data-drawer>
+  <div class="ov-drawer__scrim" data-drawer-close></div>
+  <div class="ov-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="ov-drawer__top">
+      <span class="ov-drawer__title">Menu</span>
+      <button type="button" class="ov-iconbtn ov-modebtn ov-modebtn--drawer" data-mode-toggle aria-label="Toggle light / dark mode">{% render 'icon', name: 'sun' %}{% render 'icon', name: 'moon' %}</button>
+      <button type="button" class="ov-iconbtn" data-drawer-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul class="ov-drawer__list">
+        {%- for block in section.blocks -%}
+          <li class="ov-drawer__item" style="--accent: {{ block.settings.accent | default: '#A62A2B' }}">
+            {%- if block.settings.groups != blank -%}
+              <button type="button" class="ov-drawer__parent" data-acc aria-expanded="false">
+                {{ block.settings.label }}{% render 'icon', name: 'chevron-down' %}
+              </button>
+              <div class="ov-drawer__sub">
+                {% render 'nav-groups', groups: block.settings.groups, acc: true %}
+              </div>
+            {%- else -%}
+              <a class="ov-drawer__parent" href="{{ block.settings.url | default: '/collections/all' }}">{{ block.settings.label }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <form class="ov-search ov-search--drawer" action="{{ routes.search_url }}" method="get" role="search">
+      {% render 'icon', name: 'search' %}
+      <input type="search" name="q" placeholder="{{ 'general.search_placeholder' | t }}" aria-label="Search">
+    </form>
+  </div>
+</div>
+
+<script>
+  /* Floating header (CSS in theme.css): clear over a top hero/banner, solid once the page is scrolled. */
+  (function () {
+    var h = document.querySelector('[data-header]');
+    if (!h) return;
+    function f() { h.classList.toggle('is-scrolled', window.scrollY > 8); }
+    f(); window.addEventListener('scroll', f, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Menu item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Menu item" },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Link",
+          "default": "/collections/all",
+          "info": "Used when there are no dropdown groups below."
+        },
+        {
+          "type": "color",
+          "id": "accent",
+          "label": "Accent colour",
+          "default": "#A62A2B",
+          "info": "Drawn as a line across the top of this item's dropdown."
+        },
+        {
+          "type": "textarea",
+          "id": "groups",
+          "label": "Dropdown groups",
+          "info": "Leave empty for a plain link. One per line. A column heading is 'Heading|/url'; an item under it starts with '- '."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

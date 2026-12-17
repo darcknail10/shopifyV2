@@ -1,0 +1,43 @@
+{%- comment -%}
+  Prontofill_banner2: the "Meet PRONTOFILL" clip on a red band. Plays once the first time half of it is on screen,
+  then stays frozen on its last frame. The clip has its text baked in; phones show a taller kettle crop, so the same
+  text is shown as real text above it there (and kept for screen readers on desktop).
+{%- endcomment -%}
+<section class="ov-pf2" style="--pf2-bg: {{ section.settings.bg }};" aria-labelledby="pf2-{{ section.id }}">
+  <div class="ov-pf2__inner">
+    <div class="ov-pf2__text">
+      <h2 id="pf2-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="ov-pf2__media">
+      <video src="{{ section.settings.video | asset_url }}" poster="{{ section.settings.video | replace: '.mp4', '.webp' | asset_url }}" width="2560" height="598" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true" data-pf2-video></video>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var v = document.querySelector('#shopify-section-{{ section.id }} [data-pf2-video]');
+    if (!v) return;
+    /* no loop: when the clip ends the browser keeps showing its last frame, paused */
+    if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); /* play once only */
+      v.play().catch(function () {});
+    }, { threshold: 0.5 });
+    io.observe(v);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Prontofill_banner2",
+  "settings": [
+    { "type": "text", "id": "video", "label": "Video file (theme asset)", "default": "prontofill-banner2.mp4", "info": "Wide clip (e.g. 2560x598). A .webp with the same name is used as the still before it plays. Plays once when scrolled into view, then holds the last frame." },
+    { "type": "color", "id": "bg", "label": "Background color", "default": "#B42D33" },
+    { "type": "text", "id": "heading", "label": "Heading (shown as text on phones)", "default": "Meet PRONTOFILL®" },
+    { "type": "text", "id": "text", "label": "Text (shown on phones)", "default": "Fill with the lid on. That's the <strong>Prontofill®</strong> difference." }
+  ],
+  "presets": [{ "name": "Prontofill_banner2" }]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "kitchen": {
+          "type": "item",
+          "settings": {
+            "label": "Kitchen",
+            "url": "/collections/all",
+            "accent": "#a62a2b",
+            "groups": "Electric Kettles|/collections/all/kettles\n- Glass Kettles|/collections/all/glass-kettles\n- Stainless Steel Kettles|/collections/all/stainless-steel-kettles\n- BPA-Free Plastic Kettles|/collections/all/bpa-free-kettles\n- Prontofill®|/collections/all/prontofill\nCoffee & Tea|/collections/all/coffee\n- Coffee, Espresso & French Press|/collections/all/coffee-makers\n- Grinders & Frothers|/collections/all/grinders-frothers\n- Teapots|/collections/all/teapots\nCooking|/collections/all/cooking\n- Burners|/collections/all/burners\n- Fryers|/collections/all/fryers\n- Grills|/collections/all/grills\n- Bakeware & Roasting|/collections/all/bakeware\n- Slow Cookers, Toasters & Steamers|/collections/slow-cookers-steamers\n- Electric Skillets & Griddles|/collections/all/electric-skillets\n- Food Processors|/collections/all/food-processors\n- Pasta Makers|/collections/all/pasta-makers\nBlend & Mix|/collections/all/blend-mix\n- Countertop Blenders|/collections/all/countertop-blenders\n- Juicers|/collections/all/juicers\n- Handblenders|/collections/all/hand-blenders\n- Mixers|/collections/all/mixers\n- Frozen Treat & Party Makers|/collections/all/frozen-treat\nServeware|/collections/all/serveware\n- Chocolate Fountains|/collections/all/chocolate-fountains\n- Pitchers & Flasks|/collections/all/pitcher-flask\n- Gravy Boats & Food Warmers|/collections/gravy-boats-food-warmers\n- Dinnerware & Utensils|/collections/all/dinnerware"
+          }
+        },
+        "home": {
+          "type": "item",
+          "settings": {
+            "label": "Home",
+            "url": "/collections/all/home",
+            "accent": "#498c41",
+            "groups": "Home|/collections/all/home\n- Vacuums|/collections/all/vacuums\n- Steam Mops|/collections/all/steam-mops\n- Fans|/collections/all/fans\n- Humidifiers|/collections/all/heaters-humidifiers"
+          }
+        },
+        "beauty": {
+          "type": "item",
+          "settings": {
+            "label": "Beauty",
+            "url": "/collections/all/mirrors",
+            "accent": "#ebc294",
+            "groups": "Beauty|/collections/all/mirrors\n- Tabletop Mirrors|/collections/all/tabletop-mirrors\n- Wall-Mounted Mirrors|/collections/all/wall-mounted-mirrors"
+          }
+        },
+        "prontofill": {
+          "type": "item",
+          "settings": {
+            "label": "ProntoFill®",
+            "url": "/pages/prontofill",
+            "accent": "#a62a2b",
+            "groups": ""
+          }
+        },
+        "all": {
+          "type": "item",
+          "settings": {
+            "label": "Parts & Accessories",
+            "url": "/pages/parts-accessories",
+            "accent": "#d4af37",
+            "groups": "Kitchen Parts\n- Electric Kettle|/collections/all/parts-electric-kettle\n- Coffee Grinder|/collections/all/parts-coffee-grinder\n- Coffee Press|/collections/all/parts-coffee-press\n- Deep Fryer|/collections/all/parts-deep-fryer\n- Blender - Hand|/collections/all/parts-hand-blender\n- Pasta Maker|/collections/all/parts-pasta-maker\n- Slow Cooker|/collections/all/parts-slow-cooker\n- Vacuum Sealer|/collections/all/parts-vacuum-sealer\nHome Parts\n- Vacuum|/collections/all/parts-vacuum\n- Steam Mop|/collections/all/parts-steam-mop\n- Fans|/collections/all/parts-fans\n- Humidifier|/collections/all/parts-humidifier"
+          }
+        }
+      },
+      "block_order": [
+        "kitchen",
+        "home",
+        "beauty",
+        "all",
+        "prontofill"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

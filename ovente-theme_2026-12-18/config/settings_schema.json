@@ -1,0 +1,102 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Ovente Liquid",
+    "theme_version": "0.1.0",
+    "theme_author": "Ovente",
+    "theme_documentation_url": "https://www.ovente.com",
+    "theme_support_url": "https://www.ovente.com"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "logo_url",
+        "label": "Fallback logo URL",
+        "default": "https://ovente-landing-page-v5.ai.studio/ovente-logo.png",
+        "info": "Used when no logo image is selected above. Demo default points at the headless site."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "select",
+        "id": "color_mode",
+        "label": "Color mode",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "dark",
+            "label": "Dark"
+          }
+        ],
+        "default": "light"
+      }
+    ]
+  },
+  {
+    "name": "Product modal",
+    "settings": [
+      {
+        "type": "text",
+        "id": "trust_1",
+        "label": "Trust badge 1",
+        "default": "Free shipping over $35"
+      },
+      {
+        "type": "url",
+        "id": "manual_url",
+        "label": "Manual tab link"
+      },
+      {
+        "type": "url",
+        "id": "warranty_url",
+        "label": "Warranty tab link"
+      },
+      {
+        "type": "url",
+        "id": "support_url",
+        "label": "Support tab link"
+      },
+      {
+        "type": "textarea",
+        "id": "swatch_colors",
+        "label": "Finish swatch colors",
+        "info": "One per line, Name:#HEX (or Name:linear-gradient(...) for metal finishes). Shades follow the OVENTE Pantone color chart. Paints the finish dots in the product modal and on product cards. A finish like Silver 20oz uses the longest name it contains (Silver). A line with a variant SKU (e.g. CM412LBL:#14B8A6) overrides that one variant.",
+        "default": "Black:#000000\nWhite:#F4F9FF\nCream:#ECE5D3\nBeige:#ECE5D3\nRed:#AB0F36\nGreen:#698E5B\nPink:#DFAE9D\nBlue:#8C9DAD\nPurple:#827297\nSilver:linear-gradient(135deg,#ECECEC 0%,#A8A8A8 42%,#DADADA 58%,#8C8C8C 100%)\nStainless:linear-gradient(135deg,#ECECEC 0%,#A8A8A8 42%,#DADADA 58%,#8C8C8C 100%)\nStainless Steel:linear-gradient(135deg,#ECECEC 0%,#A8A8A8 42%,#DADADA 58%,#8C8C8C 100%)\nBrushed:linear-gradient(135deg,#ECECEC 0%,#A8A8A8 42%,#DADADA 58%,#8C8C8C 100%)\nMatte Black:#1C1C1C\nPolished Chrome:linear-gradient(135deg,#FAFAFA 0%,#B9BCC0 45%,#ECEDEF 60%,#9EA2A7 100%)\nNickel Brushed:#A8A49A\nOrange:#D9895B\nYellow:#E2C96B\nCopper:#B87351\nPolished Copper:#C47F58\nAntique Bronze:#6E4E36\nAntique Brass:#9C7F4A\nOil Rubbed Bronze:#3E2E25\nMaroon:#6E1A2B\nBrown:#7A5A45\nTurquoise:#6FA8A3\nTeal:#4F8A85\nCM412LBL:#4F8A85\nFuchsia:#B5698F\nGray:#8A8D91\nGrey:#8A8D91\nSlate Grey:#5B6470"
+      }
+    ]
+  },
+  {
+    "name": "Chat",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shows the Zendesk chat button in the bottom-right corner of every page."
+      },
+      {
+        "type": "text",
+        "id": "zendesk_key",
+        "label": "Zendesk widget key",
+        "default": "1aad31f9-f004-42a0-8974-42de5865a166",
+        "info": "In Zendesk Admin Center go to Channels → Messaging (or Web Widget) → your widget → Installation, and copy the value after key= in the snippet. Leave blank to hide the chat."
+      }
+    ]
+  }
+]

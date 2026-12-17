@@ -1,0 +1,1412 @@
+/* Ovente Liquid theme — dark storefront, cream header/footer */
+:root {
+  --bg: #000;
+  --bg-section: #0E0E11;
+  --card: #121216;
+  --muted: #A1A1AA;
+  --fg: #fff;
+  --primary: #A62A2B;
+  --primary-grad: linear-gradient(135deg, #9E2A2B, #8D2425);
+  --primary-grad-hover: linear-gradient(135deg, #A82E2F, #962627);
+  --border: rgba(255,255,255,.1);
+  --border-soft: rgba(255,255,255,.05);
+  --cream: #FAF6EF;
+  --cream-text: #111827;
+  /* header, mega menu and mobile drawer: follow the page mode (dark here, cream in light mode) */
+  --hdr-bg: #0D0D12; --hdr-ink: #fff; --hdr-ink-soft: rgba(255,255,255,.72); --hdr-ink-mid: rgba(255,255,255,.78);
+  --hdr-line: rgba(255,255,255,.12); --hdr-line-soft: rgba(255,255,255,.1); --hdr-fill: rgba(255,255,255,.07); --hdr-logo-filter: none;
+  --footer-text: #4B5563;
+  --m-bg: #0C0D0E;
+  --m-card: #16171B;
+  --m-sub: #1C1D24;
+  --m-pill: #22232A;
+  --m-thumb: #15161B;
+  --m-border: rgba(255,255,255,.08);
+  --hover: rgba(255,255,255,.1);
+  --border-strong: rgba(255,255,255,.25);
+  --inverse: #000;
+  --media-bg: #111;
+  --good: #4ADE80;
+  --m-close-hover: #2d2e37;
+  --star: #FBBF24;
+  --wish: #F87171;
+  --font: "Avenir Next","Avenir Next Pro",AvenirNext,Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --header-h: 72px;
+  --gutter: 20px;
+}
+@media (min-width: 1024px) { :root { --gutter: 52px; } }
+
+/* Light mode (default). Set Theme settings > Colors > Color mode to Dark for the original dark look. */
+html[data-mode="light"] {
+  --hdr-bg: #FAF6EF; --hdr-ink: #111827; --hdr-ink-soft: rgba(17,24,39,.72); --hdr-ink-mid: rgba(17,24,39,.78);
+  --hdr-line: rgba(0,0,0,.1); --hdr-line-soft: rgba(0,0,0,.08); --hdr-fill: rgba(0,0,0,.05); --hdr-logo-filter: brightness(0);
+  --bg: #FFFFFF;
+  --bg-section: #F6F3EE;
+  --card: #FFFFFF;
+  --muted: #5B6270;
+  --fg: #111827;
+  --border: rgba(17,24,39,.12);
+  --border-soft: rgba(17,24,39,.07);
+  --m-bg: #FFFFFF;
+  --m-card: #F6F3EE;
+  --m-sub: #EDE8E0;
+  --m-pill: #E8E3DA;
+  --m-thumb: #FFFFFF;
+  --m-border: rgba(17,24,39,.1);
+  --hover: rgba(17,24,39,.06);
+  --border-strong: rgba(17,24,39,.25);
+  --inverse: #FFFFFF;
+  --media-bg: #EDE8E0;
+  --good: #15803D;
+  --m-close-hover: #DDD7CC;
+  --star: #B45309;
+  --wish: #DC2626;
+}
+html[data-mode="light"] .ov-card { box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+html[data-mode="light"] .ov-mv__card::before { background: radial-gradient(circle at 20% 20%, rgba(166,42,43,.08), transparent 55%); }
+html[data-mode="light"] .ov-modal__panel { box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+
+*,*::before,*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, video, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+h1,h2,h3,h4,p,ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; color: #000; padding: 8px 12px; z-index: 1000; }
+.skip-link:focus { left: 8px; top: 8px; }
+.ov-icon { width: 20px; height: 20px; flex: none; }
+.ov-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+.ov-container { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Buttons */
+.ov-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary-grad); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 10px 24px; border-radius: 4px; transition: filter .2s, background .2s; }
+.ov-btn:hover { background: var(--primary-grad-hover); }
+/* Vacuums + Fans tiles: green button, same green as Home & Living in the main menu (#498c41) */
+.ov-cat .ov-btn[href$="/vacuums"], .ov-cat .ov-btn[href$="/fans"] { background: #498c41; }
+.ov-cat .ov-btn[href$="/vacuums"]:hover, .ov-cat .ov-btn[href$="/fans"]:hover { background: #3b7534; }
+/* Mirrors tile: beige line + button, same beige as Beauty in the main menu (#ebc294); dark text for contrast */
+.ov-cat .ov-btn[href$="/mirrors"] { background: #ebc294; color: #111827; }
+.ov-cat .ov-btn[href$="/mirrors"]:hover { background: #dfb07c; }
+/* OVENTE mark: small, semi-transparent, bottom-right of the open accordion slide */
+.ov-cat__mark { position: absolute; right: 28px; bottom: 28px; width: clamp(33px, 3.75vw, 60px); height: auto; opacity: 0; pointer-events: none; z-index: 2; transition: opacity .4s ease .15s; }
+.ov-cat.is-active .ov-cat__mark { opacity: .55; }
+.ov-btn--lg { padding: 14px 24px; border-radius: 12px; width: 100%; font-size: 14px; }
+.ov-btn--outline { background: transparent; border: 1px solid var(--border-strong); color: var(--fg); }
+.ov-btn--outline:hover { background: var(--hover); }
+.ov-btn[disabled] { opacity: .5; cursor: not-allowed; }
+.ov-iconbtn { width: 36px; height: 36px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); transition: background .2s, color .2s; }
+.ov-iconbtn:hover { background: var(--hover); }
+
+/* Header */
+/* Shopify wraps the header in its own <div>, so the wrapper is what must stick */
+.shopify-section-group-header-group { position: sticky; top: 0; z-index: 50; }
+.ov-header { position: relative; z-index: 50; background: var(--hdr-bg); color: var(--hdr-ink); }
+.ov-header__inner { display: flex; align-items: center; gap: 24px; min-height: var(--header-h); padding: 8px var(--gutter); }
+.ov-header__logo { flex: none; }
+/* Logo asset is white; brightness(0) renders it black like the previous logo. Sized by width to match the old 5:1 logo. */
+.ov-footer__brand img, .ov-pd__crumbs img { filter: brightness(0); }
+.ov-header__logo img { filter: var(--hdr-logo-filter); }
+.ov-header__logo img { width: 125px; height: auto; }
+/* Mobile only: larger logo, centered in the top bar */
+@media (max-width: 767px) {
+  .ov-header__inner { position: relative; }
+  .ov-header__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .ov-header__logo img { display: block; width: min(150px, calc(100vw - 230px)); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ov-header__inner { gap: 12px; }
+  .ov-nav__list { gap: 16px; }
+  .ov-nav__link { letter-spacing: .06em; }
+  .ov-search input { width: 130px; }
+}
+@media (min-width: 768px) { .ov-header__logo img { width: 190px; height: auto; } }
+.ov-header__logo-text { font-weight: 800; letter-spacing: .15em; }
+@media (min-width: 1024px) { .ov-header__logo img { width: 230px; height: auto; } }
+.ov-nav { display: none; flex: 1; justify-content: center; }
+@media (min-width: 1024px) { .ov-nav { display: flex; } }
+.ov-nav__list { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.ov-nav__item { display: flex; align-items: center; }
+.ov-nav__link { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; padding: 8px 0; color: inherit; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.ov-nav__link:hover { color: var(--primary); }
+.ov-nav__link .ov-icon { width: 12px; height: 12px; transition: transform .15s; }
+.ov-nav__link[aria-expanded="true"] .ov-icon { transform: rotate(180deg); }
+.ov-nav__link[aria-expanded="true"] { color: var(--accent, var(--primary)); box-shadow: inset 0 -2px 0 var(--accent, var(--primary)); }
+
+/* Mega panel: full width under the header, cream like the header */
+.ov-mega { visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-12px); clip-path: inset(0 -100px 100% -100px); transition: clip-path .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, visibility 0s linear .35s; position: absolute; top: 100%; left: 0; right: 0; background: var(--hdr-bg); color: var(--hdr-ink); border-top: 3px solid var(--accent, var(--primary)); border-bottom: 1px solid var(--hdr-line); box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); z-index: 55; }
+.ov-mega.is-open { visibility: visible; opacity: 1; pointer-events: auto; transform: none; clip-path: inset(0 -100px -100px -100px); transition-delay: 0s; }
+@media (max-width: 1023px) { .ov-mega { display: none !important; } }
+.ov-mega__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--gutter) 12px var(--nav-left, var(--gutter)); border-bottom: 1px solid var(--hdr-line); }
+.ov-mega__cat { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ov-mega__dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent, var(--primary)); flex: none; }
+.ov-mega__name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .25em; color: var(--hdr-ink); white-space: nowrap; }
+.ov-mega__tag { font-size: 12px; color: var(--hdr-ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1200px) { .ov-mega__tag { display: none; } }
+.ov-mega__close { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--hdr-line); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hdr-ink); flex: none; }
+.ov-mega__close:hover { opacity: .75; }
+.ov-mega__close .ov-icon { width: 15px; height: 15px; transition: transform .2s; }
+.ov-mega__close:hover .ov-icon { transform: rotate(90deg); }
+.ov-mega__foot { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 14px var(--gutter) 14px var(--nav-left, var(--gutter)); border-top: 1px solid var(--hdr-line); background: var(--hdr-fill); font-size: 12px; }
+.ov-mega__viewall { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent, var(--primary)); }
+.ov-mega__viewall .ov-icon { width: 14px; height: 14px; transition: transform .15s; }
+.ov-mega__viewall:hover .ov-icon { transform: translateX(3px); }
+.ov-mega__catalog { display: inline-flex; align-items: center; gap: 6px; color: var(--hdr-ink-soft); }
+.ov-mega__catalog:hover { color: var(--hdr-ink); }
+.ov-mega__catalog .ov-icon { width: 14px; height: 14px; }
+.ov-mega__inner { width: 100%; padding: 32px var(--gutter) 32px var(--sub-left, var(--nav-left, var(--gutter))); box-sizing: border-box; }
+.ov-mega__grid { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .ov-mega__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ponytail: one row of up to ~5 groups (all menus today); add a wrap rule if a menu ever gets more. */
+@media (min-width: 1024px) { .ov-mega__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 180px); justify-content: start; gap: 48px; } }
+
+.ov-navcol__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--hdr-line-soft); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hdr-ink); }
+.ov-navcol__head:hover { color: var(--primary); }
+.ov-navcol__head--plain:hover { color: var(--hdr-ink); }
+.ov-navcol__head .ov-icon { width: 14px; height: 14px; opacity: .6; transition: transform .15s; }
+.ov-navcol__head:hover .ov-icon { opacity: 1; transform: translateX(3px); }
+.ov-navcol__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ov-navcol__links a { display: flex; align-items: center; min-height: 32px; font-size: 13px; color: var(--hdr-ink-mid); transition: transform .15s, color .15s; }
+.ov-navcol__links a:hover { color: var(--primary); transform: translateX(3px); }
+
+/* Mobile drawer */
+.ov-burger { display: inline-flex; color: var(--hdr-ink); border: 0; margin-left: -6px; }
+@media (min-width: 1024px) { .ov-burger { display: none; } }
+.ov-drawer { position: fixed; inset: 0; z-index: 120; display: none; }
+.ov-drawer.is-open { display: block; }
+@media (min-width: 1024px) { .ov-drawer { display: none !important; } }
+.ov-drawer__scrim { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.ov-drawer__panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(88vw, 380px); background: var(--hdr-bg); color: var(--hdr-ink); overflow-y: auto; padding: 16px 20px 40px; box-sizing: border-box; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+.ov-drawer__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.ov-drawer__title { font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.ov-drawer__top .ov-iconbtn { border: 0; color: var(--hdr-ink); }
+.ov-drawer__list { list-style: none; margin: 0; padding: 0; }
+.ov-drawer__parent { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 12px 0; border-bottom: 1px solid var(--hdr-line-soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: inherit; text-align: left; }
+.ov-drawer__parent .ov-icon { width: 14px; height: 14px; transition: transform .15s; }
+.ov-drawer__parent[aria-expanded="true"] .ov-icon { transform: rotate(180deg); }
+.ov-drawer__sub { display: none; padding: 12px 0 16px; }
+.ov-drawer__sub.is-open { display: block; }
+.ov-drawer__sub .ov-navcol { margin-bottom: 0; }
+.ov-drawer__parent--sub { font-size: 12px; padding-left: 12px; }
+.ov-drawer__sub .ov-navcol__links { display: none; padding: 4px 0 8px 12px; }
+.ov-drawer__sub .ov-navcol__links.is-open { display: flex; }
+.ov-drawer__sub .ov-navcol__links a { min-height: 44px; font-size: 14px; }
+
+.ov-header__tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.ov-search { display: none; position: relative; }
+@media (min-width: 768px) { .ov-search { display: block; } }
+.ov-search input { width: 200px; background: var(--hdr-fill); border: 1px solid var(--hdr-line); border-radius: 999px; padding: 8px 14px 8px 36px; font: inherit; font-size: 13px; color: var(--hdr-ink); }
+.ov-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--hdr-ink-soft); }
+.ov-header .ov-iconbtn { border: 0; color: var(--hdr-ink); position: relative; }
+.ov-header .ov-iconbtn:hover { background: var(--hdr-fill); }
+.ov-count { position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.ov-count[data-zero="true"] { display: none; }
+
+/* Hero */
+/* Hero: never taller than the screen. It is 16:9 when that fits; on wider/shorter screens it is one screen tall and the whole video is
+   scaled down to fit (never cropped), on a black background. */
+.ov-hero { position: relative; width: 100%; height: min(100svh, 56.25vw); overflow: hidden; background: #000; }
+.ov-hero video, .ov-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ov-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(to bottom, transparent, var(--bg-section)); }
+
+/* Categories */
+.ov-cats { background: var(--bg-section); padding: 64px 0 0; }
+.ov-cats__head { text-align: center; margin-bottom: 48px; padding: 0 var(--gutter); }
+.ov-cats__head h2 { font-size: 40px; font-weight: 700; }
+.ov-cats__head p { color: var(--muted); margin-top: 12px; max-width: 640px; margin-inline: auto; }
+.ov-cat { display: grid; grid-template-columns: 1fr; padding: 5px 0; border-bottom: 1px solid var(--border); }
+@media (min-width: 768px) { .ov-cat { grid-template-columns: 1fr 1fr; min-height: 350px; } .ov-cat:nth-child(even) .ov-cat__media { order: 2; } }
+.ov-cat__media { overflow: hidden; min-height: 240px; background: var(--media-bg); border: 10px solid transparent; border-radius: 15px; box-sizing: border-box; /* border (not padding) so the hover zoom is clipped inside the 10px gap */ }
+.ov-cat__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+.ov-cat:hover .ov-cat__media img { transform: scale(1.05); }
+.ov-cat__body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; padding: 32px var(--gutter); }
+.ov-cat__line { width: 224px; max-width: 100%; height: 2px; background: var(--primary-grad); }
+.ov-cat__body h3 { font-size: 30px; font-weight: 700; }
+.ov-cat__body p { font-size: 14px; color: var(--muted); max-width: 440px; }
+/* Desktop: expanding-panel accordion (click a strip to open it) */
+@media (min-width: 900px) {
+  .ov-cats { padding-bottom: 64px; }
+  .ov-cats__row { display: flex; gap: 5px; height: clamp(460px, 78vh, 640px); padding: 0 var(--gutter); }
+  .ov-cat { position: relative; display: block; flex: 1 1 0; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 5px; overflow: hidden; cursor: pointer; transition: flex-grow .6s ease; }
+  .ov-cat.is-active { flex-grow: 6; cursor: auto; }
+  .ov-cat:nth-child(even) .ov-cat__media { order: 0; }
+  .ov-cat__media { position: absolute; inset: 0; min-height: 0; border: 0; border-radius: 0; }
+  .ov-cat__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, rgba(0,0,0,.7), rgba(0,0,0,.1) 55%); }
+  .ov-cat__body { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: flex-start; padding: 32px; color: #fff; }
+  .ov-cat__body .ov-btn { margin-top: auto; }
+  .ov-cat__body p { color: rgba(255,255,255,.88); max-width: 220px; }
+  /* fixed-width body so text doesn't reflow while the panel grows; it fades/slides in after the panel opens */
+  .ov-cat__body { right: auto; width: 380px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+  .ov-cat.is-active .ov-cat__body { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .3s, transform .45s ease .3s; }
+  .ov-cat__vtitle { position: absolute; left: 50%; bottom: 24px; z-index: 1; color: #fff; font-size: 22px; font-weight: 700; white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); opacity: 1; transition: opacity .3s ease .3s; }
+  .ov-cat.is-active .ov-cat__vtitle { opacity: 0; transition-delay: 0s; }
+  .ov-cat { transition-timing-function: cubic-bezier(.4, 0, .2, 1); transition-duration: .7s; }
+}
+.ov-cat__vtitle { display: none; }
+@media (min-width: 900px) { .ov-cat__vtitle { display: block; } }
+/* Mobile/tablet: same accordion stacked vertically (closed = slim bar with title, open = tall panel) */
+@media (max-width: 899px) {
+  .ov-cats { padding-bottom: 40px; }
+  .ov-cats__row { display: flex; flex-direction: column; gap: 5px; padding: 0 var(--gutter); }
+  .ov-cat { position: relative; display: block; height: 68px; min-height: 0; padding: 0; border: 0; border-radius: 5px; overflow: hidden; cursor: pointer; transition: height .6s cubic-bezier(.4, 0, .2, 1); }
+  .ov-cat.is-active { height: 440px; cursor: auto; }
+  .ov-cat__media { position: absolute; inset: 0; min-height: 0; border: 0; border-radius: 0; }
+  .ov-cat__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, rgba(0,0,0,.7), rgba(0,0,0,.1) 65%); }
+  .ov-cat__body { position: absolute; left: 0; right: auto; top: 0; bottom: 0; justify-content: flex-start; width: min(56%, 240px); padding: 20px; color: #fff; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+  .ov-cat.is-active .ov-cat__body { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .3s, transform .45s ease .3s; }
+  .ov-cat__body p { color: rgba(255,255,255,.88); }
+  .ov-cat__body .ov-btn { margin-top: auto; }
+  .ov-cat__vtitle { display: block; position: absolute; left: 20px; top: 34px; transform: translateY(-50%); z-index: 1; color: #fff; font-size: 20px; font-weight: 700; opacity: 1; transition: opacity .3s ease .3s; }
+  .ov-cat.is-active .ov-cat__vtitle { opacity: 0; transition-delay: 0s; }
+}
+
+/* Best sellers */
+.ov-best { background: var(--bg); padding: 64px 0; }
+.ov-best__head { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.ov-best__head h2 { font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.ov-best__head::after { content: ""; flex: 1; height: 1px; background: var(--border); order: 1; }
+.ov-best__arrows { display: flex; gap: 8px; order: 2; }
+.ov-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+.ov-track::-webkit-scrollbar { display: none; }
+/* Best sellers: span the full screen width (same gutters as the accordion) and size cards to fit 2 / 3 / 4 / 5 across */
+.ov-best .ov-container { max-width: none; }
+.ov-track .ov-card { flex: 0 0 calc(72% + 10px); }
+@media (min-width: 560px) { .ov-track .ov-card { flex-basis: calc((100% - 20px) / 2 + 10px); } }
+@media (min-width: 800px) { .ov-track .ov-card { flex-basis: calc((100% - 40px) / 3 + 10px); } }
+@media (min-width: 1100px) { .ov-track .ov-card { flex-basis: calc((100% - 60px) / 4 + 10px); } }
+@media (min-width: 1600px) { .ov-track .ov-card { flex-basis: calc((100% - 80px) / 5 + 10px); } }
+
+/* Product card */
+.ov-card { flex: 0 0 305px; scroll-snap-align: start; background: var(--card); border: 0; border-radius: 5px; overflow: hidden; display: flex; flex-direction: column; text-align: center; }
+.ov-card__media { position: relative; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 10px; background: #fff; overflow: hidden; }
+.ov-card__media img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
+.ov-card:hover .ov-card__media img { transform: scale(1.05); }
+.ov-card__quick { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .25s; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ov-card:hover .ov-card__quick, .ov-card__quick:focus-visible { opacity: 1; }
+.ov-card__body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.ov-card__title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.ov-card__sku { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ov-card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; }
+.ov-price { color: var(--primary); font-weight: 800; }
+.ov-price s { color: var(--muted); font-weight: 400; font-size: .8em; margin-left: 6px; }
+.ov-card__actions { display: flex; gap: 8px; }
+.ov-card__actions .ov-iconbtn { width: 32px; height: 32px; }
+.ov-card__actions .ov-iconbtn svg { width: 16px; height: 16px; }
+.ov-wish.is-on { color: var(--wish); border-color: var(--wish); }
+
+/* Mission & Vision */
+.ov-mv { background: var(--bg); padding: 32px 0 64px; }
+.ov-mv__stack { display: grid; gap: 32px; }
+.ov-mv__card { position: relative; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border-soft); border-radius: 15px; overflow: hidden; background: var(--card); }
+@media (min-width: 768px) { .ov-mv__card { grid-template-columns: 1fr 1fr; } .ov-mv__card--reverse .ov-mv__media { order: -1; } }
+.ov-mv__card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(166,42,43,.18), transparent 55%); pointer-events: none; }
+.ov-mv__text { position: relative; padding: 48px 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.ov-mv__text h3 { font-size: clamp(32px, 5vw, 60px); font-weight: 800; line-height: 1.05; }
+.ov-mv__text p { color: var(--muted); font-size: 16px; max-width: 460px; }
+.ov-mv__media { min-height: 260px; position: relative; }
+.ov-mv__media img, .ov-mv__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ov-mv__media img.ov-mv__mark { position: absolute; right: 28px; bottom: 28px; width: clamp(23px, 2.63vw, 42px); height: auto; object-fit: contain; opacity: .55; pointer-events: none; z-index: 2; }
+
+/* Reviews */
+.ov-reviews { background: var(--bg-section); padding: 80px 0; }
+.ov-reviews__head { text-align: center; margin-bottom: 48px; }
+.ov-reviews__head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin-top: 12px; }
+.ov-reviews__head h2 em { font-style: normal; color: var(--primary); }
+.ov-reviews__grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .ov-reviews__grid { grid-template-columns: 1fr 1fr; } }
+.ov-review { background: var(--card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.ov-review__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ov-stars { color: var(--star); letter-spacing: 2px; font-size: 16px; }
+.ov-pill { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(34,197,94,.12); color: var(--good); }
+.ov-review h4 { font-size: 18px; font-weight: 700; }
+.ov-review p { color: var(--muted); font-size: 14px; }
+.ov-review__who { font-weight: 600; font-size: 14px; }
+.ov-review__meta { color: var(--muted); font-size: 12px; }
+.ov-review__help { margin-top: auto; font-size: 12px; color: var(--muted); }
+
+/* Connect */
+.ov-connect { background: var(--bg); padding: 56px 0; text-align: center; border-top: 1px solid var(--border-soft); }
+.ov-connect h2 { font-size: 14px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 20px; }
+.ov-social { display: flex; justify-content: center; gap: 14px; }
+.ov-social a { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+.ov-social a:hover { background: var(--primary); border-color: var(--primary); }
+
+/* FAQ */
+.ov-faq { background: var(--bg-section); padding: 80px 0; }
+.ov-faq__inner { max-width: 820px; margin: 0 auto; padding: 0 var(--gutter); }
+.ov-faq h2 { font-size: 36px; font-weight: 800; text-align: center; margin-bottom: 32px; }
+.ov-faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
+.ov-faq details[open] { border-color: rgba(166,42,43,.3); }
+.ov-faq summary { list-style: none; cursor: pointer; padding: 18px 22px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.ov-faq summary::-webkit-details-marker { display: none; }
+.ov-faq summary::after { content: "+"; color: var(--primary); font-size: 22px; line-height: 1; }
+.ov-faq details[open] summary::after { content: "–"; }
+.ov-faq details p { padding: 0 22px 20px; color: var(--muted); font-size: 14px; }
+
+/* Footer */
+.ov-footer { background: var(--cream); color: var(--footer-text); padding: 56px 0 0; font-size: 14px; }
+.ov-footer__grid { display: grid; grid-template-columns: 1fr; gap: 36px; padding-bottom: 40px; }
+@media (min-width: 768px) { .ov-footer__grid { grid-template-columns: repeat(3, 1fr); } .ov-footer__brand { grid-column: 1 / -1; } }
+@media (min-width: 1100px) { .ov-footer__grid { grid-template-columns: repeat(6, 1fr); } .ov-footer__brand { grid-column: span 2; } }
+.ov-footer__brandlinks { margin-top: 6px; }
+.ov-footer img { width: 125px; height: auto; margin-bottom: 14px; }
+@media (max-width: 767px) { .ov-footer img { width: 162px; } }
+@media (min-width: 768px) { .ov-footer img { width: 190px; } }
+@media (min-width: 1024px) { .ov-footer img { width: 230px; } }
+.ov-footer h4 { color: var(--cream-text); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+.ov-footer li { margin-bottom: 8px; }
+.ov-footer a:hover { color: var(--primary); }
+.ov-footer__bar { border-top: 1px solid rgba(0,0,0,.1); padding: 18px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; }
+.ov-footer__bar nav { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Quick View modal */
+.ov-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); overflow-y: auto; padding: 24px 12px; display: none; }
+.ov-modal.is-open { display: block; }
+.ov-modal__panel { position: relative; max-width: 1240px; margin: 0 auto; background: var(--m-bg); border: 1px solid var(--m-border); border-radius: 24px; padding: 24px; }
+@media (min-width: 768px) { .ov-modal__panel { padding: 32px; } }
+.ov-modal__close { color: var(--fg); position: fixed; top: 16px; right: 20px; z-index: 110; width: 40px; height: 40px; border-radius: 999px; background: var(--m-pill); border: 1px solid var(--m-border); display: inline-flex; align-items: center; justify-content: center; }
+.ov-modal__close:hover { background: var(--m-close-hover); }
+/* Quick View modal: square-ish 5px corners on every box (round swatches, dots and the close button stay round) */
+.ov-modal__panel, .ov-modal :is(.ov-pd__thumb, .ov-pd__stage, .ov-pd__badge, .ov-pd__view, .ov-pd__save, .ov-pd__trust > *, .ov-pd__links a, .ov-pd__details, .ov-hl__item, .ov-mini, .ov-mini__img, .ov-btn, .ov-card) { border-radius: 5px; }
+body.is-locked { overflow: hidden; }
+.ov-loading { padding: 80px 0; text-align: center; color: var(--muted); }
+
+/* Product detail (shared by modal + full page) */
+.ov-pd__crumbs { display: flex; align-items: center; justify-content: flex-end; font-size: 12px; color: var(--muted); margin-bottom: 20px; gap: 12px; }
+.ov-pd__crumbs a:hover { color: var(--fg); }
+.ov-pd__crumbs img { width: 90px; height: auto; }
+.ov-pd__grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .ov-pd__grid { grid-template-columns: 1.35fr 1fr; } }
+.ov-pd__gallery { display: grid; grid-template-columns: 68px 1fr; gap: 14px; align-items: start; }
+.ov-pd__thumbs { display: flex; flex-direction: column; gap: 10px; max-height: 592px; overflow-y: auto; scrollbar-width: none; }
+.ov-pd__thumb { width: 68px; height: 68px; border-radius: 12px; background: var(--m-thumb); border: 1px solid var(--m-border); overflow: hidden; padding: 4px; }
+.ov-pd__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.ov-pd__thumb.is-active { border-color: var(--primary); }
+.ov-pd__stage { position: relative; background: transparent; border: 0; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.ov-pd__badge { position: absolute; top: 18px; left: 18px; z-index: 2; background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.ov-pd__view { aspect-ratio: 1/1; max-height: 560px; width: 100%; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 16px; overflow: hidden; }
+.ov-pd__view img, .ov-pd__view iframe { width: 100%; height: 100%; object-fit: contain; border: 0; }
+.ov-pd__tarrow { display: none; }
+/* Quick View on phones: thumbnails in one row under the main image, with arrows when the row overflows */
+@media (max-width: 767px) {
+  .ov-modal .ov-pd__gallery { grid-template-columns: 14px minmax(0, 1fr) 14px; grid-template-areas: "stage stage stage" "prev thumbs next"; align-items: center; gap: 12px 4px; }
+  .ov-modal .ov-pd__stage { grid-area: stage; }
+  .ov-modal .ov-pd__thumbs { grid-area: thumbs; flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; }
+  .ov-modal .ov-pd__thumb { flex: none; width: 60px; height: 60px; }
+  .ov-modal .ov-pd__tarrow:not([hidden]) { display: block; font-size: 26px; line-height: 1; color: var(--muted); text-align: center; pointer-events: none; }
+  .ov-modal .ov-pd__tarrow--prev { grid-area: prev; }
+  .ov-modal .ov-pd__tarrow--next { grid-area: next; }
+}
+/* Two-column layout: gallery stretches to the info column's height so the image card lines up with the bottom buttons */
+@media (min-width: 900px) {
+  .ov-pd__gallery { align-items: stretch; min-height: 420px; }
+  .ov-pd__thumbs { height: 0; min-height: 100%; max-height: none; }
+  .ov-pd__stage { min-height: 0; }
+  .ov-pd__view { position: relative; flex: 1; aspect-ratio: auto; max-height: none; }
+  .ov-pd__view img, .ov-pd__view iframe { position: absolute; inset: 0; }
+}
+.ov-pd__thumb--video { position: relative; flex: none; padding: 0; }
+.ov-pd__thumb--video img { object-fit: cover; }
+.ov-pd__thumb--video img:not([src]) { display: none; }
+.ov-pd__thumb--video:disabled { background: #d9d6d0; cursor: not-allowed; }
+.ov-pd__thumb--video:disabled .ov-pd__play { background: rgba(0,0,0,.08); opacity: .45; }
+.ov-pd__thumb--video:disabled .ov-pd__play::before { filter: none; border-left-color: #8a8680; }
+.ov-pd__play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); }
+.ov-pd__play::before { content: ""; width: 0; height: 0; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 3px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.ov-pd__info { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ov-pd__model { font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.ov-pd__info h1 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.ov-pd__price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ov-pd__price strong { font-size: 30px; font-weight: 800; color: var(--primary); }
+.ov-pd__price s { color: var(--muted); font-size: 16px; }
+.ov-pd__save { background: #F6E3E3; color: var(--primary); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.ov-pd__desc { font-size: 13px; color: var(--muted); list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ov-pd__desc li { position: relative; padding-left: 18px; line-height: 1.5; }
+.ov-pd__desc li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.ov-pd__desc strong { color: var(--fg); font-weight: 700; }
+.ov-pd__finish { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ov-pd__finish span { color: var(--muted); font-weight: 600; }
+.ov-swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ov-swatch { width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--border-strong); box-shadow: 0 0 0 0 var(--primary); transition: box-shadow .15s; }
+.ov-swatch.is-active { box-shadow: 0 0 0 2px var(--m-bg), 0 0 0 4px var(--primary); }
+.ov-swatch[disabled] { opacity: .35; cursor: not-allowed; }
+.ov-pd__trust { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ov-pd__trust > * { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; justify-content: center; text-align: center; }
+.ov-pd__trust .ov-pd__warranty { border: 0; color: var(--fg); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.ov-pd__warranty svg { color: var(--primary); width: 20px; height: 20px; }
+.ov-pd__warranty:hover { background: color-mix(in srgb, var(--primary) 14%, var(--m-card)); }
+.ov-pd__links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Register Your Product + Manual side by side (Register fills the row when there's no manual). */
+.ov-pd__regrow { display: flex; gap: 10px; }
+.ov-pd__regrow > .ov-btn { flex: 1 1 auto; width: auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.ov-pd__regrow > .ov-btn + .ov-btn { flex: 0 0 auto; padding-inline: 22px; }
+@media (max-width: 480px) { .ov-pd__regrow { flex-wrap: wrap; } .ov-pd__regrow > .ov-btn, .ov-pd__regrow > .ov-btn + .ov-btn { padding-inline: 12px; font-size: 12px; letter-spacing: .02em; } .ov-pd__regrow > .ov-btn + .ov-btn { flex-grow: 1; } }
+.ov-pd__regrow svg { width: 18px; height: 18px; flex: none; }
+.ov-pd__regrow > .ov-btn.is-disabled { opacity: .4; cursor: not-allowed; filter: grayscale(1); }
+.ov-pd__regrow > .ov-btn.is-disabled:hover { background: transparent; color: inherit; border-color: inherit; transform: none; }
+.ov-pd__links:empty { display: none; } /* Manual/Support only show once their URLs are set in Theme settings */
+.ov-pd__links a { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 12px; padding: 12px; font-size: 12px; font-weight: 600; color: var(--fg); display: flex; gap: 8px; align-items: center; justify-content: center; transition: background .2s, border-color .2s; }
+.ov-pd__links a:hover { background: var(--hover); border-color: var(--primary); }
+.ov-pd__details { margin-top: 32px; background: var(--m-card); border: 1px solid var(--m-border); border-radius: 24px; padding: 24px; display: grid; gap: 28px; }
+.ov-pd__details h2, .ov-pd__related h2 { font-size: 13px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 14px; }
+.ov-hl { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .ov-hl { grid-template-columns: repeat(3, 1fr); } }
+.ov-hl__item { background: var(--m-sub); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.ov-hl__item .ov-icon { color: var(--primary); width: 22px; height: 22px; }
+.ov-hl__item strong { font-size: 14px; }
+.ov-hl__item span { font-size: 12px; color: var(--muted); }
+/* Quick View: Key highlights and Specifications as two separate boxes, side by side from tablet up (stacked on phones) */
+.ov-modal .ov-pd__details { background: none; border: 0; padding: 0; gap: 16px; }
+.ov-modal .ov-pd__details > section { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 5px; padding: 24px; }
+@media (min-width: 768px) {
+  .ov-modal .ov-pd__details { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+  .ov-modal .ov-hl { grid-template-columns: 1fr; }
+}
+/* Quick View on phones: Key highlights / Specifications as a folder, two tabs on top of one body */
+.ov-pd__tabs { display: none; }
+@media (max-width: 767px) {
+  .ov-modal .ov-pd__details:has(.ov-pd__tabs) { background: none; border: 0; padding: 0; gap: 0; }
+  .ov-modal .ov-pd__details:has(.ov-pd__tabs) > section { background: var(--m-card); border: 0; border-radius: 0 5px 5px 5px; padding: 18px 20px 20px; }
+  .ov-modal .ov-pd__details:has(.ov-pd__tabs) h2 { display: none; }
+  .ov-modal .ov-pd__details[data-active="hl"] [data-dpanel="sp"], .ov-modal .ov-pd__details[data-active="sp"] [data-dpanel="hl"] { display: none; }
+  .ov-modal .ov-pd__tabs { display: flex; align-items: flex-end; }
+  /* Each tab: rounded top-left, slanted right edge like a folder tab; the open one shares the body colour */
+  .ov-pd__tabs button { white-space: nowrap; padding: 12px 34px 10px 16px; margin-right: -14px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--m-sub); border-radius: 5px 0 0 0; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%); }
+  .ov-pd__tabs button[aria-selected="true"] { position: relative; z-index: 1; padding-top: 15px; color: var(--fg); background: var(--m-card); }
+}
+.ov-specs { display: grid; gap: 0; }
+.ov-specs div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--m-border); font-size: 13px; }
+.ov-specs dt { color: var(--muted); }
+.ov-specs dd { margin: 0; text-align: right; font-weight: 600; }
+.ov-pd__related { margin-top: 32px; }
+.ov-pd__related-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ov-pd__related-head a { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: .08em; text-transform: uppercase; }
+.ov-mini-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .ov-mini-grid { grid-template-columns: repeat(5, 1fr); } }
+.ov-mini { background: var(--m-card); border: 1px solid var(--m-border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; transition: border-color .2s; }
+.ov-mini:hover { border-color: var(--wish); }
+.ov-mini__img { aspect-ratio: 1/1; background: #fff; border-radius: 10px; overflow: hidden; }
+.ov-mini__img img { width: 100%; height: 100%; object-fit: contain; }
+.ov-mini__model { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--muted); }
+.ov-mini__name { font-size: 12px; font-weight: 600; line-height: 1.3; }
+.ov-mini__rate { font-size: 11px; color: var(--muted); }
+.ov-mini__dots { display: flex; gap: 4px; }
+.ov-mini__dots i { width: 10px; height: 10px; border-radius: 999px; border: 1px solid var(--border-strong); }
+.ov-mini__foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+
+/* Generic pages */
+.ov-page { max-width: 960px; margin: 0 auto; padding: 56px var(--gutter); }
+.ov-page h1 { font-size: 36px; font-weight: 800; margin-bottom: 24px; }
+.ov-page .rte { color: var(--muted); }
+.ov-page .rte p { margin: 0 0 16px; }
+.ov-page .rte h2 { font-size: 22px; font-weight: 700; color: var(--fg); margin: 32px 0 12px; }
+.ov-page .rte :is(p, li) a { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ov-page .rte :is(p, li) a:hover { color: var(--primary); }
+.ov-regform { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 32px; }
+.ov-regform label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.ov-regform input, .ov-regform textarea { font: inherit; font-weight: 400; font-size: 15px; color: var(--fg); background: var(--card); border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; }
+.ov-regform__wide, .ov-regform .errors, .ov-regform__ok { grid-column: 1 / -1; }
+.ov-regform__note { color: var(--muted); font-size: 13px; }
+.ov-regform button { justify-self: start; }
+@media (max-width: 767px) { .ov-regform { grid-template-columns: 1fr; } }
+.ov-regform select { font: inherit; font-weight: 400; font-size: 15px; color: var(--fg); background: var(--card); border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; }
+.ov-regform [hidden] { display: none; }
+/* Marketing opt-in checkbox (Contact Us + Product Registration) */
+.ov-regform label.ov-regform__check { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 400; cursor: pointer; }
+.ov-regform .ov-regform__check input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; padding: 0; border-radius: 4px; accent-color: var(--primary); cursor: pointer; }
+.ov-contact__intro { color: var(--muted); }
+.ov-contact__info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.ov-contact__card { background: var(--card); border: 1px solid var(--border-strong); border-radius: 12px; padding: 20px; font-size: 15px; }
+.ov-contact__card h2 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
+.ov-contact__card p { margin: 0 0 8px; color: var(--muted); }
+.ov-contact__card a { color: var(--fg); font-weight: 600; }
+@media (max-width: 767px) { .ov-contact__info { grid-template-columns: 1fr; } }
+.ov-about__lead { font-size: 20px; font-weight: 600; color: var(--fg); }
+.ov-about h2 { font-size: 22px; font-weight: 700; color: var(--fg); margin: 32px 0 12px; }
+.ov-about ul, .ov-about ol { padding-left: 20px; }
+.ov-about h2[id] { scroll-margin-top: 120px; }
+.ov-cs__toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 8px; }
+.ov-cs__toc a { font-size: 14px; font-weight: 600; color: var(--fg); background: var(--card); border: 1px solid var(--border-strong); border-radius: 999px; padding: 8px 14px; text-decoration: none; }
+.ov-about li { margin-bottom: 6px; }
+.ov-collection { padding: 48px 5px; }
+.ov-collection h1 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+.ov-pbanner { position: relative; overflow: hidden; width: 100%; background: #111; }
+.ov-pbanner img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: cover; }
+.ov-pbanner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 55%); pointer-events: none; }
+.ov-pbanner img.ov-pbanner__mark { position: absolute; right: 28px; bottom: 28px; width: clamp(33px, 3.75vw, 60px); height: auto; object-fit: contain; opacity: .55; pointer-events: none; z-index: 2; }
+.ov-pbanner__title { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 24px; color: #fff; }
+.ov-pbanner__sub { margin: 6px 0 0; font-size: 14px; font-weight: 500; line-height: 1.35; max-width: 60%; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+@media (min-width: 768px) { .ov-pbanner__sub { font-size: 18px; } }
+/* A line break that only applies on tablet/desktop; phones keep the text on one line. */
+@media (max-width: 767px) { .ov-br-desk { display: none; } .ov-pbanner__sub:has(.ov-br-desk) { white-space: nowrap; font-size: min(14px, 3.6vw); } }
+.ov-pbanner__title h1 { font-size: 28px; font-weight: 800; line-height: 1.1; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.ov-pbanner__card { display: none; position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: clamp(220px, 22vw, 320px); z-index: 2; background: rgba(255,255,255,.96); border-radius: 6px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.08); animation: ov-card-in .8s cubic-bezier(.22,1,.36,1) .5s both; }
+@keyframes ov-card-in { from { opacity: 0; translate: 70px 0; } to { opacity: 1; translate: 0 0; } }
+.ov-pbanner .ov-pbanner__card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.ov-pbanner__card-body { padding: 14px 18px 18px; background: var(--primary); color: #fff; }
+.ov-pbanner__card-body h2 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; line-height: 1.1; margin: 0; }
+.ov-pbanner__card-body p { margin: 4px 0 0; font-size: 14px; color: #fff; }
+.ov-pbanner__card { transition: scale .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.ov-pbanner__card:hover { scale: 1.05; box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 32px 72px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.08); }
+@media (max-width: 767px) { .ov-pbanner__card { display: block; right: 12px; top: 12px; transform: none; width: 138px; border-radius: 5px; border-width: 2px; z-index: 3; } .ov-pbanner__card-body { padding: 8px 10px 10px; } .ov-pbanner__card-body h2 { font-size: 16px; } .ov-pbanner__card-body p { font-size: 11px; margin-top: 2px; } }
+@media (min-width: 768px) { .ov-pbanner__card { display: block; } }
+@media (min-width: 768px) { .ov-pbanner__title { padding-bottom: 36px; } .ov-pbanner__title h1 { font-size: 44px; } }
+.ov-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-top: 28px; }
+.ov-grid .ov-card { flex: initial; }
+.ov-pagination { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+.ov-pagination a, .ov-pagination span { padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; }
+.ov-pagination .current { background: var(--primary); border-color: var(--primary); color: #fff; }
+.ov-product-page { padding: 32px var(--gutter) 64px; max-width: 1240px; margin: 0 auto; }
+.ov-cart { max-width: 900px; margin: 0 auto; padding: 48px var(--gutter); }
+.ov-cart table { width: 100%; border-collapse: collapse; }
+.ov-cart td, .ov-cart th { padding: 14px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.ov-cart img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: 8px; }
+.ov-cart input[type=number] { width: 64px; background: var(--card); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+.ov-cart__foot { display: flex; justify-content: flex-end; flex-direction: column; align-items: flex-end; gap: 12px; margin-top: 24px; }
+.ov-404 { text-align: center; padding: 120px var(--gutter); }
+.ov-404 h1 { font-size: 72px; font-weight: 800; color: var(--primary); }
+
+/* Toast */
+.ov-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--fg); color: var(--inverse); padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.ov-toast[hidden] { display: none; }
+
+/* Light / dark toggle */
+.ov-modebtn .ov-icon--moon { display: none; }
+html[data-mode="light"] .ov-modebtn .ov-icon--sun { display: none; }
+html[data-mode="light"] .ov-modebtn .ov-icon--moon { display: block; }
+.ov-modebtn--header { display: none !important; }
+@media (min-width: 768px) { .ov-modebtn--header { display: inline-flex !important; } .ov-modebtn--drawer { display: none !important; } }
+html.ov-mode-anim, html.ov-mode-anim *, html.ov-mode-anim *::before, html.ov-mode-anim *::after { transition: background-color .3s ease, color .3s ease, border-color .3s ease, fill .3s ease, stroke .3s ease !important; }
+.ov-modebtn--drawer { margin-left: auto; margin-right: 4px; }
+
+/* Prontofill banner: title block centred in the white space on the left */
+.ov-pbanner--pronto { aspect-ratio: 2000 / 438; }
+.ov-pbanner--pronto img:not(.ov-pbanner__mark) { height: 100%; max-height: none; object-position: left center; }
+.ov-pbanner--pronto::after { display: none; }
+.ov-pbanner--pronto .ov-pbanner__title { top: 0; bottom: 0; right: auto; left: 4%; width: 36%; max-width: 480px; padding: 0; display: flex; flex-direction: column; justify-content: center; color: #111827; }
+.ov-pbanner--pronto .ov-pbanner__title.ov-container { margin: 0; padding: 0; }
+.ov-pbanner--pronto .ov-pbanner__title h1 { text-shadow: none; }
+.ov-pbanner--pronto .ov-pbanner__sub { max-width: none; color: #374151; text-shadow: none; }
+@media (max-width: 767px) { .ov-pbanner--pronto { aspect-ratio: 2 / 1; } .ov-pbanner--pronto img:not(.ov-pbanner__mark) { object-position: 30% center; } .ov-pbanner--pronto .ov-pbanner__title { width: 52%; } .ov-pbanner--pronto .ov-pbanner__title h1 { font-size: 22px; } .ov-pbanner--pronto .ov-pbanner__sub { font-size: 12px; } }
+/* Prontofill mobile: show the whole image (no crop); title sits below it */
+@media (max-width: 767px) {
+  .ov-pbanner--pronto { aspect-ratio: auto; max-height: none; background: #fff; }
+  .ov-pbanner--pronto img:not(.ov-pbanner__mark) { height: auto; aspect-ratio: 2000 / 438; object-fit: contain; }
+  .ov-pbanner--pronto img.ov-pbanner__mark { top: 10px; bottom: auto; right: 12px; }
+  .ov-pbanner--pronto .ov-pbanner__title { position: static; width: auto; max-width: none; padding: 14px 16px 18px; display: block; }
+  .ov-pbanner--pronto .ov-pbanner__title.ov-container { padding: 14px 16px 18px; }
+}
+
+/* Banner headline + sub-text: subtle fade-in on load */
+@keyframes ov-fade-up { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+.ov-pbanner__title h1 { animation: ov-fade-up .9s ease-out .2s both; }
+.ov-pbanner__sub { animation: ov-fade-up .9s ease-out .55s both; }
+
+/* Mirrors accordion slide: text block at bottom-left */
+.ov-cat--text-bottom .ov-cat__body { justify-content: flex-end; }
+.ov-cat--text-bottom .ov-cat__body .ov-btn { margin-top: 0; }
+/* Desktop Electric Kettle panel: nudge the photo so the kettle clears the bottom-left text. */
+@media (min-width: 900px) { .ov-cat:has(a[href$="/kettles"]) .ov-cat__media img { object-position: 40% 50%; } }
+/* Desktop Panini panel: shift the photo so the grill sits right of the top-left text. */
+@media (min-width: 900px) { .ov-cat:has(a[href$="/grills"]) .ov-cat__media img { object-position: 30% 50%; } .ov-cat:has(a[href$="/grills"]) .ov-cat__media::after { background: linear-gradient(to right, rgba(0,0,0,.78), rgba(0,0,0,.5) 38%, rgba(0,0,0,0) 62%); } .ov-cat:has(a[href$="/grills"]) .ov-cat__body h3 { max-width: 200px; } }
+.ov-cat--text-bottom .ov-cat__media::after { background: linear-gradient(to top right, rgba(0,0,0,.7), rgba(0,0,0,.1) 60%); }
+
+/* Footer link icons */
+/* every footer item gets the same 22px slot: icons sit in it, text lines up in one clean column */
+.ov-footer li { position: relative; padding-left: 22px; }
+.ov-footer li a .ov-icon { position: absolute; left: 0; top: .28em; width: 14px; height: 14px; opacity: .7; }
+.ov-footer h4 { padding-left: 22px; }
+.ov-footer__brand img { margin-left: 22px; }
+
+/* Mobile drawer: each category lights up in its own OVENTE colour on hover / tap / when open */
+.ov-drawer__item { --accent-ink: color-mix(in srgb, var(--accent, var(--primary)) 78%, var(--hdr-ink)); }
+.ov-drawer__item > .ov-drawer__parent { border-left: 3px solid transparent; padding-left: 12px; transition: color .2s, background-color .2s, border-color .2s; }
+.ov-drawer__item > .ov-drawer__parent:hover,
+.ov-drawer__item > .ov-drawer__parent:focus-visible,
+.ov-drawer__item > .ov-drawer__parent:active,
+.ov-drawer__item > .ov-drawer__parent[aria-expanded="true"] { color: var(--accent-ink); border-left-color: var(--accent, var(--primary)); background: color-mix(in srgb, var(--accent, var(--primary)) 12%, transparent); }
+.ov-drawer__sub a:hover, .ov-drawer__sub a:active, .ov-drawer__sub a:focus-visible,
+.ov-drawer__sub .ov-drawer__parent--sub:hover, .ov-drawer__sub .ov-drawer__parent--sub:active, .ov-drawer__sub .ov-drawer__parent--sub[aria-expanded="true"] { color: var(--accent-ink); }
+
+/* Drawer: colour overlay on sub-categories too, and search below the last item */
+.ov-drawer__sub { --accent-ink: color-mix(in srgb, var(--accent, var(--primary)) 78%, var(--hdr-ink)); }
+.ov-drawer__sub .ov-navcol__links a, .ov-drawer__sub .ov-drawer__parent--sub { border-left: 3px solid transparent; transition: color .2s, background-color .2s, border-color .2s; }
+.ov-drawer__sub .ov-navcol__links a { padding-left: 9px; }
+.ov-drawer__sub .ov-navcol__links a:hover, .ov-drawer__sub .ov-navcol__links a:focus-visible, .ov-drawer__sub .ov-navcol__links a:active,
+.ov-drawer__sub .ov-drawer__parent--sub:hover, .ov-drawer__sub .ov-drawer__parent--sub:focus-visible, .ov-drawer__sub .ov-drawer__parent--sub:active, .ov-drawer__sub .ov-drawer__parent--sub[aria-expanded="true"] { color: var(--accent-ink); border-left-color: var(--accent, var(--primary)); background: color-mix(in srgb, var(--accent, var(--primary)) 12%, transparent); transform: none; }
+.ov-search--drawer { display: block; margin-top: 20px; }
+.ov-search--drawer input { width: 100%; box-sizing: border-box; padding: 12px 14px 12px 40px; font-size: 14px; }
+.ov-search--drawer svg { left: 14px; }
+
+/* Product card refresh: centred text, 2-line names, no compare-at price */
+.ov-card__title { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.ov-card__foot { justify-content: center; gap: 14px; }
+.ov-mv__media:has(.ov-mv__video) { min-height: 0; display: flex; align-items: center; } .ov-mv__media .ov-mv__video { height: auto; aspect-ratio: auto 16 / 9; object-fit: contain; }
+.ov-mv__text h3 { text-wrap: balance; } .ov-mv__cta { align-self: flex-start; margin-top: 8px; padding: 14px 32px; }
+/* The red Main Banner 3 card would swallow the red button, so it gets a white one. */
+.ov-mv--red .ov-mv__cta { background: #fff; color: #a62a2b; } .ov-mv--red .ov-mv__cta:hover { background: #f1e4e4; }
+@media (min-width: 768px) { .ov-mv__card:has(.ov-mv__video) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .ov-mv__card:has(.ov-mv__video) .ov-mv__text { padding: 28px 32px; } .ov-mv__card:has(.ov-mv__video) .ov-mv__text h3 { font-size: clamp(28px, 3.4vw, 52px); } }
+.ov-mv__card:has(.ov-mv__video) { border-radius: 5px; }
+.shopify-section:has(.ov-mv) + .shopify-section .ov-mv { padding-top: 0; } .shopify-section:has(+ .shopify-section .ov-mv) .ov-mv { padding-bottom: 32px; }
+/* Collection banner slideshow (Electric Kettles) */
+/* Slides stack in one grid cell so the box takes the image's own height: whole image, never cropped. */
+.ov-slides { position: relative; overflow: hidden; width: 100%; display: grid; background: #fff; }
+.ov-slide { grid-area: 1 / 1; position: relative; visibility: hidden; background: #fff; }
+.ov-slide.is-active { visibility: visible; }
+.ov-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ov-slide img { display: block; width: 100%; height: auto; }
+/* Kettles banner: each kettle lights up (on-photo cut-out fades in) while the pointer is over it. */
+.ov-khover { position: relative; }
+.ov-slide .ov-khover__on { position: absolute; height: auto; opacity: 0; transition: opacity .9s cubic-bezier(.45, 0, .25, 1); will-change: opacity; }
+.ov-slide .ov-khover__on:hover { opacity: 1; transition-duration: .7s; }
+/* Small hint under each kettle; fades out while that kettle is lit. Mouse/trackpad screens only. */
+.ov-khover__cta { position: absolute; top: 90.5%; z-index: 1; translate: -50% 0; padding: 3px 10px; border-radius: 999px; background: rgba(17, 24, 39, .62); color: #fff; font-size: clamp(9px, .72vw, 12px); font-weight: 600; letter-spacing: .02em; white-space: nowrap; pointer-events: none; transition: opacity .5s ease; }
+@media (hover: none), (max-width: 767px) { .ov-khover__cta { display: none; } }
+/* Touch screens: tapping a kettle focuses it (tabindex=-1), which lights it like hover; one hint line under the photo. */
+.ov-slide .ov-khover__on:focus { opacity: 1; transition-duration: .7s; outline: none; }
+.ov-khover__tap { display: none; }
+/* Hover banners: the title layer lets the mouse through, and the front teapots' hover areas follow their own shapes so the press and coffee maker behind them react everywhere else. */
+.ov-slide:has(.ov-khover) .ov-slide__text { pointer-events: none; }
+.ov-khover__on[src*="coffee-on-1"] { clip-path: polygon(0 0, 75.7% 0, 75.7% 53.8%, 91.1% 53.8%, 91.1% 100%, 0 100%); }
+.ov-khover__on[src*="coffee-on-3"] { clip-path: polygon(0 48.8%, 27.6% 48.8%, 27.6% 0, 50.6% 0, 50.6% 48.8%, 100% 48.8%, 100% 100%, 0 100%); }
+.ov-khover__on[src*="coffee-on-4"] { clip-path: polygon(0 0, 100% 0, 100% 42.4%, 68.3% 42.4%, 68.3% 100%, 0 100%); }
+.ov-khover__on[src*="coffee-on-6"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 20.3% 100%, 20.3% 41.4%, 0 41.4%); }
+@media (hover: none), (max-width: 767px) {
+  .ov-khover__tap { display: block; margin: 0; padding: 10px var(--gutter, 16px) 0; background: var(--bg); text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+}
+/* Per-slide text position (5th column: top | top-right | bottom-right; default bottom-left). Tablet/desktop only; phones put text under the image. */
+@media (min-width: 768px) {
+  .ov-slide--top::after, .ov-slide--top-right::after { background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 38%); }
+  .ov-slide--top-center::after { background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 38%); }
+  .ov-slide--top .ov-slide__text, .ov-slide--top-right .ov-slide__text, .ov-slide--top-center .ov-slide__text { top: 0; bottom: auto; padding-top: 2.2vw; padding-bottom: 0; }
+  .ov-slide--top-right .ov-slide__text, .ov-slide--bottom-right .ov-slide__text { text-align: right; }
+  .ov-slide--top-right .ov-slide__text p, .ov-slide--bottom-right .ov-slide__text p { margin-left: auto; }
+  .ov-slide--top-center .ov-slide__text { text-align: center; }
+  .ov-slide--top-center .ov-slide__text p { margin-inline: auto; }
+  /* Text scales with the image (not fixed px) so a spot that is clear of the products stays clear at every width. */
+  .ov-slide__text.ov-container { max-width: none; margin: 0; padding-left: 4vw; padding-right: 4vw; padding-bottom: 3.6vw; }
+  .ov-slides .ov-slide__text h1, .ov-slides .ov-slide__text h2 { font-size: max(24px, 3vw); }
+  .ov-slides .ov-slide__text p { font-size: max(14px, 1.25vw); }
+}
+.ov-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 55%); pointer-events: none; }
+.ov-slide__text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 48px; color: #fff; }
+.ov-slide__text h1, .ov-slide__text h2 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.ov-slide__text p { margin: 6px 0 0; font-size: 14px; font-weight: 500; line-height: 1.35; max-width: 60ch; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+.ov-slide.is-active .ov-slide__text > * { animation: ov-fade-up .9s ease-out .45s both; }
+.ov-slide.is-active .ov-slide__text > p { animation-delay: .7s; }
+.ov-slides__mark { position: absolute; right: 28px; bottom: 28px; z-index: 2; width: clamp(33px, 3.75vw, 60px); height: auto; opacity: .55; pointer-events: none; }
+.ov-slides__dots { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; z-index: 3; display: flex; gap: 8px; }
+.ov-slides__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.5); cursor: pointer; transition: background .3s ease; }
+.ov-slides__dots button[aria-current] { width: 24px; background: #fff; }
+.ov-slides__arrow { display: none; }
+@media (max-width: 767px) {
+  /* Phones: text sits under the image so it doesn't cover the kettles. */
+  .ov-slides, .ov-slide { background: var(--bg); }
+  .ov-slide::after { display: none; }
+  .ov-slide__text { position: static; padding-top: 14px; padding-bottom: 36px; color: var(--fg); background: var(--bg); }
+  .ov-slide__text h1, .ov-slide__text h2 { font-size: 22px; text-shadow: none; }
+  .ov-slide__text p { text-shadow: none; }
+  .ov-slides__dots { bottom: 14px; }
+  .ov-slides__dots button { background: rgba(127,127,127,.45); }
+  .ov-slides__dots button[aria-current] { background: var(--fg); }
+  .ov-slides__mark { top: 10px; right: 12px; bottom: auto; }
+}
+@media (min-width: 768px) {
+  .ov-slide__text { padding-bottom: 56px; }
+  .ov-slide__text h1, .ov-slide__text h2 { font-size: 44px; }
+  .ov-slide__text p { font-size: 18px; }
+  .ov-slides__arrow { display: grid; place-items: center; position: absolute; top: 50%; translate: 0 -50%; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: #111; cursor: pointer; opacity: .75; transition: opacity .2s ease, background .2s ease; }
+  .ov-slides__arrow:hover, .ov-slides__arrow:focus-visible { opacity: 1; background: #fff; }
+  .ov-slides__arrow svg { width: 20px; height: 20px; }
+  .ov-slides__arrow--prev { left: 20px; }
+  .ov-slides__arrow--next { right: 20px; }
+}
+
+/* Category banners (non-ProntoFill): text scales with the image on tablet/desktop and can be moved per banner
+   (5th column of the "banners" setting) so it never covers products; on phones it sits under the image. */
+@media (min-width: 768px) {
+  .ov-pbanner:not(.ov-pbanner--pronto) img:not(.ov-pbanner__mark) { max-height: none; }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__title.ov-container { max-width: none; margin: 0; padding: 0 4vw 3vw; }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__title h1 { font-size: max(20px, 2.6vw); }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__sub { font-size: max(12px, 1.15vw); max-width: none; }
+  .ov-pbanner--top .ov-pbanner__title, .ov-pbanner--top-center .ov-pbanner__title, .ov-pbanner--top-right .ov-pbanner__title { top: 0; bottom: auto; }
+  .ov-pbanner.ov-pbanner--top .ov-pbanner__title.ov-container, .ov-pbanner.ov-pbanner--top-center .ov-pbanner__title.ov-container, .ov-pbanner.ov-pbanner--top-right .ov-pbanner__title.ov-container { padding-top: 3vw; padding-bottom: 0; }
+  .ov-pbanner--top::after, .ov-pbanner--top-center::after, .ov-pbanner--top-right::after { background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 38%); }
+  .ov-pbanner--top-right .ov-pbanner__title, .ov-pbanner--bottom-right .ov-pbanner__title { text-align: right; }
+  .ov-pbanner--top-center .ov-pbanner__title { text-align: center; }
+}
+@media (max-width: 767px) {
+  .ov-pbanner:not(.ov-pbanner--pronto) { background: var(--bg); }
+  .ov-pbanner:not(.ov-pbanner--pronto)::after { display: none; }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__title { position: static; padding-top: 14px; padding-bottom: 18px; color: var(--fg); background: var(--bg); }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__title h1 { font-size: 22px; text-shadow: none; }
+  .ov-pbanner:not(.ov-pbanner--pronto) .ov-pbanner__sub { max-width: none; text-shadow: none; }
+  .ov-pbanner:not(.ov-pbanner--pronto) img.ov-pbanner__mark { top: 10px; right: 12px; bottom: auto; }
+}
+
+/* Parts banners: busy photo, keep the text on the open marble top-left */
+@media (min-width: 768px) {
+  .ov-pbanner.ov-pbanner--parts .ov-pbanner__title h1 { font-size: max(15px, 1.8vw); }
+  .ov-pbanner.ov-pbanner--parts .ov-pbanner__sub { font-size: max(11px, 1vw); }
+}
+
+/* Video banners / slides (muted loop, no controls). Same box as the 2000x1116 images. */
+.ov-pbanner video, .ov-slide video { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 1116; object-fit: cover; pointer-events: none; }
+/* The ProntoFill video (Kettles slideshow and ProntoFill banner) is cropped to the 2000x560 slide shape. */
+.ov-slide video, .ov-pbanner video { aspect-ratio: 2000 / 560; }
+
+/* Media loader: gray box + "O" mark (10% wide) + sweeping bar, under each banner/slide/hero image or video. theme.js adds .is-loaded to drop it. */
+.ov-pbanner, .ov-slide, .ov-hero, .ov-mv__media, .ov-tiles__item, .ov-tiles__wide, .ov-mb6__item, .ov-pf1__media { isolation: isolate; }
+.ov-tiles__item, .ov-mb6__item { position: relative; }
+.ov-pbanner, .ov-slides, .ov-slide, .ov-hero, .ov-mv__media, .ov-tiles__item, .ov-tiles__wide, .ov-mb6__item, .ov-pf1__media { background-color: #e5e7eb; }
+.ov-hero { background-color: #000; } /* hero stays black behind the video, also while it loads */
+.ov-pbanner::before, .ov-slide::before, .ov-hero::before, .ov-mv__media::before, .ov-tiles__item::before, .ov-tiles__wide::before, .ov-mb6__item::before, .ov-pf1__media::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -50%;
+  width: 5%; min-width: 24px; aspect-ratio: 267 / 175; pointer-events: none;
+  background: linear-gradient(var(--primary), var(--primary)) -66.7% 100% / 40% 2px no-repeat,
+              linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.12)) 0 100% / 100% 2px no-repeat,
+              url('ovente-mark-dark.svg') 50% 0 / 100% auto no-repeat;
+  animation: ov-load-bar 1.2s ease-in-out infinite;
+}
+.is-loaded::before { content: none; }
+@keyframes ov-load-bar { to { background-position: 166.7% 100%, 0 100%, 50% 0; } }
+@media (prefers-reduced-motion: reduce) { .ov-pbanner::before, .ov-slide::before, .ov-hero::before, .ov-mv__media::before, .ov-tiles__item::before, .ov-tiles__wide::before, .ov-mb6__item::before, .ov-pf1__media::before { animation-duration: 3s; } }
+
+/* Main Banner 3: OVENTE red text box, white type; header + text slide in from the right when scrolled into view. */
+.ov-mv--red .ov-mv__card { background: var(--primary); }
+.ov-mv--red .ov-mv__card::before { content: none; }
+.ov-mv--red .ov-mv__text h3, .ov-mv--red .ov-mv__text p { color: #fff; }
+@keyframes ov-slide-in { from { opacity: 0; translate: 40px 0; } to { opacity: 1; translate: 0 0; } }
+.ov-mv--red .ov-anim .ov-mv__text > * { opacity: 0; }
+.ov-mv--red .ov-anim.is-in .ov-mv__text > * { animation: ov-slide-in .9s cubic-bezier(.22,1,.36,1) .15s both; }
+.ov-mv--red .ov-anim.is-in .ov-mv__text > p { animation-delay: .45s; }
+@media (prefers-reduced-motion: reduce) { .ov-mv--red .ov-anim.is-in .ov-mv__text > * { animation-name: ov-fade-up; } }
+
+/* Main Banners 1-3: larger sub text. */
+.ov-mv__text p { font-size: 18px; }
+@media (min-width: 768px) { .ov-mv__text p { font-size: 20px; } }
+
+/* Pager (Reviews 3 at a time, Best Sellers 4 at a time); arrows page through the rest (see initPagers in theme.js).
+   Phones: arrows centred above. Tablet/desktop: arrows on the left/right sides.
+   Every page shares the same grid cells, so the section keeps the tallest page's height and the page never jumps.
+   Hidden items keep their space but are invisible. */
+.ov-pager__grid > .is-hidden { visibility: hidden; }
+.ov-pager__grid { display: grid; gap: 20px; will-change: transform; }
+.ov-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 12px; }
+/* Extra clip room above/below (cancelled by the negative margin) so card borders and shadows aren't cut off. */
+.ov-pager__viewport { flex: 0 0 100%; overflow: hidden; padding: 8px 0; margin: -8px 0; }
+@media (min-width: 768px) {
+  .ov-pager { display: block; position: relative; padding: 0 60px; }
+  .ov-pager__arrow { position: absolute; top: 50%; translate: 0 -50%; }
+  .ov-pager__arrow--prev { left: 0; }
+  .ov-pager__arrow--next { right: 0; }
+}
+
+/* Reviews cells: phones 3 stacked; tablet up 3 across. */
+.ov-reviews__grid > * { grid-column: 1; }
+.ov-reviews__grid > :nth-child(2n+1) { grid-row: 1; }
+.ov-reviews__grid > :nth-child(2n+2) { grid-row: 2; }
+@media (min-width: 768px) {
+  .ov-reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ov-reviews__grid > :nth-child(n) { grid-row: 1; }
+  .ov-reviews__grid > :nth-child(3n+2) { grid-column: 2; }
+  .ov-reviews__grid > :nth-child(3n+3) { grid-column: 3; }
+}
+
+/* Best Sellers cells: phones 1 row of 2 (pages of 2); tablet up 1 row of 4. */
+.ov-best__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ov-best__grid > .ov-card { min-width: 0; }
+.ov-best__grid > :nth-child(2n+1) { grid-area: 1 / 1; }
+.ov-best__grid > :nth-child(2n+2) { grid-area: 1 / 2; }
+@media (min-width: 768px) {
+  .ov-best__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .ov-best__grid > :nth-child(4n+1) { grid-area: 1 / 1; }
+  .ov-best__grid > :nth-child(4n+2) { grid-area: 1 / 2; }
+  .ov-best__grid > :nth-child(4n+3) { grid-area: 1 / 3; }
+  .ov-best__grid > :nth-child(4n+4) { grid-area: 1 / 4; }
+}
+.ov-review { padding: 20px; gap: 10px; border-radius: 12px; }
+.ov-review h4 { font-size: 16px; }
+.ov-review p { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* Review cards 30% shorter: tighter spacing, 1-line title, 3-line text, "Helpful" beside the reviewer. */
+.ov-review { gap: 8px; display: grid; grid-template-columns: 1fr auto; align-content: start; }
+.ov-review > :not(.ov-review__help) { grid-column: 1 / -1; }
+.ov-review h4 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-review p { -webkit-line-clamp: 3; line-clamp: 3; }
+.ov-review > div:has(.ov-review__who) { grid-column: 1; min-width: 0; }
+.ov-review__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-review__help { grid-column: 2; align-self: end; margin-top: 0; }
+
+/* Phones: Best Sellers -> Main Banner 1 gap was 96px (64 + 32); bring it to 40px. */
+@media (max-width: 767px) { .ov-best { padding-bottom: 8px; } }
+/* Best Sellers on phones: a swipeable row (2 cards plus a peek of the next), snapping per card.
+   Edge fades with a small arrow show only on the side that still has cards; they are hints, not buttons. */
+.ov-best__hint { display: none; }
+@media (max-width: 767px) {
+  .ov-best__stage { position: relative; }
+  .ov-best__stage .ov-pager__arrow { display: none; }
+  .ov-best .ov-pager__viewport { overflow: visible; padding: 0; margin: 0; min-width: 0; }
+  .ov-best__grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 0; margin: -8px 0; will-change: auto; }
+  .ov-best__grid::-webkit-scrollbar { display: none; }
+  .ov-best__grid > .ov-card { flex: 0 0 43%; scroll-snap-align: start; }
+  .ov-best__hint:not([hidden]) { display: flex; align-items: center; position: absolute; top: 0; bottom: 0; z-index: 2; width: 44px; font-size: 30px; line-height: 1; color: var(--fg); pointer-events: none; }
+  .ov-best__hint--prev { left: 0; justify-content: flex-start; padding-left: 2px; background: linear-gradient(90deg, var(--bg) 15%, transparent); }
+  .ov-best__hint--next { right: 0; justify-content: flex-end; padding-right: 2px; background: linear-gradient(270deg, var(--bg) 15%, transparent); }
+}
+
+/* Our Products accordion: the whole slide is one link. The image link is stretched over the slide and the text
+   panel lets clicks through to it (the "View Products" button stays its own link on top). */
+.ov-cat { position: relative; }
+.ov-cat__media::after { content: ""; position: absolute; inset: 0; } /* no z-index: it also carries the dark gradient, which must stay under the text */
+.ov-cat__body { pointer-events: none; }
+.ov-cat__body .ov-btn { pointer-events: auto; position: relative; z-index: 3; }
+/* Main Banner 3 / 4, full width: centred red header band on top, edge-to-edge 16:9 video below, CTA over the video's bottom-left. */
+.ov-mv--full .ov-mv__card { grid-template-columns: 1fr; border: 0; border-radius: 0; }
+.ov-mv--full .ov-mv__card .ov-mv__text { align-items: center; text-align: center; padding: clamp(28px, 4vw, 48px) 16px; gap: 12px; }
+.ov-mv--full .ov-mv__text p { max-width: 760px; }
+.ov-mv--full .ov-mv__media { display: block; }
+.ov-mv--full .ov-mv__media .ov-mv__video { width: 100%; height: auto; }
+.ov-mv--full .ov-mv__cta { position: absolute; left: clamp(16px, 3vw, 48px); bottom: clamp(16px, 3vw, 48px); z-index: 3; margin: 0; }
+@media (max-width: 767px) { .ov-mv--full .ov-mv__cta { padding: 10px 20px; font-size: 13px; left: 12px; bottom: 12px; } }
+/* Main Banner 3: cinematic 21:9 frame on tablet/desktop (video is cropped top and bottom, stays edge to edge). Phones keep 16:9. */
+@media (min-width: 768px) { .ov-mv--full .ov-mv__media .ov-mv__video { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 20%; } } /* 20% keeps the on-video titles at the top in frame */
+/* Main Banner 3 window: the red band stays full width; the video sits in a window inside the page margins with one large curved corner
+   (bottom left, the mirror of Main Banner 2). CTA moves to the bottom-right, corner mark to the top-left.
+   Tablet/desktop: the window is at most nearly one screen tall (16:9 when the screen allows; on wider/shorter screens the video is cropped
+   top and bottom only, so titles burned in at its sides are never cut). Phones keep 16:9. */
+.ov-mv--win .ov-mv__card { background: transparent; }
+.ov-mv--win .ov-mv__card .ov-mv__text { background: var(--primary); }
+.ov-mv--win .ov-mv__media { position: relative; width: min(100% - 2 * var(--gutter), 1280px - 2 * var(--gutter)); margin: clamp(16px, 2.5vw, 32px) auto 0; border-radius: 5px; border-bottom-left-radius: clamp(56px, 8vw, 120px); overflow: hidden; }
+.ov-mv--win .ov-mv__media .ov-mv__video { display: block; border-radius: inherit; }
+.ov-mv--win .ov-mv__media img.ov-mv__mark { right: auto; left: 28px; top: 24px; bottom: auto; }
+.ov-mv--win .ov-mv__cta { left: auto; right: clamp(16px, 3vw, 48px); }
+@media (max-width: 767px) { .ov-mv--win .ov-mv__cta { right: 12px; } .ov-mv--win .ov-mv__media img.ov-mv__mark { left: 14px; top: 12px; } }
+@media (min-width: 768px) { .ov-mv--win .ov-mv__media .ov-mv__video { aspect-ratio: 16 / 9; max-height: calc(100svh - 140px); } }
+
+/* ---------- Support chat button (opens Zendesk; Zendesk's launcher replaces it once loaded) ---------- */
+.ov-chat-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 140;
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border: 0; border-radius: 999px;
+  background: var(--primary-grad, var(--primary)); color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.ov-chat-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.32); }
+.ov-chat-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.ov-chat-btn svg { width: 20px; height: 20px; }
+.ov-chat-btn:disabled { opacity: .85; cursor: progress; }
+.ov-chat-btn[hidden] { display: none; }
+.ov-chat-btn__spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff; animation: ov-chat-spin .7s linear infinite; }
+@keyframes ov-chat-spin { to { transform: rotate(360deg); } }
+/* Hide while the cart drawer, menu or quick-view modal is open. */
+body.is-locked .ov-chat-btn { display: none; }
+
+/* ---------- Floating header: on pages that start with a hero video or banner, the header is see-through and sits over it.
+   It turns solid when the page is scrolled, when hovered or keyboard-focused (a mouse click alone does not count), or while a dropdown or the drawer is open. ---------- */
+/* Every page that opens with a hero or banner. Phones also get a header-height strip above category banners (below). */
+.ov-header { transition: background-color .3s ease; }
+@media (min-width: 768px) {
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type) .shopify-section-group-header-group { margin-bottom: calc(-1 * var(--header-h)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) { background-color: transparent; }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open))::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--header-h) + 40px); z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.25) 60%, rgba(0,0,0,0)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__inner {
+  --hdr-ink: #fff; --hdr-ink-soft: rgba(255,255,255,.85); --hdr-line: rgba(255,255,255,.4); --hdr-fill: rgba(255,255,255,.16);
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__logo img { filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__inner svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-search input::placeholder { color: rgba(255,255,255,.85); }
+}
+@media (max-width: 767px) {
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type) .shopify-section-group-header-group { margin-bottom: calc(-1 * var(--header-h)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) { background-color: transparent; }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open))::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--header-h) + 40px); z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.25) 60%, rgba(0,0,0,0)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__inner {
+  --hdr-ink: #fff; --hdr-ink-soft: rgba(255,255,255,.85); --hdr-line: rgba(255,255,255,.4); --hdr-fill: rgba(255,255,255,.16);
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__logo img { filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-header__inner svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open)) .ov-search input::placeholder { color: rgba(255,255,255,.85); }
+}
+/* Floating header: top-positioned banner titles move down so the menu never covers them. */
+@media (min-width: 768px) {
+  body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type) :is(.ov-slide--top, .ov-slide--top-right, .ov-slide--top-center) .ov-slide__text { padding-top: calc(var(--header-h) + 1.4vw); }
+  body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type) .ov-pbanner:is(.ov-pbanner--top, .ov-pbanner--top-center, .ov-pbanner--top-right) .ov-pbanner__title.ov-container { padding-top: calc(var(--header-h) + 2vw); }
+}
+/* Floating header: buttons ignore inherited text-shadow by default, so the clear-header shadow reaches every menu item (none when solid). */
+.ov-header__inner :is(button, input) { text-shadow: inherit; }
+/* Phones: category banners are short (28vw), so the photo is zoomed to 28vw + header height and reaches up behind the floating menu.
+   Same 2000x560 proportions, so only the left/right edges are cropped. Hover banners scale the whole .ov-khover box so the cut-outs stay aligned. */
+@media (max-width: 767px) {
+  body:has(#MainContent > .shopify-section:first-child > :is(.ov-pbanner, .ov-slides):first-of-type) #MainContent > .shopify-section:first-child > .ov-pbanner > :is(img, video):not(.ov-pbanner__mark) { height: calc(28vw + var(--header-h)); max-height: none; aspect-ratio: auto; width: 100%; object-fit: cover; object-position: 50% 50%; }
+  body:has(#MainContent > .shopify-section:first-child > :is(.ov-pbanner, .ov-slides):first-of-type) #MainContent > .shopify-section:first-child > .ov-slides .ov-khover { width: calc(100vw + var(--header-h) * 3.5714); margin-left: calc(var(--header-h) * -1.7857); }
+  body:has(#MainContent > .shopify-section:first-child > :is(.ov-pbanner, .ov-slides):first-of-type) #MainContent > .shopify-section:first-child > :is(.ov-pbanner, .ov-slides) :is(.ov-slides__mark, img.ov-pbanner__mark) { top: calc(var(--header-h) + 10px); }
+}
+/* Phones: at the top of any page the menu has no background (hover/tap does not change that); it turns solid once the page is scrolled. Logo and icons stay white with a drop shadow so they read over any content. */
+@media (max-width: 767px) {
+  .ov-header:not(.is-scrolled) { background-color: transparent; }
+  .ov-header:not(.is-scrolled) .ov-header__inner { --hdr-ink: #fff; --hdr-ink-soft: rgba(255,255,255,.85); --hdr-line: rgba(255,255,255,.4); --hdr-fill: rgba(255,255,255,.16); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+  .ov-header:not(.is-scrolled) .ov-header__logo img { filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+  .ov-header:not(.is-scrolled) .ov-header__inner svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+  .ov-header:not(.is-scrolled) .ov-iconbtn:hover { background: transparent; }
+}
+/* Main Banner 1: full-width slider, 3 square photos per slide (no gaps); small dots + arrows below. */
+.ov-tiles { width: 100%; margin: 0 0 32px; }
+.ov-tiles__viewport { overflow: hidden; }
+.ov-tiles__track { display: grid; } /* every slide sits in the same cell; the current one is on top */
+.ov-tiles__slide { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(3, 1fr); visibility: hidden; }
+.ov-tiles__slide.is-cur { visibility: visible; z-index: 2; }
+.ov-tiles__slide.is-prev { visibility: visible; z-index: 1; }
+/* Wipe reveal (kettle slides): each photo uncovers left to right, one after another. */
+.ov-tiles__slide.is-cur.fx-wipe .ov-tiles__item { animation: ov-wipe .9s cubic-bezier(.65,0,.35,1) both; }
+.ov-tiles__slide.is-cur.fx-wipe .ov-tiles__item:nth-child(2) { animation-delay: .15s; }
+.ov-tiles__slide.is-cur.fx-wipe .ov-tiles__item:nth-child(3) { animation-delay: .3s; }
+@keyframes ov-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* Every other change runs right to left (.fx-rtl): the wipe uncovers from the right edge, last photo first. */
+.ov-tiles__slide.is-cur.fx-wipe.fx-rtl .ov-tiles__item { animation-name: ov-wipe-rtl; }
+.ov-tiles__slide.is-cur.fx-wipe.fx-rtl .ov-tiles__item:nth-child(1) { animation-delay: .3s; }
+.ov-tiles__slide.is-cur.fx-wipe.fx-rtl .ov-tiles__item:nth-child(3) { animation-delay: 0s; }
+@keyframes ov-wipe-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+/* Card stack (wide slides): the new card swipes down from the top (or up from the bottom, with .fx-rtl) onto the stack while the old one sinks back and dims. */
+.ov-tiles__slide.is-cur.fx-card { animation: ov-stack-in 1s cubic-bezier(.22,1,.36,1) both; }
+.ov-tiles__slide.is-cur.fx-card.fx-rtl { animation-name: ov-stack-in-rtl; }
+@keyframes ov-stack-in-rtl { from { transform: translateY(100%) scale(.96); border-radius: 18px; box-shadow: 0 -24px 48px rgba(0,0,0,.35); } to { transform: none; border-radius: 0; box-shadow: 0 0 0 rgba(0,0,0,0); } }
+.ov-tiles__slide.is-prev.fx-card { animation: ov-stack-out 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ov-stack-in { from { transform: translateY(-100%) scale(.96); border-radius: 18px; box-shadow: 0 24px 48px rgba(0,0,0,.35); } to { transform: none; border-radius: 0; box-shadow: 0 0 0 rgba(0,0,0,0); } }
+@keyframes ov-stack-out { to { transform: scale(.9); filter: brightness(.55); } }
+.ov-tiles__slide.fx-card { overflow: hidden; }
+.ov-tiles__item { display: block; aspect-ratio: 1 / 1; overflow: hidden; }
+.ov-tiles__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.ov-tiles__item:hover img { transform: scale(1.03); }
+.ov-tiles__item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.ov-tiles__nav { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 12px; }
+.ov-tiles__arrow { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; opacity: .7; transition: opacity .2s, color .2s; }
+.ov-tiles__arrow:hover, .ov-tiles__arrow:focus-visible { opacity: 1; color: var(--fg); }
+.ov-tiles__arrow svg { width: 14px; height: 14px; }
+.ov-tiles__dots { display: flex; gap: 8px; }
+.ov-tiles__dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: var(--muted); opacity: .35; cursor: pointer; transition: opacity .2s, background-color .2s; }
+.ov-tiles__dots button[aria-current="true"] { width: 18px; opacity: 1; background: var(--primary); }
+/* Main Banner 1 captions: centred header + sub-text above the photos, one per slide; fade up when its slide shows. */
+/* Main Banner 1 wide slides: one 2000x768 photo; the header + sub-header sit in the colored panel on the right, clear of the products.
+   With wide slides in the slider, the kettle squares fill the same height (a little is trimmed off each side). */
+.ov-tiles:has(.ov-tiles__wide) .ov-tiles__item { aspect-ratio: auto; }
+.ov-tiles__slide--wide { display: block; }
+.ov-tiles__wide { position: relative; display: block; color: var(--panel-fg); }
+.ov-tiles__wide img { display: block; width: 100%; height: auto; aspect-ratio: 2000 / 768; object-fit: cover; }
+.ov-tiles__wide:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.ov-tiles__panel { position: absolute; top: 0; bottom: 0; left: 72%; right: 3.5%; display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, .9vw, 14px); }
+.ov-tiles__panel h3 { margin: 0; font-size: clamp(18px, 2.3vw, 40px); font-weight: 800; line-height: 1.05; letter-spacing: .01em; color: inherit; text-wrap: balance; }
+.ov-tiles__panel p { margin: 0; font-size: clamp(12px, 1.1vw, 18px); line-height: 1.4; text-wrap: pretty; }
+.ov-tiles__slide.is-in .ov-tiles__panel > * { animation: ov-cap-up .8s cubic-bezier(.22,1,.36,1) .35s both; }
+.ov-tiles__slide.is-in .ov-tiles__panel > p { animation-delay: .55s; }
+@media (max-width: 767px) { /* phones: text stays in the colored panel, sized to the screen width so it fits */
+  .ov-tiles__panel { left: 71.5%; right: 2.5%; gap: .8vw; }
+  .ov-tiles__panel h3 { font-size: 2.7vw; line-height: 1.1; }
+  .ov-tiles__panel p { font-size: 2vw; line-height: 1.3; }
+}
+.ov-tiles__head { display: grid; text-align: center; padding: 8px var(--gutter) 24px; }
+.ov-tiles__cap { grid-area: 1 / 1; visibility: hidden; }
+.ov-tiles__cap h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 800; line-height: 1.1; color: var(--primary); text-wrap: balance; }
+.ov-tiles__cap p { margin: 10px auto 0; font-size: clamp(13px, 1.8vw, 18px); color: var(--muted); white-space: nowrap; } /* one line; scales with the screen */
+@media (max-width: 767px) { .ov-tiles__cap p { white-space: normal; font-size: 14px; text-wrap: balance; } } /* phones: too narrow for one line */
+.ov-tiles__cap.is-active { visibility: visible; }
+.ov-tiles__cap.is-active h2 { animation: ov-cap-up .8s cubic-bezier(.22,1,.36,1) .15s both; }
+.ov-tiles__cap.is-active p { animation: ov-cap-up .8s cubic-bezier(.22,1,.36,1) .4s both; }
+@keyframes ov-cap-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Main Banner 2: the video window gets one large curved corner (bottom right, away from the video's bottom-left text), like a cut-out photo frame.
+   The video itself is not cropped or scaled; the curve only trims the empty countertop corner. */
+.ov-mv--window .ov-mv__media { border-radius: 5px; border-bottom-right-radius: clamp(56px, 8vw, 120px); overflow: hidden; }
+.ov-mv--window .ov-mv__media .ov-mv__video { border-radius: inherit; }
+.ov-mv--window .ov-mv__media img.ov-mv__mark { right: auto; left: 28px; top: 24px; bottom: auto; } /* corner mark moves out of the curve */
+/* Main Banner 2 on tablet/desktop: no card box (border, background, glow); the video window is a little larger and the text gets more room from it. */
+@media (min-width: 768px) {
+  .ov-mv--window .ov-mv__card { background: transparent; border: 0; border-radius: 0; overflow: visible; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } /* video column = 60% (+10% vs 6:5) */
+  .ov-mv--window .ov-mv__card::before { content: none; }
+  .ov-mv--window .ov-mv__card .ov-mv__text { padding-left: clamp(40px, 5vw, 80px); }
+}
+/* Main Banner 2 CTA: no fill, just a faint border (stronger on hover). */
+.ov-mv--window .ov-mv__cta { background: transparent; color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); box-shadow: none; }
+.ov-mv--window .ov-mv__cta:hover, .ov-mv--window .ov-mv__cta:focus-visible { background: transparent; color: var(--fg); border-color: color-mix(in srgb, var(--fg) 70%, transparent); }
+/* Main Banner 2 on phones: no card box either, text lines up with the page edge, and the gap above it (under the Main Banner 1 slider) is ~32px instead of ~113px. */
+@media (max-width: 767px) {
+  .ov-mv--window { padding-top: 0; }
+  .ov-mv--window .ov-mv__card { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .ov-mv--window .ov-mv__card::before { content: none; }
+  .ov-mv--window .ov-mv__card .ov-mv__text { padding: 0 0 24px; }
+}
+/* Product modal: "You might also like" cards have no background or border (photos keep their white tile). */
+.ov-modal .ov-pd__related .ov-mini { background: transparent; border: 0; padding: 0; }
+/* Product modal on tablet/desktop: Key highlights and Specifications have no background (section and the highlight tiles). */
+@media (min-width: 768px) {
+  .ov-modal .ov-pd__details > section { background: transparent; border: 0; }
+  .ov-modal .ov-pd__details .ov-hl__item { background: transparent; }
+}
+/* Product cards: no gray hover veil. The photo still opens Quick View; a small dark label shows on hover instead. */
+.ov-card__quick { background: transparent; color: transparent; }
+.ov-card__quick::after { content: "Quick View"; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(17,24,39,.85); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
+/* Product cards: finish colours as a column of circles on the right of the photo; first 3, then a "+N" button. */
+.ov-card__media:has(.ov-card__colors) { padding-right: 40px; }
+.ov-card__colors { position: absolute; top: 9px; right: 7px; bottom: 9px; padding: 5px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 9px; overflow-y: auto; scrollbar-width: none; } /* 5px padding (offsets moved out by 5px, so dots stay put): room for the hover-scaled dot + white ring, which the scroll box would otherwise clip */
+.ov-card__color { flex: none; display: block; width: 18px; height: 18px; border-radius: 999px; background: var(--c); border: 1px solid rgba(0,0,0,.2); box-shadow: 0 0 0 2px #fff; transition: transform .15s; }
+.ov-card__color:hover, .ov-card__color:focus-visible { transform: scale(1.18); }
+.ov-card__color.is-extra { display: none; }
+.ov-card__colors.is-open .ov-card__color.is-extra { display: block; }
+.ov-card__more { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 4px; border: 1px solid #D1D5DB; border-radius: 999px; background: #fff; color: #374151; font: inherit; font-size: 10px; font-weight: 700; line-height: 1; cursor: pointer; transition: border-color .15s, color .15s; } /* "+N" hidden colours */
+.ov-card__more:hover, .ov-card__more:focus-visible { border-color: #374151; color: #111827; }
+.ov-card__colors.is-open .ov-card__more, .ov-card__more[hidden] { display: none; } /* "+N" goes away once every colour is showing */
+/* ---------- Filter (chosen sub-category pages): red tab hanging from the banner; click slides a full-width red section down
+   between the banner and the tab, which then hangs from the section's bottom edge. Red with white text in both light and dark mode. ---------- */
+.ov-ftb { --tab-r: 18px; --tab-h: 42px; --ftb-red: var(--primary); position: relative; z-index: 6; display: flex; flex-direction: column; align-items: center; height: var(--tab-h); margin-bottom: 8px; scroll-margin-top: var(--header-h); color: #fff; }
+.ov-ftb__tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; flex: none; height: var(--tab-h); padding: 0 32px; border: 0; border-radius: 0 0 var(--tab-r) var(--tab-r); background: var(--ftb-red); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.22); transition: border-radius .3s ease, box-shadow .3s ease; }
+/* curved-in top corners where the tab meets the banner */
+.ov-ftb__tab::before, .ov-ftb__tab::after { content: ""; position: absolute; top: 0; width: var(--tab-r); height: var(--tab-r); pointer-events: none; }
+.ov-ftb__tab::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--tab-r) - .5px), var(--ftb-red) var(--tab-r)); }
+.ov-ftb__tab::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--tab-r) - .5px), var(--ftb-red) var(--tab-r)); }
+.ov-ftb:not(.is-open) .ov-ftb__tab:hover { --ftb-red: #8D2425; }
+/* the red section opens right under the banner; the tab hangs from its bottom edge like a pull handle
+   (visual order only, so the button still comes first for keyboard and screen readers) */
+.ov-ftb__drawer { order: 1; }
+.ov-ftb__tab { order: 2; }
+.ov-ftb__tab:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.ov-ftb__tab svg { transition: transform .45s ease; }
+/* 3px red line along the bottom of the banner, edge to edge; the tab hangs from it (all screen sizes) */
+.ov-ftb::before { content: ""; position: absolute; top: 0; left: 0; right: 0; z-index: 2; height: 3px; background: var(--primary); pointer-events: none; }
+.ov-ftb__badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #fff; color: var(--ftb-red); font-size: 12px; line-height: 1; }
+.ov-ftb.is-open .ov-ftb__tab svg { transform: rotate(180deg); }
+/* sliding section: grid row 0fr -> 1fr animates to the content's natural height */
+.ov-ftb__drawer { flex: none; display: grid; grid-template-rows: 0fr; width: 100%; background: var(--ftb-red); transition: grid-template-rows .7s cubic-bezier(.33,1,.68,1), box-shadow .7s ease; }
+.ov-ftb.is-open .ov-ftb__drawer { box-shadow: 0 14px 28px rgba(0,0,0,.3); }
+.ov-ftb.is-open .ov-ftb__drawer { grid-template-rows: 1fr; }
+.ov-ftb__clip { min-height: 0; overflow: hidden; }
+/* layout: [count · chips · Clear all | Sort by] then [Price choices in a row | Availability + any other groups under Sort by] */
+/* layout: [chips · Clear all] (only when a filter is on), then [Price | Sort by | ... Availability] */
+.ov-ftb__inner { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 36px; padding-top: 12px; padding-bottom: 14px; transform: translateY(-100%); transition: transform .7s cubic-bezier(.33,1,.68,1); }
+.ov-ftb.is-open .ov-ftb__inner { transform: none; }
+/* chips + Clear all sit in the main row between Sort by and Availability, level with the controls (own line on phones) */
+.ov-ftb__bar { order: 3; align-self: flex-end; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.ov-ftb__bar:not(:has(.ov-ftb__chip)) { display: none; }
+.ov-ftb__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ov-ftb__chips:empty { display: none; }
+.ov-ftb__chip { display: inline-flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; background: rgba(255,255,255,.16); color: #fff; font-size: 13px; text-decoration: none; }
+.ov-ftb__chip span { font-size: 17px; line-height: 1; }
+.ov-ftb__chip:hover { background: rgba(255,255,255,.28); }
+.ov-ftb__clear { font-size: 13px; font-weight: 600; color: #fff; text-decoration: underline; }
+.ov-ftb__clear[hidden] { display: none; }
+.ov-ftb__sort { order: 2; display: grid; gap: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+.ov-ftb__sort select { height: 28px; padding: 0 8px; text-transform: none; letter-spacing: 0; font-weight: 400; border: 0; background: #fff; color: #111827; font: inherit; font-size: 13px; cursor: pointer; }
+.ov-ftb__sort select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ov-ftb__groups { display: contents; }
+.ov-ftb__groups fieldset { order: 4; margin: 0 0 0 auto; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ov-ftb__groups .ov-ftb__price { order: 1; margin: 0; }
+.ov-ftb__groups legend { float: left; width: 100%; margin-bottom: 2px; padding: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+.ov-ftb__groups label { display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; color: #fff; cursor: pointer; }
+.ov-ftb__groups label span { color: rgba(255,255,255,.75); }
+.ov-ftb__groups label.is-empty { opacity: .45; cursor: default; }
+.ov-ftb__groups input { width: 15px; height: 15px; margin: 0; accent-color: #fff; }
+.ov-ftb__groups input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .ov-ftb { --tab-r: 14px; }
+  .ov-ftb { --tab-h: 40px; }
+  .ov-ftb__tab { padding: 0 26px; font-size: 14px; }
+  .ov-ftb__bar { order: 0; flex: 0 0 100%; align-self: auto; }
+  /* phones: one line per group, title on the left of its options */
+  .ov-ftb__inner { gap: 10px; }
+  .ov-ftb__groups fieldset, .ov-ftb__sort { flex: 0 0 100%; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .ov-ftb__groups legend { float: left; width: auto; margin: 0 2px 0 0; }
+  .ov-ftb__groups label { font-size: 12px; gap: 5px; }
+}
+/* Main Banner 4 (product reel): as wide as the category accordion (page gutter each side), like Main Banner 5. The reel shows whole at its
+   own aspect ratio (never cropped), so the height follows it. Video window with the big curve at the bottom-left. */
+.ov-mv--reel .ov-mv__stack { padding: 0 var(--gutter); }
+.ov-mv--reel .ov-mv__media { border-radius: 5px; border-bottom-left-radius: clamp(56px, 8vw, 120px); overflow: hidden; background: transparent; }
+.ov-mv--reel .ov-mv__media .ov-mv__video { display: block; width: 100%; height: auto; aspect-ratio: auto; border-radius: inherit; }
+/* Desktop: the whole 16:9 reel always fits on screen below the floating header, with 16px to spare top and bottom. On screens that are
+   wide for their height the window narrows (centred) instead of running off the top and bottom. */
+@media (min-width: 768px) { .ov-mv--reel .ov-mv__media { max-width: calc((100svh - var(--header-h) - 32px) * 16 / 9); margin-inline: auto; } }
+
+/* Main Banner 5: two equal halves, text left, looping video right (video fills its half). Heading + text slide in on scroll. */
+@media (min-width: 768px) {
+  .ov-mv--split .ov-mv__card:has(.ov-mv__video) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ov-mv--split .ov-mv__card:has(.ov-mv__video) .ov-mv__text { padding: clamp(32px, 4vw, 64px); }
+  .ov-mv--split .ov-mv__card:has(.ov-mv__video) { align-items: center; }
+}
+/* Main Banner 5 is as wide as the category accordion (page gutter each side); the video shows whole at its own aspect ratio (never cropped), so the height follows it. */
+.ov-mv--split .ov-mv__stack { padding: 0 var(--gutter); }
+.ov-mv--split .ov-mv__media { display: block; background: transparent; } /* no gray hairline at the rounded edges */
+.ov-mv--split .ov-mv__media .ov-mv__video { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .ov-mv--split .ov-mv__card .ov-mv__text { padding-left: 0; padding-right: 0; } } /* the gutter already insets it: text lines up with the video */
+/* no box behind the heading + text: they sit straight on the page background */
+.ov-mv--split .ov-mv__card { background: transparent; border: 0; }
+.ov-mv--split .ov-mv__card::before { content: none; }
+/* video window like Main Banner 2, with the big curve at the bottom-right */
+.ov-mv--split .ov-mv__media { border-radius: 5px; border-bottom-right-radius: clamp(56px, 8vw, 120px); overflow: hidden; }
+.ov-mv--split .ov-mv__media .ov-mv__video { border-radius: inherit; }
+.ov-mv--split .ov-mv__text p { max-width: 560px; }
+.ov-mv--split .ov-mv__text p + p { margin-top: -4px; }
+.ov-mv--split .ov-anim .ov-mv__text > * { opacity: 0; }
+.ov-mv--split .ov-anim.is-in .ov-mv__text > * { animation: ov-slide-in .9s cubic-bezier(.22,1,.36,1) .15s both; }
+.ov-mv--split .ov-anim.is-in .ov-mv__text > p { animation-delay: .45s; }
+.ov-mv--split .ov-anim.is-in .ov-mv__text > p + p { animation-delay: .65s; }
+
+/* Main Banner 2 also uses the split layout (class ov-mv--split): text left, video right at the same size as Main Banners 3 and 5; it keeps its own outline CTA and bottom-right curve. */
+/* Main Banner 3: Main Banner 5 mirrored. Video on the left (same half width), big curve at its bottom-left; text + CTA on the right. */
+@media (min-width: 768px) { .ov-mv--vleft .ov-mv__media { order: -1; } }
+.ov-mv--vleft .ov-mv__media { position: relative; border-bottom-right-radius: 5px; border-bottom-left-radius: clamp(56px, 8vw, 120px); }
+.ov-mv--vleft .ov-mv__media img.ov-mv__mark { right: auto; left: 28px; top: 24px; bottom: auto; }
+@media (max-width: 767px) { .ov-mv--vleft .ov-mv__media img.ov-mv__mark { left: 14px; top: 12px; } }
+.ov-mv--split .ov-anim.is-in .ov-mv__text > .ov-mv__cta { animation-delay: .65s; }
+
+/* ProntoFill page: the kettles carousel sits close under the "Why we created ProntoFill" section (~48px gap instead of 160px). */
+.shopify-section:has(> .ov-pf1):has(+ .shopify-section > .ov-best) > .ov-pf1 { padding-bottom: 48px; }
+.shopify-section:has(> .ov-pf1) + .shopify-section > .ov-best { padding-top: 0; }
+
+/* Main Banner 6: 3 tall photos side by side with small gaps; on phones all 3 still fit across the screen. */
+.ov-mb6 { padding: 0 0 64px; }
+.ov-mb6__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ov-mb6__item { display: block; aspect-ratio: 1 / 1; overflow: hidden; }
+.ov-mb6__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.ov-mb6__item:hover img { transform: scale(1.03); }
+.ov-mb6__item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+/* Prontofill_banner1: story text left, square photo right with a rounded bottom-right corner; stacked on phones. */
+.ov-pf1 { max-width: 1280px; margin: 0 auto; padding: 96px 52px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 80px; align-items: center; }
+.ov-pf1__text { display: flex; flex-direction: column; gap: 20px; }
+.ov-pf1__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+.ov-pf1 h2 { margin: 0; font-size: clamp(34px, 4.2vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; color: var(--fg); text-wrap: balance; }
+.ov-pf1__text p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--muted); max-width: 520px; }
+.ov-pf1__text strong { color: var(--fg); }
+.ov-pf1__media { position: relative; aspect-ratio: 1 / 1; border-radius: 5px 5px 120px 5px; overflow: hidden; }
+.ov-pf1__media > :first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ov-pf1__media:has(> video) { background-color: #000; aspect-ratio: 16 / 9; } /* clip is shot on black: any frame not yet drawn stays black, not gray */
+/* Video version: window ~20% bigger than the old .9fr column; section widens so the text column keeps its width. */
+@media (min-width: 900px) { .ov-pf1:has(.ov-pf1__media > video) { max-width: 1360px; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 56px; } }
+.ov-pf1__mark { position: absolute; left: 28px; top: 28px; width: 40px; height: auto; opacity: .6; z-index: 1; }
+@media (max-width: 899px) {
+  .ov-pf1 { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 56px var(--gutter); }
+  .ov-pf1__text p { font-size: 16px; }
+  .ov-pf1__media { border-radius: 5px 5px 80px 5px; }
+}
+
+/* Prontofill_banner2: wide clip (text baked in) on a full-width red band that matches the clip's red panel.
+   Phones: the real heading + text on the red, then a taller crop centered on the kettle. */
+.ov-pf2 { background: var(--pf2-bg); color: #fff; }
+.ov-pf2__inner { max-width: 1280px; margin: 0 auto; padding: 0 52px; } /* desktop: clip flush with the band's top and bottom */
+.ov-pf2__media { border-radius: 5px; overflow: hidden; }
+.ov-pf2__media video { display: block; width: 100%; height: auto; aspect-ratio: 2560 / 598; object-fit: cover; }
+.ov-pf2__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* desktop: the clip shows this text */
+.ov-pf2__text h2 { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.1; color: #fff; }
+.ov-pf2__text p { margin: 0; font-size: 16px; line-height: 1.5; color: #fff; }
+.ov-pf2__text strong { color: #fff; }
+@media (max-width: 767px) {
+  .ov-pf2__inner { padding: 40px var(--gutter); }
+  .ov-pf2__text { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .ov-pf2__media video { aspect-ratio: 16 / 9; object-position: 72% 50%; }
+}
+
+/* Prontofill_banner3: "How it works" steps. Each step = one transparent image (red panel, kettle rising above it);
+   number/title/text in white on the red, left of the kettle. Text scales with the tile (container units).
+   Desktop: 3 in a row, red arrows on the seams. Phones: full width, stacked, arrows pointing down. */
+.ov-pf3 { max-width: 1280px; margin: 0 auto; padding: 32px 52px 0; }
+.ov-pf3__head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 8px; }
+.ov-pf3__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+.ov-pf3 h2 { margin: 0; font-size: clamp(34px, 4.2vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; color: var(--fg); }
+.ov-pf3__steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ov-pf3__step { position: relative; container-type: inline-size; }
+.ov-pf3__step > img { display: block; width: 100%; height: auto; }
+.ov-pf3__text { position: absolute; left: 7%; top: 22%; width: 42%; display: flex; flex-direction: column; gap: 1.6cqw; color: #fff; }
+.ov-pf3__num { font-size: 10cqw; font-weight: 700; line-height: 1; }
+.ov-pf3__text h3 { margin: 0; font-size: max(14px, 4.6cqw); font-weight: 600; line-height: 1.2; color: #fff; }
+.ov-pf3__text p { margin: 0; font-size: max(12px, 3.5cqw); line-height: 1.45; color: rgba(255, 255, 255, .88); }
+.ov-pf3__arrow { position: absolute; z-index: 2; top: calc(56% - 22px); right: -28px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #A62A2B; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+@media (max-width: 767px) {
+  .ov-pf3 { padding: 24px var(--gutter) 0; }
+  .ov-pf3__head { margin-bottom: 8px; gap: 12px; }
+  .ov-pf3__steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ov-pf3__arrow { top: auto; right: auto; bottom: -32px; left: calc(28% - 21px); width: 42px; height: 42px; transform: rotate(90deg); }
+}
+
+/* Prontofill_banner4: "What's in it for you" benefits. 4 columns, red dot + title, muted line, hairline rules.
+   Tablet 2 columns, phones 1. Top spacing kept tight so it sits close under Prontofill_banner3. */
+.ov-pf4 { max-width: 1280px; margin: 0 auto; padding: 56px 52px 0; --pf4-rule: color-mix(in srgb, var(--fg) 12%, transparent); }
+.ov-pf4__head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.ov-pf4__eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+.ov-pf4 h2 { margin: 0; font-size: clamp(34px, 4.2vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; color: var(--fg); }
+.ov-pf4__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 40px; border-top: 1px solid var(--pf4-rule); }
+.ov-pf4__item { padding: 28px 0; border-bottom: 1px solid var(--pf4-rule); display: flex; flex-direction: column; gap: 8px; }
+.ov-pf4__item h3 { margin: 0; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 12px; color: var(--fg); }
+.ov-pf4__dot { width: 10px; height: 10px; border-radius: 50%; background: #A62A2B; flex: none; }
+.ov-pf4__item p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); padding-left: 22px; }
+@media (max-width: 899px) { .ov-pf4__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .ov-pf4 { padding: 40px var(--gutter) 0; }
+  .ov-pf4__head { margin-bottom: 24px; }
+  .ov-pf4__list { grid-template-columns: minmax(0, 1fr); }
+  .ov-pf4__item { padding: 20px 0; }
+}
+
+/* Prontofill_banner5: full-width red band as tall as the photo. Photo (whole, never cropped) bleeds from the left edge
+   and takes 55% of the width; heading + text on the right, lined up with the 1280px content edge.
+   Under 1200px the text can't fit beside a full photo, so it stacks: photo on top, text below. */
+.ov-pf5 { margin-top: 56px; background: var(--pf5-bg); color: #fff; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); align-items: center; }
+.ov-pf5__media { position: relative; }
+.ov-pf5__media > :first-child { width: 100%; height: auto; display: block; }
+.ov-pf5__mark { position: absolute; right: 28px; bottom: 24px; width: 40px; height: auto; opacity: .9; z-index: 1; filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); } /* white counter in the clip: shadow keeps the mark readable */
+@media (max-width: 767px) { .ov-pf5__mark { right: 14px; bottom: 12px; width: 32px; } }
+.ov-pf5__text { padding: 28px max(52px, calc(50vw - 588px)) 28px 56px; display: flex; flex-direction: column; gap: 18px; }
+.ov-pf5 h2 { margin: 0; font-size: clamp(32px, 3vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.ov-pf5__text p { margin: 0; font-size: 16px; line-height: 1.6; color: #fff; max-width: 560px; }
+@media (max-width: 1199px) {
+  .ov-pf5 { grid-template-columns: minmax(0, 1fr); }
+  .ov-pf5__text { padding: 48px var(--gutter) 56px; gap: 20px; }
+}
+@media (max-width: 899px) { .ov-pf5 { margin-top: 40px; } }
+
+/* Prontofill_banner6: closing call to action, centered. */
+.ov-pf6 { max-width: 1280px; margin: 0 auto; padding: 104px 52px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.ov-pf6 h2 { margin: 0; max-width: 900px; font-size: clamp(34px, 4.2vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; color: var(--fg); text-wrap: balance; }
+.ov-pf6 p { margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.ov-pf6__btn { margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 32px; background: #A62A2B; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-radius: 4px; transition: background-color .2s; }
+.ov-pf6__btn:hover { background: #8E2223; }
+.ov-pf6__btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 767px) { .ov-pf6 { padding: 64px var(--gutter); } .ov-pf6 p { font-size: 16px; } }
+
+/* Sub-category tiles: 2x2 photo grid under a category banner. Leaf shape: big rounded top-left + bottom-right corners. */
+.ov-subtiles{--subtiles-gap:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--subtiles-gap);margin:28px auto 8px}
+/* odd number of boxes: the last one sits alone, centered, at the same size as the others */
+.ov-subtiles__item:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - var(--subtiles-gap))/2)}
+.ov-subtiles__item{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:44px 8px 44px 8px;color:#fff;text-decoration:none;background:#222}
+.ov-subtiles__item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ov-subtiles__item::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
+.ov-subtiles__cap{position:absolute;left:28px;right:24px;bottom:22px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.ov-subtiles__title{font-size:clamp(18px,2.2vw,28px);font-weight:600;line-height:1.15}
+.ov-subtiles__sub{font-size:clamp(13px,1.15vw,16px);line-height:1.35;opacity:.9}
+/* Label then sub-text ease up once the tile scrolls into view (main-collection.liquid adds .is-anim / .is-in; --d staggers the right column). */
+.ov-subtiles.is-anim .ov-subtiles__cap>*{opacity:0}
+.ov-subtiles.is-anim .is-in .ov-subtiles__title{animation:ov-cap-up .9s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + .1s) both}
+.ov-subtiles.is-anim .is-in .ov-subtiles__sub{animation:ov-cap-up .9s cubic-bezier(.22,1,.36,1) calc(var(--d,0s) + .3s) both}
+.ov-subtiles__item:hover img,.ov-subtiles__item:focus-visible img{transform:scale(1.05)}
+.ov-subtiles__item:focus-visible{outline:3px solid var(--accent,#e30613);outline-offset:3px}
+@media (max-width:767px){
+  .ov-subtiles{--subtiles-gap:10px;margin-top:18px;margin-bottom:8px}
+  .ov-subtiles__item{aspect-ratio:1/1;border-radius:26px 5px 26px 5px}
+  .ov-subtiles__cap{left:12px;right:10px;bottom:12px}.ov-subtiles__title{font-size:15px}.ov-subtiles__sub{display:none}
+}
+/* Main category pages: a heading before each sub-category group of product cards (added by main-collection.liquid). */
+.ov-grid__group { grid-column: 1 / -1; margin: 28px 0 -4px; font-size: clamp(20px, 2vw, 26px); }
+.ov-grid__group:first-child { margin-top: 0; }
+
+/* Home scroll tour (sections/ovente-scroll-tour.liquid): the section is --tour-len tall; its stage sticks to the screen while the
+   page scrolls and the scroll drives the video. Undo the plain hero's fixed height / overflow (overflow would break sticky) and its loader. */
+.ov-hero.ov-tour { height: calc(var(--tour-len, 800svh) + 100svh); overflow: visible; background: #000; }
+.ov-hero.ov-tour::before, .ov-hero.ov-tour::after { content: none; }
+.ov-tour__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
+.ov-hero.ov-tour .ov-tour__stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ov-hero.ov-tour .ov-tour__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.ov-hero.ov-tour .ov-tour__still.is-on { opacity: 1; }
+/* Room caption chip: fades in with the room's photo, one line on the wall at the top left (13.5vh clears every room's products,
+   incl. the narrow band between the cabinet and the utensil rail on Main Countertop). Phones show it under the strip instead. */
+.ov-tour__cap { position: absolute; left: var(--gutter); top: 13.5vh; z-index: 1; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 2 * var(--gutter) - 60px); margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(13,13,18,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: rgba(255,255,255,.86); font-size: clamp(13px, 1.1vw, 16px); line-height: 1.3; white-space: nowrap; opacity: 0; translate: 0 6px; transition: opacity .35s ease, translate .35s ease; pointer-events: none; }
+.ov-tour__cap strong { color: #fff; font-weight: 700; }
+.ov-tour__cap strong::after { content: ""; display: inline-block; width: 1px; height: .9em; margin-left: 10px; vertical-align: -.1em; background: rgba(255,255,255,.4); }
+.ov-tour__cap.is-on { opacity: 1; translate: 0 0; }
+.ov-tour__cap--right { left: auto; right: var(--gutter); }
+.ov-tour__now-cap { display: none; }
+.ov-tour__intro { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 22px; padding: 0 var(--gutter) 146px; /* headline sits low, just above the "Scroll to explore" cue and the Skip tour button */ text-align: center; color: #fff; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 45%); }
+.ov-tour__headline { margin: 0; font-size: clamp(34px, 5.6vw, 80px); font-weight: 800; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0,0,0,.45); animation: ov-cap-up 1s cubic-bezier(.22,1,.36,1) .2s both; }
+.ov-tour__cue { position: absolute; left: 50%; bottom: 92px; translate: -50% 0; display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.5); animation: ov-cap-up 1s cubic-bezier(.22,1,.36,1) .6s both; }
+.ov-tour__cue svg { animation: ov-tour-bob 1.6s ease-in-out infinite; }
+@keyframes ov-tour-bob { 50% { transform: translateY(5px); } }
+/* Tour pre-loader: covers the first frame until the video is downloaded, then fades; the headline/cue wait for it. */
+.ov-tour__loader { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(0,0,0,.72); color: #fff; transition: opacity .6s ease, visibility 0s linear .6s; }
+.ov-tour__loader img { width: clamp(140px, 16vw, 220px); height: auto; animation: ov-tour-pulse 1.6s ease-in-out infinite; }
+.ov-tour__bar { position: relative; width: clamp(160px, 18vw, 240px); height: 2px; overflow: hidden; background: rgba(255,255,255,.22); border-radius: 2px; }
+.ov-tour__bar > span { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.ov-tour__loader.is-indeterminate .ov-tour__bar > span { right: auto; width: 35%; transform: none; transition: none; animation: ov-tour-slide 1.1s ease-in-out infinite; }
+.ov-tour__loader.is-indeterminate .ov-tour__pct { visibility: hidden; }
+.ov-tour__pct { font-size: 11px; font-weight: 700; letter-spacing: .18em; font-variant-numeric: tabular-nums; opacity: .8; }
+.ov-tour.is-ready .ov-tour__loader { opacity: 0; visibility: hidden; }
+.ov-tour:not(.is-ready) .ov-tour__intro, .ov-tour:not(.is-ready) .ov-tour__intro * { animation-play-state: paused; }
+@keyframes ov-tour-pulse { 50% { opacity: .55; } }
+@keyframes ov-tour-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+/* Tour room selector: dots down the middle of the right edge. Active room = OVENTE red dot (white ring); its name flashes in a
+   charcoal pill beside it for ~2 s when the room changes (.is-flash), and shows on hover/focus for any dot. */
+.ov-tour__rooms { position: absolute; right: 10px; top: 50%; translate: 0 -50%; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; opacity: 0; transition: opacity .6s ease .3s; }
+.ov-tour.is-ready .ov-tour__rooms { opacity: 1; }
+.ov-tour__room { position: relative; display: flex; align-items: center; padding: 4px 2px 4px 8px; border: 0; background: none; color: #fff; cursor: pointer; font: inherit; }
+.ov-tour__room-dot { width: 16px; height: 16px; flex: none; border: 2px solid #fff; border-radius: 50%; background: rgba(13,13,18,.25); box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: background-color .3s ease, transform .3s ease; }
+.ov-tour__room[aria-current] .ov-tour__room-dot { background: var(--primary); transform: scale(1.3); }
+.ov-tour__room-label { position: absolute; right: calc(100% + 4px); top: 50%; translate: 0 -50%; padding: 7px 14px; border-radius: 999px; background: rgba(13,13,18,.88); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+.ov-tour__room.is-flash .ov-tour__room-label, .ov-tour__room:hover .ov-tour__room-label, .ov-tour__room:focus-visible .ov-tour__room-label { opacity: 1; transform: none; }
+.ov-tour__room:focus-visible { outline: none; }
+.ov-tour__room:focus-visible .ov-tour__room-dot { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 767px) { .ov-tour__room { padding: 3px 2px 3px 8px; } .ov-tour__room-dot { width: 13px; height: 13px; } .ov-tour__room-label { padding: 5px 10px; font-size: 11px; } }
+
+/* Frosted glass: the menu bar (whenever it shows a colour), the desktop dropdown panels and the phone menu drawer.
+   The blur sits on the header's ::after so the header itself never becomes a backdrop root (that would stop the dropdown from blurring the page). Browsers without backdrop-filter keep the solid colours. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ov-header, .ov-mega, .ov-drawer__panel { --hdr-glass: color-mix(in srgb, var(--hdr-bg) 55%, transparent); }
+  .ov-header { background-color: var(--hdr-glass); }
+  .ov-header::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+  .ov-mega, .ov-drawer__panel { background: var(--hdr-glass); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+  .ov-drawer__scrim { background: rgba(0,0,0,.35); }
+  /* Clear header at the top of hero/banner pages stays clear, with no blur. */
+  @media (min-width: 768px) {
+    body:has(#MainContent > .shopify-section:first-child > :is(.ov-hero, .ov-pbanner, .ov-slides):first-of-type):not(.is-locked) .ov-header:not(.is-scrolled):not(:hover):not(:has(:focus-visible)):not(:has(.ov-mega.is-open))::after { content: none; }
+  }
+  @media (max-width: 767px) { .ov-header:not(.is-scrolled)::after { content: none; } }
+}
+
+/* Product hotspots: a layer cropped exactly like the video (16:9 covering the stage), so each dot stays on its product at any
+   screen size. Dots show, pulse and take clicks only while their room's photo is on (.is-on); the tooltip shows on hover / focus. */
+.ov-tour__hots { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; width: max(100%, 100svh * 16 / 9); aspect-ratio: 16 / 9; pointer-events: none; }
+.ov-tour__hot { position: absolute; left: var(--x); top: var(--y); width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; visibility: hidden; opacity: 0; transition: opacity .35s ease, visibility 0s linear .35s; }
+.ov-tour__hot.is-on { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .35s ease; }
+.ov-tour__hot::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.ov-tour__hot::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 2px solid #fff; animation: ov-hot-pulse 2s ease-out infinite; }
+@keyframes ov-hot-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.6); opacity: 0; } }
+.ov-tour__hot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ov-tour__tip { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 4px; padding: 6px 11px; border-radius: 999px; background: rgba(13,13,18,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; opacity: 0; transition: opacity .2s ease, translate .2s ease; pointer-events: none; }
+.ov-tour__hot:hover .ov-tour__tip, .ov-tour__hot:focus-visible .ov-tour__tip { opacity: 1; translate: -50% 0; }
+.ov-tour__hot--below .ov-tour__tip { bottom: auto; top: calc(100% + 4px); translate: -50% -4px; } /* dots near the top: tooltip opens below, clear of the menu bar */
+/* Skip tour: frosted pill centred under the "Scroll to explore" cue, like the room caption chips. */
+.ov-tour__skip { position: absolute; left: 50%; translate: -50% 0; bottom: 36px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(13,13,18,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.ov-tour__skip:hover { background: rgba(13,13,18,.8); border-color: rgba(255,255,255,.5); }
+.ov-tour__skip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ov-tour__now { display: none; } /* current room name: phones only */
+/* Phones: the whole screen holds still while the tour plays: a full-width strip (whole 16:9 frame, no crop) under the menu, and
+   below it a panel with the headline, the current room's name and the cue. The page only scrolls on after the last room.
+   Half the desktop scroll length. Room names show in the panel, so they don't flash over the video. */
+@media (max-width: 767px) {
+  .ov-hero.ov-tour { --strip: 56.25vw; --intro-h: 190px; height: calc(var(--header-h) + var(--strip) + var(--intro-h) + var(--tour-run, 400svh)); background: var(--bg); }
+  .ov-tour__stage { height: calc(var(--header-h) + var(--strip) + var(--intro-h)); background: var(--bg); }
+  .ov-tour__stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--header-h); background: #000; }
+  .ov-hero.ov-tour .ov-tour__stage > video, .ov-hero.ov-tour .ov-tour__still { top: var(--header-h); height: var(--strip); }
+  .ov-tour__intro { top: calc(var(--header-h) + var(--strip)); bottom: 0; justify-content: flex-start; gap: 8px; padding: 22px var(--gutter) 0; background: none; color: var(--fg); opacity: 1 !important; }
+  .ov-tour__headline { font-size: 30px; text-shadow: none; }
+  .ov-tour__cap { display: none; }
+  .ov-tour__now-cap { display: block; min-height: 2.6em; margin: -6px 0 0; font-size: 13px; line-height: 1.3; color: var(--muted); opacity: 0; transition: opacity .35s ease; } /* 2 lines kept, so the cue never jumps */
+  .ov-tour__now-cap.is-on { opacity: 1; }
+  .ov-tour__now { display: block; min-height: 1.4em; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .04em; color: color-mix(in srgb, var(--primary) 70%, var(--fg)); } /* lifted red: readable on black and white */
+  .ov-tour__cue { position: static; translate: none; margin-top: 10px; text-shadow: none; } /* sits right under the room name */
+  .ov-tour__rooms { top: calc(var(--header-h) + var(--strip) / 2); }
+  .ov-tour__room { padding: 2px 2px 2px 8px; }
+  .ov-tour__room.is-flash:not(:hover):not(:focus-visible) .ov-tour__room-label { opacity: 0; }
+  .ov-tour__loader { top: var(--header-h); bottom: auto; height: var(--strip); }
+  .ov-tour__hots { top: var(--header-h); translate: -50% 0; width: 100%; } /* phones: on the full-width 16:9 strip */
+  .ov-tour__hot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  .ov-tour__hot::before, .ov-tour__hot::after { inset: 9px; }
+  .ov-tour__skip { bottom: auto; top: calc(var(--header-h) + var(--strip) - 42px); padding: 6px 12px; font-size: 12px; } /* bottom centre of the video strip */
+}
+/* Phones: "Our Products" sits right under the tour panel and holds still while the tour plays: the sections after the tour are
+   pulled up by the tour's scroll length and pushed back down at the same rate as the page scrolls (a scroll-linked animation,
+   run by the browser, so no jitter). Browsers without scroll-linked animations show empty space under the panel instead. */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 767px) {
+    .ov-hero.ov-tour { margin-bottom: calc(var(--tour-run, 400svh) * -1); }
+    body:has(.ov-tour) :is(#MainContent > .shopify-section:has(> .ov-tour) ~ .shopify-section, .shopify-section-group-footer-group) {
+      animation: ov-tour-hold linear both; animation-timeline: scroll(root block); animation-range: 0 var(--tour-run, 400svh); }
+  }
+}
+@keyframes ov-tour-hold { from { transform: translateY(0); } to { transform: translateY(var(--tour-run, 400svh)); } }

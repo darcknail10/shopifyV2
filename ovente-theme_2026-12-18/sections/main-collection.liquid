@@ -1,0 +1,232 @@
+{%- comment -%}
+  Banner + title per tag page (/collections/all/<tag>). Rows come from the "banners" setting: tag|Title|banner-file.webp
+  (file is optional; a row without one shows the title only).
+{%- endcomment -%}
+{%- assign tag = current_tags.first | handleize -%}
+{%- comment -%} A real collection (not /collections/all) uses its own handle as the banner key, so it works even with no products. {%- endcomment -%}
+{%- if tag == blank and collection.handle != 'all' -%}{%- assign tag = collection.handle -%}{%- endif -%}
+{%- assign heading = collection.title -%}
+{%- assign banner = '' -%}{%- assign subtext = '' -%}{%- assign banner_pos = '' -%}
+{%- if collection.handle == 'all' and tag == blank -%}{%- assign heading = '' -%}{%- endif -%}
+{%- if tag != blank -%}
+  {%- assign heading = tag | replace: '-', ' ' | capitalize -%}
+  {%- assign rows = section.settings.banners | newline_to_br | split: '<br />' -%}
+  {%- for row in rows -%}
+    {%- assign cols = row | split: '|' -%}
+    {%- assign key = cols[0] | strip -%}
+    {%- if key == tag -%}
+      {%- assign heading = cols[1] | strip -%}
+      {%- assign banner = cols[2] | strip -%}
+      {%- assign subtext = cols[3] | strip -%}
+      {%- assign banner_pos = cols[4] | strip -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- comment -%} The layout <head> can't read these rows, so give tag pages their real name in the tab title and description. {%- endcomment -%}
+  {%- assign title_plain = heading | replace: '<br>', ' ' | strip_html | strip -%}
+  {%- assign desc_plain = subtext | replace: '<br>', ' ' | strip_html | strip -%}
+  <script>
+    document.title = {{ title_plain | append: ' – ' | append: shop.name | json }}{% if current_page != 1 %} + {{ ' – Page ' | append: current_page | json }}{% endif %};
+    {%- if desc_plain != blank %}
+    (function (d) { var m = document.querySelector('meta[name="description"]'); if (m) m.content = d; })({{ desc_plain | append: ' Shop ' | append: title_plain | append: ' at the official OVENTE store.' | json }});
+    {%- endif %}
+  </script>
+  <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | append: '/' | json }} },
+      { "@type": "ListItem", "position": 2, "name": {{ title_plain | json }}, "item": {{ canonical_url | json }} } ] }
+  </script>
+{%- endif -%}
+{%- assign has_slides = false -%}
+{%- if tag != blank -%}
+  {%- assign slide_rows = section.settings.slides | newline_to_br | split: '<br />' -%}
+  {%- for row in slide_rows -%}{%- assign k = row | split: '|' | first | strip -%}{%- if k == tag -%}{%- assign has_slides = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- if has_slides -%}
+  {%- render 'collection-slideshow', rows: section.settings.slides, tag: tag, label: heading -%}
+  {%- assign heading = '' -%}
+{%- elsif banner != blank -%}
+  <div class="ov-pbanner{% if banner == 'parts-banner.webp' %} ov-pbanner--parts{% endif %}{% if banner_pos != blank %} ov-pbanner--{{ banner_pos | handleize }}{% endif %}">
+    {%- if banner contains '.mp4' -%}
+      <video src="{{ banner | asset_url }}" poster="{{ banner | replace: '.mp4', '.webp' | asset_url }}" width="2000" height="1116" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+    {%- else -%}
+      <img src="{{ banner | asset_url }}" alt="" width="2000" height="982" fetchpriority="high">
+    {%- endif -%}
+    <img class="ov-pbanner__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">
+    <div class="ov-pbanner__title ov-container"><h1>{{ heading }}</h1>{% if subtext != blank %}<p class="ov-pbanner__sub">{{ subtext }}</p>{% endif %}</div>
+  </div>
+{%- endif -%}
+{%- comment -%} 2x2 photo tiles under the banner, from the "Sub-category tiles" setting: page-tag|Label|image-file|link[|image focus %][|sub-text].
+     Label + sub-text ease up when the tile scrolls into view (script at the end of the nav). {%- endcomment -%}
+{%- if tag != blank -%}
+  {%- assign tile_rows = section.settings.tiles | newline_to_br | split: '<br />' -%}
+  {%- capture tiles_html -%}
+    {%- for row in tile_rows -%}
+      {%- assign cols = row | split: '|' -%}
+      {%- assign k = cols[0] | strip -%}
+      {%- if k != tag -%}{%- continue -%}{%- endif -%}
+      {%- assign t_focus = cols[4] | strip -%}{%- assign t_sub = cols[5] | strip -%}
+      <a class="ov-subtiles__item" href="{{ cols[3] | strip }}">
+        <img src="{{ cols[2] | strip | asset_url }}" alt="" width="900" height="560" loading="lazy"{% if t_focus != blank %} style="object-position: {{ t_focus }}% 50%"{% endif %}>
+        <span class="ov-subtiles__cap"><span class="ov-subtiles__title">{{ cols[1] | strip }}</span>{% if t_sub != blank %}<span class="ov-subtiles__sub">{{ t_sub }}</span>{% endif %}</span>
+      </a>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if tiles_html != blank -%}
+    <nav class="ov-subtiles ov-container" aria-label="{{ heading | strip_html | escape }} categories" data-subtiles>{{ tiles_html }}</nav>
+    <script>
+      (function () {
+        var n = document.currentScript.previousElementSibling, items = n.querySelectorAll('.ov-subtiles__item');
+        if (!('IntersectionObserver' in window)) { items.forEach(function (a) { a.classList.add('is-in'); }); return; }
+        n.classList.add('is-anim');
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var a = e.target, img = a.querySelector('img'), go = function () { a.classList.add('is-in'); };
+            io.unobserve(a);
+            /* wait for the photo: on load the tiles are already on screen, so the captions would animate over an empty box */
+            if (!img || img.complete) go(); else { img.addEventListener('load', go, { once: true }); img.addEventListener('error', go, { once: true }); }
+          });
+        }, { threshold: .35 });
+        items.forEach(function (a, i) { a.style.setProperty('--d', (i % 2) * .12 + 's'); io.observe(a); });
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+{%- comment -%} Pages listed in "Pages without product cards" show only their banner (and tiles): no price filter, cards or sort. {%- endcomment -%}
+{%- assign no_cards = false -%}
+{%- assign nc_tags = section.settings.no_cards_tags | newline_to_br | replace: '<br />', ',' | split: ',' -%}
+{%- for t in nc_tags -%}{%- assign tt = t | strip -%}{%- if tt != blank and tt == tag -%}{%- assign no_cards = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- unless no_cards -%}
+{%- comment -%} Price range filter bar right under the banner, only on the sub-categories listed in the "Price filter" setting. {%- endcomment -%}
+{%- comment -%} Hidden sub-categories (removed from the menu): Blankets, Towels & Robes, Cleaning. Their cards are skipped below, and the price filter leaves them out of its counts. {%- endcomment -%}
+{%- assign hidden_list = 'blankets,bathrobes,cleaning,outdoor-camping,charcoal-grills,tent,hammocks-sleeping-bags,outdoor-chairs,wagons-coolers,travel-mirrors,hair-dryers,handheld-hair-dryers' -%}
+{%- assign pf_tags = section.settings.price_filter_tags | newline_to_br | replace: '<br />', ',' | split: ',' -%}
+{%- for t in pf_tags -%}
+  {%- assign tt = t | strip -%}
+  {%- if tt != blank and tt == tag -%}{%- render 'price-range', max: 200, hidden_list: hidden_list -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+<section class="ov-collection ov-container" data-section-id="{{ section.id }}">
+  {%- if banner == blank and heading != blank -%}<h1>{{ heading }}</h1>{%- endif -%}
+  {%- if collection.description != blank -%}<div class="rte" style="color: var(--muted)">{{ collection.description }}</div>{%- endif -%}
+  {%- comment -%} Category pages list every product on one page (biggest is ~74) so the low-to-high price order below covers the whole category. {%- endcomment -%}
+  {%- assign per_page = 24 -%}{%- if tag != blank or collection.sort_by == 'price-ascending' -%}{%- assign per_page = 96 -%}{%- endif -%}
+  {%- comment -%} Main category pages (the ones with sub-category tiles): each card gets data-g = the first tile (in tile order) whose
+      tag or collection it belongs to; cards in none go in a last "More …" group. The script below groups the cards and adds a heading per group. {%- endcomment -%}
+  {%- assign g_keys = '' -%}{%- assign g_names = '' -%}
+  {%- if tag != blank -%}
+    {%- for row in tile_rows -%}
+      {%- assign cols = row | split: '|' -%}
+      {%- assign k = cols[0] | strip -%}
+      {%- if k != tag -%}{%- continue -%}{%- endif -%}
+      {%- assign gk = cols[3] | strip | split: '/' | last -%}
+      {%- assign g_keys = g_keys | append: gk | append: '|' -%}
+      {%- assign g_names = g_names | append: cols[1] | strip | append: '|' -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign g_list = g_keys | split: '|' -%}
+  {%- if g_keys != blank -%}{%- assign g_more = heading | strip_html | strip | default: 'Products' -%}{%- assign g_names = g_names | append: 'More ' | append: g_more -%}{%- endif -%}
+  {%- paginate collection.products by per_page -%}
+    <div class="ov-grid"{% if g_keys != blank %} data-groups="{{ g_names | escape }}"{% endif %}>
+      {%- for product in collection.products -%}
+        {%- assign hidden_tags = hidden_list | split: ',' -%}
+        {%- assign is_hidden = false -%}
+        {%- for t in hidden_tags -%}{%- if product.tags contains t -%}{%- assign is_hidden = true -%}{%- endif -%}{%- endfor -%}
+        {%- if is_hidden or product.title contains 'Heater' -%}{%- continue -%}{%- endif -%}
+        {%- if g_keys != blank -%}
+          {%- assign gi = g_list.size -%}
+          {%- assign p_cols = product.collections | map: 'handle' -%}
+          {%- for k in g_list -%}{%- if product.tags contains k or p_cols contains k -%}{%- assign gi = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- capture card -%}{% render 'product-card', product: product %}{%- endcapture -%}
+          {%- capture tag_g -%}<article class="ov-card" data-g="{{ gi }}">{%- endcapture -%}
+          {{ card | replace_first: '<article class="ov-card">', tag_g }}
+        {%- else -%}
+          {% render 'product-card', product: product %}
+        {%- endif -%}
+      {%- else -%}
+        <p style="color: var(--muted)">No products found.</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <div class="ov-pagination">{{ paginate | default_pagination }}</div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+{%- endunless -%}
+{%- if tag != blank and no_cards == false -%}
+<script>
+  /* Category pages: product cards sorted by what each card shows (Shopify's own price sort uses a product's cheapest
+     variant, which can differ from the card). Price low to high by default; high to low or Capacity when chosen
+     (capacity is read from the title, e.g. "1.7L", "1.5 Liter", "12-Cup", "5 Qt"; cards without one go last);
+     "Featured" keeps the store order. On main category pages the cards are first grouped by sub-category (data-g, tile order),
+     sorted inside each group, with a heading before each group. */
+  (function () {
+    var by = new URLSearchParams(location.search).get('sort_by') || 'price-ascending';
+    var grid = document.querySelector('[data-section-id="{{ section.id }}"] .ov-grid');
+    if (!grid) return;
+    var names = grid.dataset.groups ? grid.dataset.groups.split('|') : null;
+    if (by === 'manual' && !names) return;
+    var grp = function (c) { return names ? +c.dataset.g : 0; };
+    var price = function (c) { var e = c.querySelector('.ov-price'); return e ? parseFloat(e.textContent.replace(/[^0-9.]/g, '')) || 0 : 0; };
+    var litres = { l: 1, liter: 1, litre: 1, ml: .001, qt: .946, quart: .946, cup: .237, oz: .0296 };
+    var capacity = function (c) { /* ponytail: title text only; switch to a capacity metafield once the product data has one */
+      var t = (c.querySelector('.ov-card__title') || c).textContent.toLowerCase();
+      var m = t.match(/(\d+(?:\.\d+)?)\s*-?\s*(ml|liters?|litres?|l|quarts?|qt|cups?|oz)\b/);
+      return m ? +m[1] * litres[m[2].replace(/s$/, '')] : Infinity;
+    };
+    var key = by === 'capacity' ? capacity : price, dir = by === 'price-descending' ? -1 : 1;
+    Array.prototype.slice.call(grid.querySelectorAll(':scope > .ov-card'))
+      .map(function (c, i) { return { c: c, g: grp(c), v: by === 'manual' ? 0 : key(c), i: i }; })
+      .sort(function (x, y) { return (x.g - y.g) || (x.v === y.v ? 0 : dir * (x.v < y.v ? -1 : 1)) || x.i - y.i; })
+      .forEach(function (o, n, all) {
+        if (names && (n === 0 || all[n - 1].g !== o.g)) {
+          var h = document.createElement('h2');
+          h.className = 'ov-grid__group';
+          h.textContent = names[o.g] || '';
+          grid.appendChild(h);
+        }
+        grid.appendChild(o.c);
+      });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tiles",
+      "label": "Sub-category tiles (2 per row under the banner)",
+      "info": "One tile per line: page-tag|Label|image-file|link|focus %|sub-text. Focus (0 = left, 100 = right) picks which part of the photo shows; leave it empty (||) to keep the centre. Sub-text is the short line under the label (hidden on phones).",
+      "default": "kettles|Glass Kettles|kettle-slide-glass.webp|/collections/all/glass-kettles|50|Watch the water glow as it boils\nkettles|Stainless Steel Kettles|kettle-slide-stainless.webp|/collections/all/stainless-steel-kettles|58|Sleek, durable and quick to boil\nkettles|BPA-Free Kettles|kettle-slide-bpa.webp|/collections/all/bpa-free-kettles|50|Bright colors, made without BPA\nkettles|ProntoFill|kettle-slide-prontofill.webp|/collections/all/prontofill|62|Fill through the lid, no opening needed\ncoffee|Coffee, Espresso & French Press|coffee-tile-makers.webp|/collections/all/coffee-makers||Brew your perfect cup at home\ncoffee|Grinders & Frothers|coffee-tile-grinders-frothers.webp|/collections/all/grinders-frothers||Fresh grounds and silky foam\ncoffee|Teapots|coffee-tile-teapots.webp|/collections/all/teapots|80|Steep loose-leaf tea with ease\ncooking|Burners|cooking-tile-burners.webp|/collections/all/burners||Extra cooktop space, anywhere\ncooking|Fryers|cooking-tile-fryers.webp|/collections/all/fryers||Crispy favorites, less hassle\ncooking|Grills|cooking-tile-grills.webp|/collections/all/grills||Indoor grilling in any season\ncooking|Bakeware & Roasting|cooking-tile-bakeware.webp|/collections/all/bakeware||From cookies to Sunday roast\ncooking|Slow Cookers, Toasters & Steamers|cooking-tile-steamers.webp|/collections/slow-cookers-steamers||Set it, toast it, steam it\ncooking|Electric Skillets & Griddles|cooking-tile-skillets.webp|/collections/all/electric-skillets||Pancakes, stir-fries and more\ncooking|Food Processors|cooking-tile-processors.webp|/collections/all/food-processors||Chop, slice and shred in seconds\ncooking|Pasta Makers|cooking-tile-pasta.webp|/collections/all/pasta-makers|16|Fresh homemade pasta, made easy\nblend-mix|Countertop Blenders|blend-tile-countertop-blenders.webp|/collections/all/countertop-blenders||Smoothies, shakes and soups\nblend-mix|Juicers|blend-tile-juicers.webp|/collections/all/juicers||Fresh juice every morning\nblend-mix|Hand Blenders|blend-tile-hand-blenders.webp|/collections/all/hand-blenders||Blend right in the pot\nblend-mix|Mixers|blend-tile-mixers.webp|/collections/all/mixers|65|Whip, knead and mix with ease\nblend-mix|Frozen Treat & Party Makers|blend-tile-frozen-treat.webp|/collections/all/frozen-treat||Sweet treats for every party\nserveware|Chocolate Fountains|serve-tile-chocolate.webp|/collections/all/chocolate-fountains|58|The centerpiece of any party\nserveware|Pitchers & Flasks|serve-tile-pitchers.webp|/collections/all/pitcher-flask|55|Serve drinks just right\nserveware|Gravy Boats & Food Warmers|serve-tile-gravy-warmers.webp|/collections/gravy-boats-food-warmers|35|Keep every dish warm to serve\nserveware|Dinnerware & Utensils|serve-tile-dinnerware.webp|/collections/all/dinnerware|100|Set a table worth gathering at\nhome|Vacuums|banner-vacuums.webp|/collections/all/vacuums||Lightweight power for every floor\nhome|Steam Mops|banner-steam-mops.webp|/collections/all/steam-mops||Clean floors with just water and steam\nhome|Fans|banner-fans.webp|/collections/all/fans||Stay cool all season long\nhome|Humidifiers|banner-heaters-humidifiers.webp|/collections/all/heaters-humidifiers||Comfortable air all year round\nmirrors|Tabletop Mirrors|banner-tabletop-mirrors.webp|/collections/all/tabletop-mirrors||Get ready with a clear view\nmirrors|Wall-Mounted Mirrors|banner-wall-mounted-mirrors.webp|/collections/all/wall-mounted-mirrors||Save space, see every detail"
+    },
+    {
+      "type": "textarea",
+      "id": "no_cards_tags",
+      "label": "Pages without product cards",
+      "info": "One page tag per line (e.g. prontofill). These pages show only their banner: no price filter and no product cards."
+    },
+    {
+      "type": "textarea",
+      "id": "price_filter_tags",
+      "label": "Price filter ($0 to $200) on these sub-categories",
+      "info": "One tag per line. The price range bar shows right under the banner on these pages.",
+      "default": "glass-kettles\nstainless-steel-kettles\nbpa-free-kettles\nprontofill\nvacuums\nsteam-mops\nfans\nheaters-humidifiers\ntabletop-mirrors\nwall-mounted-mirrors\ncoffee-makers\ngrinders-frothers\nteapots\nburners\nfryers\ngrills\nbakeware\nslow-cookers-steamers\nslow-cookers\nsteamers-ovens\nelectric-skillets\nfood-processors\npasta-makers\ncountertop-blenders\njuicers\nhand-blenders\nmixers\nfrozen-treat\nchocolate-fountains\npitcher-flask\ngravy-boats-food-warmers\ngravy-boats\nfood-warmers\ndinnerware"
+    },
+    {
+      "type": "textarea",
+      "id": "banners",
+      "label": "Sub-category banners",
+      "info": "One per line: tag|Title|banner-file.webp|Tagline|position (file, tagline and position optional). Position moves the text on tablet/desktop: top, top-center, top-right or bottom-right (default bottom-left)."
+    },
+    {
+      "type": "textarea",
+      "id": "slides",
+      "label": "Category banner slideshows",
+      "info": "Replaces the banner on that category page. One slide per line: tag|image-file.webp|Header|Tagline (optionally add |top, |top-right or |bottom-right to move the text; default is bottom left). One line = still banner; 2+ lines for the same tag = slideshow changing every 5 seconds."
+    }
+  ]
+}
+{% endschema %}

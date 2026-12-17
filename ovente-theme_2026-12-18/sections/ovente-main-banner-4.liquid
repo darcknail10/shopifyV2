@@ -1,0 +1,53 @@
+{%- comment -%}
+  Main Banner 4: edge-to-edge looping product reel, like Main Banner 3 (muted, no controls, plays when scrolled into view).
+  Video only by default; a heading/text band and a button appear only if filled in.
+  Desktop frame is 2:1 (not 21:9) so the reel's top and bottom labels stay in frame; phones show the full 16:9.
+{%- endcomment -%}
+{%- assign has_text = false -%}
+{%- if section.settings.heading != blank or section.settings.text != blank -%}{%- assign has_text = true -%}{%- endif -%}
+<section class="ov-mv ov-mv--full ov-mv--reel{% if has_text %} ov-mv--red{% endif %}" data-section-id="{{ section.id }}" data-banner>
+  <div class="ov-mv__stack">
+    <article class="ov-mv__card">
+      {%- if has_text -%}
+      <div class="ov-mv__text">
+        {%- if section.settings.heading != blank -%}<h3>{{ section.settings.heading }}</h3>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- endif -%}
+      <div class="ov-mv__media">
+        {%- if section.settings.button_label != blank -%}
+          <a class="ov-btn ov-btn--primary ov-mv__cta" href="{{ section.settings.button_url | default: '/collections/all' }}">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.video != blank -%}
+          <video class="ov-mv__video" src="{{ section.settings.video | asset_url }}" muted playsinline autoplay loop preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+        {%- endif -%}
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  /* Plays the reel on a loop once it scrolls into view (muted, no controls). */
+  document.querySelectorAll('[data-section-id="{{ section.id }}"] .ov-mv__video').forEach(function (v) {
+    v.muted = true; v.loop = true; v.controls = false;
+    if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(v);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Main Banner 4",
+  "settings": [
+    { "type": "text", "id": "video", "label": "Video file (theme asset)", "default": "main-banner-4-reel.mp4", "info": "e.g. main-banner-4-reel.mp4. Plays muted on a loop with no controls, edge to edge." },
+    { "type": "text", "id": "heading", "label": "Heading (optional)", "info": "Leave blank for video only. When filled, a red band with the heading and text shows above the video." },
+    { "type": "textarea", "id": "text", "label": "Text (optional)" },
+    { "type": "text", "id": "button_label", "label": "Button label (optional)" },
+    { "type": "text", "id": "button_url", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Main Banner 4" }]
+}
+{% endschema %}

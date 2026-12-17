@@ -1,0 +1,27 @@
+<section class="ov-collection ov-container" data-section-id="{{ section.id }}">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="margin-top:16px">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search_placeholder' | t }}" style="width:100%;max-width:480px;padding:12px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fg);font:inherit">
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <p style="color: var(--muted); margin-top: 16px">{{ search.results_count }} results for "{{ search.terms | escape }}"</p>
+      <div class="ov-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <a class="ov-card" href="{{ item.url }}"><div class="ov-card__body"><h3 class="ov-card__title">{{ item.title }}</h3></div></a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<div class="ov-pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search"
+}
+{% endschema %}

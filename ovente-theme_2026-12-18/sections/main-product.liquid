@@ -1,0 +1,13 @@
+<section class="ov-product-page" data-section-id="{{ section.id }}">
+  {% render 'product-detail', product: product, modal: false %}
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Product page"
+}
+{% endschema %}

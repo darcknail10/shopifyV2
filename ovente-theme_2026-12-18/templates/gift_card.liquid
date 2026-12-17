@@ -1,0 +1,6 @@
+<div class="ov-page">
+  <h1>{{ 'Gift card' }}</h1>
+  <p style="color: var(--muted)">{{ gift_card.balance | money }}</p>
+  <p style="font-family: monospace; font-size: 24px">{{ gift_card.code | format_code }}</p>
+  <p><a class="ov-btn" href="{{ shop.url }}">Shop now</a></p>
+</div>

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Renders one menu item's dropdown columns from its "groups" textarea.
+  Format, one per line:
+    Group heading|/url   (leave off |/url for a plain, unlinked heading)
+    - Leaf label|/url
+  Params: groups (string)
+{%- endcomment -%}
+{%- assign raw_lines = groups | newline_to_br | split: '<br />' -%}
+{%- capture joined -%}{%- for l in raw_lines -%}{{ l | strip }}@@L@@{%- endfor -%}{%- endcapture -%}
+{%- assign marked = joined | replace: '@@L@@- ', '@@ITEM@@' -%}
+{%- assign chunks = marked | split: '@@L@@' -%}
+{%- assign head_count = 0 -%}
+{%- for l in raw_lines -%}{%- assign lt = l | strip -%}{%- assign lt2 = lt | slice: 0, 2 -%}{%- if lt != blank and lt2 != '- ' -%}{%- assign head_count = head_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- for chunk in chunks -%}
+  {%- assign c = chunk | strip -%}
+  {%- if c != blank -%}
+    {%- assign parts = c | split: '@@ITEM@@' -%}
+    {%- assign head = parts[0] | remove_first: '- ' | strip | split: '|' -%}
+    {%- assign head_url = head[1] | strip -%}
+    <div class="ov-navcol">
+      {%- if acc and head_count > 1 -%}
+        <button type="button" class="ov-drawer__parent ov-drawer__parent--sub" data-acc aria-expanded="false">{{ head[0] | strip }}{% render 'icon', name: 'chevron-down' %}</button>
+      {%- elsif acc -%}
+      {%- elsif head_count > 1 -%}
+        {%- if head_url != blank -%}
+          <a class="ov-navcol__head" href="{{ head_url }}">{{ head[0] | strip }}</a>
+        {%- else -%}
+          <span class="ov-navcol__head ov-navcol__head--plain">{{ head[0] | strip }}</span>
+        {%- endif -%}
+      {%- endif -%}
+      <ul class="ov-navcol__links{% if acc and head_count < 2 %} is-open{% endif %}">
+        {%- for part in parts offset: 1 -%}
+          {%- assign leaf = part | strip | split: '|' -%}
+          {%- assign leaf_url = leaf[1] | default: '/collections/all' | strip -%}
+          <li><a href="{{ leaf_url }}">{{ leaf[0] | strip }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endfor -%}

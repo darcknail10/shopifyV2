@@ -1,0 +1,19 @@
+<section class="ov-collection ov-container" data-section-id="{{ section.id }}">
+  <h1>{{ 'Collections' }}</h1>
+  <div class="ov-grid">
+    {%- for collection in collections -%}
+      <a class="ov-card" href="{{ collection.url }}">
+        {%- if collection.image -%}
+          <div class="ov-card__media"><img src="{{ collection.image | image_url: width: 500 }}" alt="{{ collection.title | escape }}" loading="lazy" width="500" height="375"></div>
+        {%- endif -%}
+        <div class="ov-card__body"><h3 class="ov-card__title">{{ collection.title }}</h3></div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list"
+}
+{% endschema %}

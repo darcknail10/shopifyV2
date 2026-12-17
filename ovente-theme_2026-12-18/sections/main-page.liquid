@@ -1,0 +1,306 @@
+{%- if page.handle == 'parts-accessories' -%}
+  <div class="ov-pbanner ov-pbanner--top ov-pbanner--parts">
+    <img src="{{ 'parts-banner.webp' | asset_url }}" alt="" width="2000" height="1116" fetchpriority="high">
+    <img class="ov-pbanner__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">
+    <div class="ov-pbanner__title ov-container"><h1>{{ page.title }}</h1><p class="ov-pbanner__sub">The right parts to keep your favorites running.</p></div>
+  </div>
+{%- endif -%}
+<section class="ov-page" data-section-id="{{ section.id }}">
+  {%- unless page.handle == 'parts-accessories' -%}<h1>{{ page.title }}</h1>{%- endunless -%}
+  {%- if page.handle == 'about-us' and page.content == blank -%}
+    {%- comment -%} Default About Us copy (based on ovente.com). Page content entered in Shopify admin replaces it. {%- endcomment -%}
+    <div class="rte ov-about">
+      <h2>Ovente Kitchenware, Household Goods &amp; Beauty Products</h2>
+      <p class="ov-about__lead">Ovente is the fastest growing home solution brand in the US, fulfilling consumers' kitchen and home needs with trend forward styling and high-quality products.</p>
+      <p>The Ovente brand was introduced by TopNet Inc. in 2010 and is sold through its major retail partners. Ovente has quickly grown to become an industry leader as a result of its enhanced Product Development, dedication to quality standards and commitment to providing superior Customer Service.</p>
+      <p>Ovente is Defining Housewares by offering a broad range of products from Kitchen Electrics featuring Electric Kettles with its patented ProntoFill&reg; technology to Non-Electrics and its line of elegant French Coffee Presses to Personal Care items including the most extensive line of fashionable Cosmetic Mirrors to Home Solution items offering the most stylish designs in Fans and Vacuums.</p>
+      <h2>Smart, Stylish and Eco-Friendly Designs</h2>
+      <p>Inspired by the goal of manufacturing goods for the world we live in today, Ovente produces feature-rich products infused with cutting-edge design. The results are goods sensitive to the needs of the modern day user, including the incorporation of energy efficient technology. Ovente is proud to do its part in helping to conserve our environment.</p>
+      <h2>Ovente, a Connected US Brand</h2>
+      <p>While Ovente's product designs are fun, it takes its relationship with Consumers seriously. As a leader in providing Consumers with an enhanced product experience, Ovente connects with its product users via multiple social platforms, its own website and directly through its knowledgeable Customer Service team. In the end, the goal is simple: to provide Ovente users with solutions that work.</p>
+      <h2>Inquiries</h2>
+      <p>Ovente is here to help. Contact our reliable Customer Service team to address any inquiries. Whether it's about appliance shopping, discounts, promos, product quality or refunds, our team can assist you. Contact us via e-mail at <a href="mailto:cs@ovente.com">cs@ovente.com</a> or give us a call at <a href="tel:+18559262626">1-855-926-2626</a> from Mon&ndash;Fri 8:00 AM &ndash; 4:30 PM PST (Pacific Standard Time), or visit our <a href="/pages/contact">Contact Us</a> page.</p>
+      <h2>Ovente Ensures Secure Transaction and Smooth Delivery</h2>
+      <p>Ovente places the highest priority in protecting its customers' payment and identity data. We will never sell consumer data or bank details to third parties. All information is encrypted to prevent unauthorized access. Our site provides fast and easy payment methods together with accredited partners, Visa, Mastercard, Discover, American Express and PayPal.</p>
+      <p>Ovente provides free ground shipping on products within the United States through trusted couriers. Additional charges will apply upon checkout for orders from Alaska, Hawaii, US Territories, PO Boxes and APO/FPO addresses. The estimated delivery time is 3&ndash;5 business days upon receipt of tracking information. For returns and replacements, Ovente will process a refund or replacement if the defective item has been returned within 30 days. See <a href="/pages/customer-service">Customer Support</a> for full shipping, returns and warranty details.</p>
+    </div>
+  {%- elsif page.handle == 'customer-service' and page.content == blank -%}
+    {%- comment -%} Default Customer Service copy (based on ovente.com). Page content entered in Shopify admin replaces it. {%- endcomment -%}
+    <div class="rte ov-about">
+      <nav class="ov-cs__toc" aria-label="On this page">
+        <a href="#shipping">Shipping &amp; Delivery</a>
+        <a href="#international">International Orders</a>
+        <a href="#returns">Returns &amp; Replacements</a>
+        <a href="#warranty">Warranty</a>
+        <a href="#payment">Payment &amp; Privacy</a>
+      </nav>
+
+      <h2 id="shipping">Shipping &amp; Delivery</h2>
+      <ul>
+        <li><strong>Free shipping</strong> on all items with no minimum purchase (limited-time offer). Free ground shipping applies to standard addresses in the 48 contiguous US states.</li>
+        <li>Alaska, Hawaii, US territories, PO boxes and APO/FPO addresses carry extra shipping charges, calculated at checkout.</li>
+        <li>Orders ship within 1&ndash;2 business days. Orders placed on weekends or select holidays ship the next business day. Inaccurate or incomplete payment details can delay processing.</li>
+        <li>Delivery takes 3&ndash;5 business days after tracking information is issued.</li>
+        <li><strong>Expedited shipping</strong> is available at checkout. Expedited orders placed Monday to Friday before 10:00 AM PST (excluding select holidays) ship the same day. It is not available to Alaska, Hawaii, US territories, PO boxes or APO/FPO addresses.</li>
+      </ul>
+
+      <h2 id="international">International Orders</h2>
+      <ul>
+        <li>International orders are approved based on payment; a wire transfer is required before shipping for verification.</li>
+        <li>International PO boxes are not accepted, and delivery times vary by country.</li>
+        <li>The recipient pays any taxes, duties or brokerage fees on delivery.</li>
+        <li>Our warranty and promotions apply only within the US.</li>
+        <li>Please check your country's voltage requirements before ordering electrical items. Ovente is not responsible for damage caused by incorrect voltage.</li>
+      </ul>
+
+      <h2 id="returns">Returns &amp; Replacements</h2>
+      <p>Before sending anything back, please contact us at <a href="mailto:cs@ovente.com">cs@ovente.com</a> or <a href="tel:+18559262626">1 (855) 926-2626</a> (Monday to Friday, 8:00 AM &ndash; 4:30 PM PST).</p>
+      <ul>
+        <li><strong>Changed your mind?</strong> Return the item within 30 days for a refund, less a 15% restocking fee. Shipping and handling fees are non-refundable, and you are responsible for return shipping. Refunds appear 3&ndash;5 business days after we receive the item. The money-back guarantee is void if the item is damaged or lost in return transit.</li>
+        <li><strong>Defective item?</strong> Defective items are eligible for a replacement or refund within 60 days of purchase.</li>
+        <li><strong>Order missing?</strong> Let us know within 3 business days after the estimated delivery date so we can file a claim with the carrier.</li>
+        <li><strong>Damaged in transit?</strong> Contact us within 3 business days of delivery. We may ask for a photo of the damage.</li>
+      </ul>
+
+      <h2 id="warranty">Warranty</h2>
+      <p>Ovente products carry a <strong>limited one-year warranty</strong> from the date of purchase from an authorized retailer, covering defects in workmanship and materials.</p>
+      <ul>
+        <li>The warranty does not cover damage from abuse, misuse, commercial use, accidents or normal wear and tear. Promotional items may not be covered.</li>
+        <li>A shipping and handling fee may apply to replacements. Proof of purchase may be required.</li>
+        <li>This is the only warranty Ovente offers. Repair or replacement is your exclusive remedy, and Ovente is not liable for incidental or consequential damages. Some states do not allow these limitations, and your rights may vary by state.</li>
+      </ul>
+      <p><strong>How to make a claim:</strong></p>
+      <ol>
+        <li><a href="/pages/warranty-registration">Register your product</a>.</li>
+        <li>Provide proof of purchase.</li>
+        <li><a href="/pages/contact">Request a repair or replacement</a>.</li>
+      </ol>
+
+      <h2 id="payment">Payment &amp; Privacy</h2>
+      <ul>
+        <li>We accept Visa, Mastercard, Discover, American Express, Diners Club, JCB and PayPal.</li>
+        <li>Prices are subject to change without notice.</li>
+        <li>Your personal information is used only to process your order and is never sold to third parties. Customer data is encrypted in transit.</li>
+      </ul>
+
+      <h2>Need help?</h2>
+      <p>Call <a href="tel:+18559262626">1 (855) 926-2626</a>, text <a href="sms:+12139554545">+1 (213) 955-4545</a>, or email <a href="mailto:support@ovente.com">support@ovente.com</a> (product and warranty) or <a href="mailto:cs@ovente.com">cs@ovente.com</a> (everything else). You can also use our <a href="/pages/contact">contact form</a>.</p>
+    </div>
+  {%- elsif page.handle == 'accessibility' and page.content == blank -%}
+    {%- comment -%} Default Accessibility Statement (based on ovente.com). Page content entered in Shopify admin replaces it. {%- endcomment -%}
+    <div class="rte ov-about">
+      <p class="ov-about__lead">Ovente is committed to making our website accessible to everyone.</p>
+      <p>We make every reasonable effort to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and the US Department of Justice's ADA Standards for Accessible Design, along with other applicable regulations.</p>
+      <h2>How we work on accessibility</h2>
+      <p>We monitor accessibility on an ongoing basis and audit our digital products against accessibility best practices. Our program includes accessibility professionals, among them people who use assistive technologies. Inclusive design is part of our mission.</p>
+      <h2>Measures we take</h2>
+      <ul>
+        <li><strong>Responsive layout:</strong> the site adapts to your screen size, and you can resize it in your browser.</li>
+        <li><strong>Text contrast:</strong> we aim for a contrast ratio of at least 4.5:1 for text.</li>
+        <li><strong>Images:</strong> content images have descriptive alternative text; decorative images are hidden from screen readers.</li>
+        <li><strong>Navigation:</strong> every page links to the home page and search, with consistent primary navigation.</li>
+        <li><strong>Links:</strong> link text is written to make sense out of context.</li>
+        <li><strong>Accessibility tools:</strong> use the accessibility widget on any page to adjust contrast, text size, spacing and more.</li>
+      </ul>
+      <h2>Browsing tips</h2>
+      <ul>
+        <li><strong>Skip to content:</strong> keyboard and screen reader users can press Tab on any page and choose "Skip to content" to bypass the navigation.</li>
+        <li><strong>Zoom:</strong> on Windows press Ctrl and + (or Ctrl and &minus;); on a Mac press Cmd and + (or Cmd and &minus;).</li>
+      </ul>
+      <h2>Feedback</h2>
+      <p>If you have trouble using any part of our website, please let us know through our <a href="/pages/contact">Contact Us</a> page, email <a href="mailto:cs@ovente.com">cs@ovente.com</a> or call <a href="tel:+18559262626">1 (855) 926-2626</a>. We'll work to give you the information or product you need.</p>
+    </div>
+  {%- elsif page.content != blank -%}
+    <div class="rte">{{ page.content }}</div>
+  {%- endif -%}
+  {%- if page.handle == 'contact' -%}
+    {%- if page.content == blank -%}<p class="ov-contact__intro">How can we help? Choose the type of inquiry below and our team will get back to you.</p>{%- endif -%}
+    <div class="ov-contact__info">
+      <div class="ov-contact__card">
+        <h2>Call or text</h2>
+        <p>Call: <a href="tel:+18559262626">1 (855) 926-2626</a></p>
+        <p>Text: <a href="sms:+12139554545">+1 (213) 955-4545</a></p>
+        <p>Sales: <a href="tel:+13108151555">+1 (310) 815-1555</a>, option 3</p>
+      </div>
+      <div class="ov-contact__card">
+        <h2>Email</h2>
+        <p>Product and warranty help:<br><a href="mailto:support@ovente.com">support@ovente.com</a></p>
+        <p>All other concerns:<br><a href="mailto:cs@ovente.com">cs@ovente.com</a></p>
+      </div>
+      <div class="ov-contact__card">
+        <h2>Hours &amp; address</h2>
+        <p>Monday to Friday<br>8:00 AM &ndash; 4:30 PM PST</p>
+        <p>10940 Wilshire Blvd. #710<br>Los Angeles, CA 90024</p>
+      </div>
+    </div>
+    {%- form 'contact', class: 'ov-regform ov-contact__form', id: 'ContactForm' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="ov-regform__ok" role="status">Thanks for contacting us! Our team will get back to you as soon as possible.</p>
+      {%- else -%}
+        {{ form.errors | default_errors }}
+        <label class="ov-regform__wide">How can we help? *
+          <select name="contact[subject]" data-inquiry required>
+            <option value="Warranty Claim">Warranty claim</option>
+            <option value="Technical Question">Technical question</option>
+            <option value="General Question" selected>General question</option>
+            <option value="Sales Inquiry">Sales inquiry</option>
+          </select>
+        </label>
+        <label>Name *<input type="text" name="contact[name]" autocomplete="name" required></label>
+        <label>Email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+        <label>Telephone *<input type="tel" name="contact[phone]" autocomplete="tel" required></label>
+        <label data-show="other">Product model *<input type="text" name="contact[product_model]" placeholder="e.g. KG83B" required></label>
+        <label data-show="warranty">Place of purchase *
+          <select name="contact[place_of_purchase]" required>
+            <option value="">Select one</option>
+            <option>Amazon.com</option>
+            <option>eBay.com</option>
+            <option>Walmart</option>
+            <option>ovente.com</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label data-show="warranty">If other, please specify<input type="text" name="contact[place_of_purchase_other]"></label>
+        <label data-show="warranty">Date of purchase *<input type="date" name="contact[purchase_date]" required></label>
+        <label data-show="warranty">Order number *<input type="text" name="contact[order_number]" required></label>
+        <label class="ov-regform__wide">Comments *<textarea name="contact[body]" rows="5" required></textarea></label>
+        <p class="ov-regform__wide ov-regform__note" data-show="warranty">For faster service, email your invoice or proof of purchase to <a href="mailto:support@ovente.com">support@ovente.com</a> with your order number.</p>
+        <label class="ov-regform__wide ov-regform__check"><input type="checkbox" name="contact[email_marketing_opt_in]" value="Yes" data-label="Email marketing opt-in"> <span>Yes, I'd like to receive Ovente product updates, special offers, promotions, and news by email.</span></label>
+        <button type="submit" class="ov-btn ov-btn--lg">Submit</button>
+      {%- endif -%}
+    {%- endform -%}
+    <script>
+      /* Shows the warranty fields or the product-model field depending on the inquiry type. Hidden fields are disabled so they are not required or submitted. */
+      (function () {
+        var form = document.getElementById('ContactForm');
+        var sel = form && form.querySelector('[data-inquiry]');
+        if (!sel) return;
+        function sync() {
+          var mode = sel.value === 'Warranty Claim' ? 'warranty' : 'other';
+          form.querySelectorAll('[data-show]').forEach(function (el) {
+            var on = el.getAttribute('data-show') === mode;
+            el.hidden = !on;
+            el.querySelectorAll('input, select, textarea').forEach(function (f) { f.disabled = !on; });
+          });
+        }
+        sel.addEventListener('change', sync);
+        sync();
+      })();
+    </script>
+  {%- endif -%}
+  {%- if page.handle == 'warranty-registration' -%}
+    {%- comment -%} Sent to Zendesk as a ticket (see script below); falls back to the Shopify contact form email. {%- endcomment -%}
+    {%- form 'contact', class: 'ov-regform', id: 'RegistrationForm' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="ov-regform__ok" role="status">Thank you! Your product is registered. We'll email you a confirmation.</p>
+      {%- else -%}
+        {{ form.errors | default_errors }}
+        <input type="hidden" name="contact[subject]" value="Product Registration">
+        <label>Full name *<input type="text" name="contact[name]" autocomplete="name" required></label>
+        <label>Email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+        <label>Phone<input type="tel" name="contact[phone]" autocomplete="tel"></label>
+        <label>Model number *<input type="text" name="contact[model]" placeholder="e.g. KG83B" required></label>
+        <label>Purchase date *<input type="date" name="contact[purchase_date]" required></label>
+        <label>Where did you buy it? *<input type="text" name="contact[purchased_from]" placeholder="e.g. ovente.com, Amazon, Walmart" required></label>
+        <label class="ov-regform__wide">Order or receipt number<input type="text" name="contact[order_number]"></label>
+        <label class="ov-regform__wide">Comments<textarea name="contact[body]" rows="4"></textarea></label>
+        <p class="ov-regform__wide ov-regform__note">Keep your receipt: we'll ask for proof of purchase if you need a repair or replacement.</p>
+        <label class="ov-regform__wide ov-regform__check"><input type="checkbox" name="contact[email_marketing_opt_in]" value="Yes" data-label="Email marketing opt-in"> <span>Yes, I'd like to receive Ovente product updates, special offers, promotions, and news by email.</span></label>
+        <button type="submit" class="ov-btn ov-btn--lg">Register product</button>
+      {%- endif -%}
+    {%- endform -%}
+  {%- endif -%}
+  {%- if page.handle == 'contact' or page.handle == 'warranty-registration' -%}
+    <script>
+      /*
+        Contact Us + Product Registration → Zendesk ticket (same inbox as webtickets@ovente.com).
+        On submit we create the ticket with Zendesk's public Requests API. If Zendesk refuses
+        or can't be reached, the form submits the normal Shopify way instead, so nothing is lost.
+      */
+      (function () {
+        var ZENDESK = 'https://ovente.zendesk.com';
+        /* Zendesk ticket field "Channel" (where the product was bought) is required for customers. */
+        var CHANNEL_FIELD_ID = 80428747;
+        var FORMS = [
+          { id: 'ContactForm', kind: 'Contact Us', ok: 'Thanks for contacting us! Our team will get back to you as soon as possible.' },
+          { id: 'RegistrationForm', kind: 'Product Registration', ok: "Thank you! Your product is registered. We'll email you a confirmation." }
+        ];
+
+        function labelFor(field) {
+          var label = field.closest('label');
+          var text = label && label.firstChild && label.firstChild.textContent;
+          return (text || field.name).replace(/\*/g, '').trim();
+        }
+
+        FORMS.forEach(function (cfg) {
+          var form = document.getElementById(cfg.id);
+          if (!form) return;
+
+          /* Capture phase so this runs before Shopify's own submit handling. */
+          form.addEventListener('submit', function (e) {
+            if (form.dataset.shopifyFallback) return; /* second pass: let Shopify submit normally */
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            var btn = form.querySelector('[type="submit"]');
+            var btnText = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+            var name = '', email = '', topic = '', model = '', channel = '', channelOther = '', lines = [];
+            form.querySelectorAll('input, select, textarea').forEach(function (f) {
+              if (f.disabled || !f.name || f.name.indexOf('contact[') !== 0) return;
+              /* Checkboxes (marketing opt-in): always record Yes or No. */
+              if (f.type === 'checkbox') { lines.push((f.getAttribute('data-label') || labelFor(f)) + ': ' + (f.checked ? 'Yes' : 'No')); return; }
+              if (!f.value.trim()) return;
+              var key = f.name.slice(8, -1), value = f.value.trim();
+              if (key === 'name') name = value;
+              else if (key === 'email') email = value;
+              if (key === 'subject') { topic = value; return; }
+              if (key === 'model' || key === 'product_model') model = value;
+              if (key === 'purchased_from' || key === 'place_of_purchase') channel = value;
+              if (key === 'place_of_purchase_other') channelOther = value;
+              if (key === 'body') return;
+              lines.push(labelFor(f) + ': ' + value);
+            });
+            var comments = form.querySelector('[name="contact[body]"]');
+            if (comments && comments.value.trim()) lines.push('', 'Comments:', comments.value.trim());
+            lines.push('', 'Sent from the ' + cfg.kind + ' form on ' + location.hostname + location.pathname);
+
+            var subject = cfg.kind + (topic && topic !== cfg.kind ? ' – ' + topic : '') + (model ? ' – ' + model : '');
+
+            function fallback() {
+              if (btn) { btn.disabled = false; btn.innerHTML = btnText; }
+              form.dataset.shopifyFallback = '1';
+              if (form.requestSubmit) form.requestSubmit(btn || undefined); else form.submit();
+            }
+
+            fetch(ZENDESK + '/api/v2/requests.json', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ request: {
+                requester: { name: name || email, email: email },
+                subject: subject,
+                comment: { body: lines.join('\n') },
+                custom_fields: [{ id: CHANNEL_FIELD_ID, value: (channel === 'Other' && channelOther) || channel || 'Website form' }]
+              } })
+            }).then(function (r) {
+              if (!r.ok) throw new Error('Zendesk ' + r.status);
+              var msg = document.createElement('p');
+              msg.className = 'ov-regform__ok';
+              msg.setAttribute('role', 'status');
+              msg.textContent = cfg.ok;
+              form.replaceChildren(msg);
+              msg.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }).catch(fallback);
+          }, true);
+        });
+      })();
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Page"
+}
+{% endschema %}

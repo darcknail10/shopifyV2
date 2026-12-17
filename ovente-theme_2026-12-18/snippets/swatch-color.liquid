@@ -1,0 +1,30 @@
+{%- comment -%}
+  Outputs a hex color for a finish name using the "Finish swatch colors" theme setting.
+  A line naming the variant's SKU wins (e.g. CM412LBL:#14B8A6, for a "Blue" that is really another color);
+  then an exact name match; otherwise the longest listed name the finish contains
+  (e.g. "Silver 20oz" -> Silver, "Polished Chrome (1X/10X)" -> Polished Chrome). Gray if nothing matches.
+  Usage: {% capture hex %}{% render 'swatch-color', name: variant.option1, sku: variant.sku %}{% endcapture %}
+{%- endcomment -%}
+{%- assign lines = settings.swatch_colors | newline_to_br | split: '<br />' -%}
+{%- assign found = '' -%}
+{%- assign best = '' -%}
+{%- assign wanted = name | strip | downcase -%}
+{%- assign wanted_sku = sku | strip | downcase -%}
+{%- assign sku_hex = '' -%}
+{%- for line in lines -%}
+  {%- assign pair = line | strip | split: ':' -%}
+  {%- if pair.size == 2 -%}
+    {%- assign key = pair[0] | strip | downcase -%}
+    {%- if wanted_sku != blank and key == wanted_sku -%}
+      {%- assign sku_hex = pair[1] | strip -%}
+    {%- elsif key == wanted -%}
+      {%- if found == blank -%}{%- assign found = pair[1] | strip -%}{%- endif -%}
+    {%- elsif wanted contains key and key.size > best.size -%}
+      {%- assign best = key -%}
+      {%- assign best_hex = pair[1] | strip -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if sku_hex != blank -%}{%- assign found = sku_hex -%}{%- endif -%}
+{%- if found == blank and best != blank -%}{%- assign found = best_hex -%}{%- endif -%}
+{{- found | default: '#888888' -}}

@@ -1,0 +1,62 @@
+<section class="ov-mv" data-section-id="{{ section.id }}" data-banner>
+  <div class="ov-container ov-mv__stack">
+    {%- for block in section.blocks -%}
+      {%- assign img = block.settings.image | image_url: width: 1200 -%}
+      {%- if block.settings.image == blank -%}{%- assign img = block.settings.image_url -%}{%- endif -%}
+      {%- unless img contains '//' or img == blank -%}{%- assign img = img | asset_url -%}{%- endunless -%}
+      <article class="ov-mv__card{% if block.settings.reverse %} ov-mv__card--reverse{% endif %}" {{ block.shopify_attributes }}>
+        <div class="ov-mv__text">
+          {%- if block.settings.eyebrow != blank -%}<span class="ov-eyebrow">{{ block.settings.eyebrow }}</span>{%- endif %}
+          <h3>{{ block.settings.heading }}</h3>
+          <p>{{ block.settings.text }}</p>
+          {%- if block.settings.button_label != blank %}
+          <a class="ov-btn ov-btn--primary ov-mv__cta" href="{{ block.settings.button_url | default: '/collections/all' }}">{{ block.settings.button_label }}</a>
+          {%- endif %}
+        </div>
+        <div class="ov-mv__media">
+          {%- if block.settings.banner_video != blank -%}<video class="ov-mv__video" src="{{ block.settings.banner_video | asset_url }}"{% if img != blank %} poster="{{ img }}"{% endif %} muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+          <img class="ov-mv__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">
+          {%- elsif img != blank -%}<img src="{{ img }}" alt="{{ block.settings.heading | escape }}" loading="lazy" width="1200" height="800">
+          <img class="ov-mv__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">{%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+<script>
+  /* Plays each banner video once when it scrolls into view, then holds on the last frame (no loop, no controls). */
+  document.querySelectorAll('[data-section-id="{{ section.id }}"] .ov-mv__video').forEach(function (v) {
+    v.muted = true; v.loop = false; v.controls = false;
+    if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () {}); io.disconnect(); } });
+    }, { threshold: 0.4 });
+    io.observe(v);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Main Banner 1",
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Our Mission" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "text", "id": "button_url", "label": "Button link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "banner_video", "label": "Video file (theme asset)", "info": "e.g. main-banner-1.mp4. Plays once muted when scrolled into view and holds on the last frame. The image is used as the poster." },
+        { "type": "text", "id": "image_url", "label": "Fallback image URL" },
+        { "type": "checkbox", "id": "reverse", "label": "Image on the left", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Main Banner 1" }]
+}
+{% endschema %}

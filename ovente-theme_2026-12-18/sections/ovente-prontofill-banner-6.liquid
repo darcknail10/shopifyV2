@@ -1,0 +1,21 @@
+{%- comment -%}
+  Prontofill_banner6: closing call to action, centered heading + line + red button to the ProntoFill products.
+{%- endcomment -%}
+<section class="ov-pf6" aria-labelledby="pf6-{{ section.id }}">
+  <h2 id="pf6-{{ section.id }}">{{ section.settings.heading }}</h2>
+  {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+  {%- if section.settings.button_label != blank -%}<a class="ov-pf6__btn" href="{{ section.settings.button_link | default: '/collections/all/prontofill' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Prontofill_banner6",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Once you've filled with the lid on, you won't go back." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Explore the ProntoFill® collection and find the kettle that fits your kitchen." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop ProntoFill® kettles" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "/collections/all/prontofill" }
+  ],
+  "presets": [{ "name": "Prontofill_banner6" }]
+}
+{% endschema %}

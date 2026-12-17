@@ -1,0 +1,262 @@
+{%- comment -%}
+  Product detail layout, shared by the Quick View modal (product.quickview.liquid)
+  and the full product page (sections/main-product.liquid).
+  Params: product, modal (boolean)
+
+  Data sources (Odoo -> Shopify):
+    product.title / body_html / variants / images / price / compare_at_price  -> native
+    custom.badge, custom.series, custom.model, custom.video_url, custom.rating, custom.review_count -> metafields
+    custom.highlights  (JSON list: [{"icon","title","text"}])
+    custom.specifications (JSON list: [{"label","value"}])
+{%- endcomment -%}
+{%- assign selected = product.selected_variant | default: product.variants.first -%}{%- comment -%} a ?variant= link wins; otherwise the first variant as listed in Shopify admin {%- endcomment -%}
+{%- assign model = product.metafields.custom.model | default: selected.sku -%}
+{%- assign badge = product.metafields.custom.badge -%}
+{%- assign hl_mf = product.metafields.custom.highlights -%}
+{%- assign sp_mf = product.metafields.custom.specifications -%}
+{%- assign has_finish = false -%}
+{%- if product.options_with_values.first.name == 'Finish' and product.variants.size > 1 -%}{%- assign has_finish = true -%}{%- endif -%}
+
+<div class="ov-pd" data-pd>
+  <div class="ov-pd__crumbs">
+    <img src="{{ 'ovente-logo.webp' | asset_url }}" alt="{{ shop.name | escape }}" width="90" height="12">
+  </div>
+
+  <div class="ov-pd__grid">
+    <div class="ov-pd__gallery">
+      {%- comment -%} Swipe hints, Quick View on phones only: each shows while more thumbnails are hidden on that side (theme.css + initProduct). {%- endcomment -%}
+      <span class="ov-pd__tarrow ov-pd__tarrow--prev" data-tscroll="-1" aria-hidden="true" hidden>&#8249;</span>
+      <span class="ov-pd__tarrow ov-pd__tarrow--next" data-tscroll="1" aria-hidden="true" hidden>&#8250;</span>
+      <div class="ov-pd__thumbs">
+        {%- for image in product.images -%}
+          <button type="button" class="ov-pd__thumb" data-thumb="{{ image | image_url: width: 1000 }}" aria-label="Image {{ forloop.index }}">
+            <img src="{{ image | image_url: width: 140 }}" alt="" loading="lazy" width="68" height="68">
+          </button>
+        {%- endfor -%}
+        {%- assign video_raw = product.metafields.custom.video_url | strip -%}
+        {%- comment -%} Always rendered; JS disables it (grayed out) when the product has no valid video link (metafield custom.video_url). {%- endcomment -%}
+        <button type="button" class="ov-pd__thumb ov-pd__thumb--video" data-video-thumb data-video="{{ video_raw | escape }}" aria-label="Play product video">
+          <img alt="" width="68" height="68" loading="lazy">
+          <span class="ov-pd__play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="ov-pd__stage">
+        {%- if badge != blank -%}<span class="ov-pd__badge">{{ badge }}</span>{%- endif -%}
+        <div class="ov-pd__view" data-pd-view></div>
+      </div>
+    </div>
+
+    <div class="ov-pd__info">
+      {%- unless modal -%}{%- if model != blank -%}<span class="ov-pd__model">Model: {{ model }}</span>{%- endif -%}{%- endunless -%}
+      {%- if modal -%}<h2 class="ov-pd__title" style="font-size:28px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="{{ product.title | escape }}" data-fit-title>{{ product.title | split: ',' | first | split: '..' | first | split: '. ' | first | strip }}</h2>{%- else -%}<h1>{{ product.title }}</h1>{%- endif -%}
+      {%- if modal and model != blank -%}<span class="ov-pd__model" style="text-align:right;margin-top:-8px">Model: {{ model }}</span>{%- endif -%}
+      <div class="ov-pd__price">
+        <strong data-price>{{ selected.price | money }}</strong>
+        <s data-compare hidden></s>
+        <span class="ov-pd__save" data-save hidden></span>
+      </div>
+      {%- comment -%}
+        Description as bullets: one bullet per <li> / <p> / line break. A lead-in before " – " (or a short one before ":") is bolded.
+      {%- endcomment -%}
+      {%- assign desc_items = product.description | replace: '</li>', '¦' | replace: '</p>', '¦' | replace: '<br>', '¦' | replace: '<br/>', '¦' | replace: '<br />', '¦' | strip_html | split: '¦' -%}
+      <ul class="ov-pd__desc">
+        {%- for item in desc_items -%}
+          {%- assign t = item | strip -%}
+          {%- if t == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign lead = '' -%}{%- assign sep = '' -%}
+          {%- assign parts = t | split: ' – ' -%}
+          {%- if parts.size > 1 -%}
+            {%- assign sep = ' – ' -%}
+          {%- else -%}
+            {%- assign parts = t | split: ':' -%}
+            {%- if parts.size > 1 and parts[0].size <= 50 -%}{%- assign sep = ':' -%}{%- endif -%}
+          {%- endif -%}
+          {%- if sep != '' -%}
+            {%- assign lead = parts[0] | strip -%}
+            {%- assign rest = t | remove_first: parts[0] | remove_first: sep | strip -%}
+            <li><strong>{{ lead }}</strong>{% if sep == ':' %}:{% else %} –{% endif %} {{ rest }}</li>
+          {%- else -%}
+            <li>{{ t }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if has_finish -%}
+        <div>
+          <div class="ov-pd__finish">Finish: <span data-finish-name>{{ selected.option1 }}</span></div>
+          <div class="ov-swatches">
+            {%- for variant in product.variants -%}
+              {%- capture hex %}{% render 'swatch-color', name: variant.option1, sku: variant.sku %}{% endcapture -%}
+              <button type="button" class="ov-swatch" data-vid="{{ variant.id }}" style="background: {{ hex }}" title="{{ variant.option1 | escape }}{% unless variant.available %} – sold out{% endunless %}" aria-label="{{ variant.option1 | escape }}{% unless variant.available %} – sold out{% endunless %}" aria-pressed="{% if variant.id == selected.id %}true{% else %}false{% endif %}" {% unless variant.available %}disabled{% endunless %}></button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} A real cart form, so Add to cart also works without JavaScript (and for form-reading agents); theme.js intercepts the submit. {%- endcomment -%}
+      {%- capture add_form_id %}ov-add-{{ product.id }}{% if modal %}-q{% endif %}{% endcapture -%}
+      <form id="{{ add_form_id }}" action="{{ routes.cart_add_url }}" method="post" data-add-form hidden>
+        <input type="hidden" name="id" value="{{ selected.id }}" data-variant-input>
+        <input type="hidden" name="quantity" value="1">
+      </form>
+      <button type="submit" form="{{ add_form_id }}" class="ov-btn ov-btn--lg" data-add data-label="Add to cart" data-sold="Sold out"{% unless selected.available %} disabled{% endunless %}>{% if selected.available %}Add to cart{% else %}Sold out{% endif %}</button>
+      {%- comment -%} Manual = the product's custom.manual metafield (a File or a URL). The button is always there; it's grayed out and not clickable until the manual is set. {%- endcomment -%}
+      {%- assign manual_mf = product.metafields.custom.manual -%}
+      {%- assign manual_link = '' -%}
+      {%- if manual_mf.type == 'file_reference' -%}{%- assign manual_link = manual_mf.value.url -%}{%- elsif manual_mf != blank -%}{%- assign manual_link = manual_mf.value -%}{%- endif -%}
+      <div class="ov-pd__regrow">
+        <a class="ov-btn ov-btn--lg ov-btn--outline" href="/pages/warranty-registration">Register Your Product</a>
+        {%- if manual_link != blank %}
+        <a class="ov-btn ov-btn--lg ov-btn--outline" href="{{ manual_link }}" target="_blank" rel="noopener">{% render 'icon', name: 'book' %} Manual</a>
+        {%- else %}
+        <span class="ov-btn ov-btn--lg ov-btn--outline is-disabled" role="link" aria-disabled="true" title="Manual not available yet">{% render 'icon', name: 'book' %} Manual</span>
+        {%- endif %}
+      </div>
+      <div class="ov-pd__trust">
+        <div>{% render 'icon', name: 'truck' %} {{ settings.trust_1 }}</div>
+        {%- comment -%} Kettles carry a 2-year warranty, everything else 1 year (matched on product type). {%- endcomment -%}
+        <a class="ov-pd__warranty" href="/pages/warranty-registration">{% render 'icon', name: 'award' %} {% if product.type contains 'Kettle' %}2{% else %}1{% endif %}-year warranty</a>
+      </div>
+      <div class="ov-pd__links">
+        {%- if settings.manual_url != blank %}<a href="{{ settings.manual_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'book' %} Manual</a>{% endif -%}
+        {%- if settings.support_url != blank %}<a href="{{ settings.support_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'headset' %} Support</a>{% endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if hl_mf != blank or sp_mf != blank -%}
+    <div class="ov-pd__details" data-active="hl">
+      {%- comment -%} Tabs only show in the Quick View on phones, when both sections exist (theme.css; switched in initProduct). {%- endcomment -%}
+      {%- if hl_mf != blank and sp_mf != blank -%}
+        <div class="ov-pd__tabs" role="tablist">
+          <button type="button" role="tab" data-dtab="hl" aria-selected="true">Key highlights</button>
+          <button type="button" role="tab" data-dtab="sp" aria-selected="false">Specifications</button>
+        </div>
+      {%- endif -%}
+      {%- if hl_mf != blank -%}
+        <section data-dpanel="hl">
+          <h2>Key highlights</h2>
+          <div class="ov-hl">
+            {%- if hl_mf.type == 'json' -%}
+              {%- for h in hl_mf.value -%}
+                <div class="ov-hl__item">
+                  {% render 'icon', name: h.icon %}
+                  <strong>{{ h.title }}</strong>
+                  <span>{{ h.text }}</span>
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign hl_lines = hl_mf.value | newline_to_br | split: '<br />' -%}
+              {%- for line in hl_lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- if parts.size > 1 -%}
+                  {%- if parts.size > 2 -%}
+                    {%- assign hl_icon = parts[0] | strip -%}
+                    {%- assign hl_title = parts[1] | strip -%}
+                    {%- assign hl_text = parts[2] | strip -%}
+                  {%- else -%}
+                    {%- assign hl_icon = 'sparkles' -%}
+                    {%- assign hl_title = parts[0] | strip -%}
+                    {%- assign hl_text = parts[1] | strip -%}
+                  {%- endif -%}
+                  <div class="ov-hl__item">
+                    {% render 'icon', name: hl_icon %}
+                    <strong>{{ hl_title }}</strong>
+                    <span>{{ hl_text }}</span>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </section>
+      {%- endif -%}
+      {%- if sp_mf != blank -%}
+        <section data-dpanel="sp">
+          <h2>Specifications</h2>
+          <dl class="ov-specs">
+            {%- if sp_mf.type == 'json' -%}
+              {%- for s in sp_mf.value -%}
+                <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign sp_lines = sp_mf.value | newline_to_br | split: '<br />' -%}
+              {%- for line in sp_lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- if parts.size > 1 -%}
+                  <div><dt>{{ parts[0] | strip }}</dt><dd>{{ parts[1] | strip }}</dd></div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </dl>
+        </section>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}
+    Related products, rendered server side from the product's own collection.
+    Shopify's recommendations API needs sales history, so it returns nothing on a new
+    store; this always fills. Topped up from all products when the collection is small.
+  {%- endcomment -%}
+  {%- assign rel_handle = '' -%}
+  {%- for c in product.collections -%}
+    {%- if c.handle != 'frontpage' and rel_handle == '' -%}
+      {%- assign rel_handle = c.handle -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if rel_handle == '' -%}{%- assign rel_handle = 'all' -%}{%- endif -%}
+  {%- assign rel_source = collections[rel_handle] -%}
+  {%- assign rel_count = 0 -%}
+  {%- assign rel_used = ',' -%}
+
+  {%- capture related_cards -%}
+    {%- for rel in rel_source.products limit: 8 -%}
+      {%- assign rel_key = rel.id | prepend: ',' | append: ',' -%}
+      {%- unless rel.id == product.id or rel_used contains rel_key or rel_count >= 5 -%}
+        {% render 'product-card-mini', product: rel %}
+        {%- assign rel_count = rel_count | plus: 1 -%}
+        {%- assign rel_used = rel_used | append: rel.id | append: ',' -%}
+      {%- endunless -%}
+    {%- endfor -%}
+    {%- if rel_count < 5 -%}
+      {%- for rel in collections['all'].products limit: 24 -%}
+        {%- assign rel_key = rel.id | prepend: ',' | append: ',' -%}
+        {%- unless rel.id == product.id or rel_used contains rel_key or rel_count >= 5 -%}
+          {% render 'product-card-mini', product: rel %}
+          {%- assign rel_count = rel_count | plus: 1 -%}
+          {%- assign rel_used = rel_used | append: rel.id | append: ',' -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if related_cards contains 'ov-mini' -%}
+    <section class="ov-pd__related">
+      <div class="ov-pd__related-head">
+        <h2>You might also like</h2>
+        <a href="{{ rel_source.url | default: routes.all_products_collection_url }}">Shop all {{ rel_source.title | default: 'products' }}</a>
+      </div>
+      <div class="ov-mini-grid">{{ related_cards }}</div>
+    </section>
+  {%- endif -%}
+
+  <script type="application/json" data-pd-json>
+    {
+      "selected": {{ selected.id }},
+      "video": {{ product.metafields.custom.video_url | json }},
+      "images": [{% for image in product.images %}{{ image | image_url: width: 1000 | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "variants": [
+        {%- for v in product.variants -%}
+          {
+            "id": {{ v.id }},
+            "option1": {{ v.option1 | json }},
+            "price": {{ v.price }},
+            "compare": {{ v.compare_at_price | default: 0 }},
+            "available": {{ v.available | json }},
+            "image": {% if v.featured_image %}{{ v.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>

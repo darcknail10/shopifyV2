@@ -1,0 +1,135 @@
+{%- comment -%}
+  Main Banner 1: full-width slider, no gaps. Every 3 Photo blocks make one slide of square photos; a Wide image block
+  is a slide on its own (2000x768 photo, its header + sub-text sit in the colored panel on the right).
+  Every 3s the next slide enters: photo slides wipe in, wide slides stack in like cards. No dots or arrows.
+{%- endcomment -%}
+{%- assign per = 3 -%}
+{%- assign total = 0 -%}{%- assign cnt = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'wide' -%}{%- assign total = total | plus: 1 -%}{%- assign cnt = 0 -%}
+  {%- else -%}
+    {%- if cnt == 0 -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
+    {%- assign cnt = cnt | plus: 1 | modulo: per -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="ov-tiles" data-section-id="{{ section.id }}" data-tiles aria-roledescription="carousel" aria-label="Featured products">
+  {%- comment -%} One caption per slide from the Captions setting: "Header|Sub-text" per line. Captions share one grid cell so the band keeps the tallest height. {%- endcomment -%}
+  {%- assign caps = section.settings.captions | newline_to_br | split: '<br />' -%}
+  {%- if section.settings.captions != blank -%}
+  <div class="ov-tiles__head" aria-live="polite">
+    {%- for c in caps -%}
+      {%- assign parts = c | split: '|' -%}
+      {%- assign h = parts[0] | strip -%}
+      {%- if h == blank -%}{%- continue -%}{%- endif -%}
+      <div class="ov-tiles__cap{% if forloop.first %} is-active{% endif %}" data-cap>
+        <h2>{{ h }}</h2>
+        {%- assign sub = parts[1] | strip -%}
+        {%- if sub != blank -%}<p>{{ sub }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- endif %}
+  <div class="ov-tiles__viewport">
+    <div class="ov-tiles__track">
+      {%- assign cnt = 0 -%}{%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign link = block.settings.url | default: section.settings.url | default: '/collections/all' -%}
+        {%- if block.type == 'wide' -%}
+          {%- if cnt > 0 -%}</div>{%- assign cnt = 0 -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          <div class="ov-tiles__slide ov-tiles__slide--wide" role="group" aria-roledescription="slide" aria-label="{{ n }} of {{ total }}">
+            <a class="ov-tiles__wide" href="{{ link }}" style="--panel: {{ block.settings.panel_bg }}; --panel-fg: {{ block.settings.panel_fg }};" {{ block.shopify_attributes }}>
+              <img src="{{ block.settings.image | asset_url }}" alt="{{ block.settings.alt | escape }}" width="2000" height="768" loading="{% if n == 1 %}eager{% else %}lazy{% endif %}">
+              {%- if block.settings.heading != blank -%}
+                <div class="ov-tiles__panel"><h3>{{ block.settings.heading }}</h3>{%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}</div>
+              {%- endif -%}
+            </a>
+          </div>
+        {%- else -%}
+          {%- if cnt == 0 -%}{%- assign n = n | plus: 1 -%}<div class="ov-tiles__slide" role="group" aria-roledescription="slide" aria-label="{{ n }} of {{ total }}">{%- endif -%}
+          <a class="ov-tiles__item" href="{{ link }}" {{ block.shopify_attributes }}>
+            <img src="{{ block.settings.image | asset_url }}" alt="{{ block.settings.alt | escape }}" width="900" height="900" loading="{% if n == 1 %}eager{% else %}lazy{% endif %}">
+          </a>
+          {%- assign cnt = cnt | plus: 1 -%}
+          {%- if cnt == per -%}</div>{%- assign cnt = 0 -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if cnt > 0 -%}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Every 3s the next slide enters on top of the current one. Kettle slides (3 photos) wipe in left to right, one photo after
+     another; wide slides deal in like a card landing on the stack while the old card sinks back. After the last slide it carries
+     on into the first. Keeps going on hover; pauses only while a slide link has keyboard focus, during a touch, and while the tab
+     is hidden; swipe on phones. */
+  (function () {
+    var root = document.querySelector('[data-section-id="{{ section.id }}"][data-tiles]');
+    if (!root) return;
+    var caps = root.querySelectorAll('[data-cap]'), slides = root.querySelectorAll('.ov-tiles__slide');
+    var n = slides.length, cur = 0, paused = false, timer, flip = false;
+    slides[0].classList.add('is-cur', 'is-in');
+    if (n < 2) return;
+    function go(i) {
+      i = (i + n) % n;
+      if (i === cur) return;
+      var next = slides[i], card = next.classList.contains('ov-tiles__slide--wide');
+      slides.forEach(function (s) { s.classList.remove('is-cur', 'is-prev', 'is-in', 'fx-wipe', 'fx-card', 'fx-rtl'); });
+      flip = !flip;                                                          /* alternate: left to right, then right to left */
+      slides[cur].classList.add('is-prev', card ? 'fx-card' : 'fx-wipe');   /* the old slide stays underneath; sinks back for a card */
+      void next.offsetWidth;                                                 /* restart the entrance animation */
+      next.classList.add('is-cur', 'is-in', card ? 'fx-card' : 'fx-wipe');
+      if (!flip) { next.classList.add('fx-rtl'); slides[cur].classList.add('fx-rtl'); }
+      cur = i;
+      caps.forEach(function (c, j) { c.classList.toggle('is-active', j === cur); }); /* re-adding the class replays the fade-up */
+    }
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, 3000); }
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - x0; paused = false;
+      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    restart();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Main Banner 1",
+  "settings": [
+    { "type": "paragraph", "content": "Every 3 Photo blocks make one slide. A Wide image block is a slide on its own." },
+    { "type": "textarea", "id": "captions", "label": "Captions (one line per slide)", "info": "Header|Sub-text — line 1 is slide 1, line 2 is slide 2, and so on." },
+    { "type": "text", "id": "url", "label": "Default link for every photo", "default": "/collections/all/bpa-free-kettles" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Photo",
+      "settings": [
+        { "type": "text", "id": "image", "label": "Image file (theme asset)", "info": "e.g. kettle-tile-1.webp" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "url", "label": "Link (optional)", "info": "Leave blank to use the default link." }
+      ]
+    },
+    {
+      "type": "wide",
+      "name": "Wide image",
+      "settings": [
+        { "type": "text", "id": "image", "label": "Image file (theme asset)", "info": "2000x768, colored panel on the right third, e.g. banner1-kitchen.webp" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "url", "label": "Link (optional)", "info": "Leave blank to use the default link." },
+        { "type": "text", "id": "heading", "label": "Panel header" },
+        { "type": "text", "id": "text", "label": "Panel sub-header" },
+        { "type": "color", "id": "panel_bg", "label": "Panel color", "default": "#993332", "info": "Shown behind the text on phones, where it sits under the photo." },
+        { "type": "color", "id": "panel_fg", "label": "Panel text color", "default": "#ffffff" }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [{ "name": "Main Banner 1" }]
+}
+{% endschema %}

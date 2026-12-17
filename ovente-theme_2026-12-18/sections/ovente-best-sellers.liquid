@@ -1,0 +1,64 @@
+{%- comment -%}
+  The home page only scans the first 250 products for the "Current Best Seller" tag (Liquid's paginate cap), so with
+  no collection picked, theme.js re-requests this section from the tag page /collections/all/current-best-seller
+  (Section Rendering API). There `collection` is already filtered to the tag, so every tagged product is listed.
+  The "Product tag" setting picks which tag (default Current Best Seller); the ProntoFill page uses it with "prontofill".
+{%- endcomment -%}
+{%- assign tag_h = section.settings.tag | default: 'current best seller' | handleize -%}
+{%- assign limit = section.settings.limit | default: 16 -%}
+{%- assign tag_page = false -%}
+{%- if collection and current_tags.size > 0 -%}{%- assign tag_page = true -%}{%- endif -%}
+{%- assign col = section.settings.collection -%}
+{%- if col == blank -%}{%- assign col = collections['all'] -%}{%- endif -%}
+<section class="ov-best" data-section-id="{{ section.id }}"{% if section.settings.collection == blank and tag_page == false %} data-best-src="{{ routes.all_products_collection_url }}/{{ tag_h }}?section_id=ovente-best-sellers"{% endif %}>
+  <div class="ov-container">
+    <div class="ov-best__head">
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ov-pager ov-best__stage" data-pager="4" data-pager-mobile="swipe">
+      <button type="button" class="ov-iconbtn ov-pager__arrow ov-pager__arrow--prev" data-page-dir="-1" aria-label="Previous products">{% render 'icon', name: 'arrow-left' %}</button>
+      <button type="button" class="ov-iconbtn ov-pager__arrow ov-pager__arrow--next" data-page-dir="1" aria-label="Next products">{% render 'icon', name: 'arrow-right' %}</button>
+      {%- comment -%} Phones: the row swipes; these fades + arrows only mark the side that still has cards (theme.css / initPagers). {%- endcomment -%}
+      <span class="ov-best__hint ov-best__hint--prev" data-hint="-1" aria-hidden="true" hidden>&#8249;</span>
+      <span class="ov-best__hint ov-best__hint--next" data-hint="1" aria-hidden="true" hidden>&#8250;</span>
+    <div class="ov-pager__viewport">
+    <div class="ov-pager__grid ov-best__grid" aria-live="polite">
+      {%- assign shown = 0 -%}
+      {%- if tag_page -%}
+        {%- for product in collection.products limit: limit -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- paginate col.products by 250 -%}
+          {%- for product in col.products -%}
+            {%- assign hit = false -%}
+            {%- for t in product.tags -%}{%- assign th = t | handleize -%}{%- if th == tag_h -%}{%- assign hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+            {%- unless hit -%}{%- continue -%}{%- endunless -%}
+            {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- endpaginate -%}
+      {%- endif -%}
+    </div>
+    </div>
+    </div>
+    {%- if shown == 0 -%}
+      <p style="color: var(--muted)">Tag products "{{ section.settings.tag | default: 'Current Best Seller' }}" to show them here.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Best sellers",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best Sellers" },
+    { "type": "text", "id": "tag", "label": "Product tag", "default": "Current Best Seller", "info": "Shows the products with this tag, e.g. prontofill." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Falls back to all products if empty." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 16, "step": 1, "default": 16 }
+  ],
+  "presets": [{ "name": "Best sellers" }]
+}
+{% endschema %}

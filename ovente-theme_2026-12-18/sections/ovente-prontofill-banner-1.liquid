@@ -1,0 +1,34 @@
+{%- comment -%}
+  Prontofill_banner1: "Why we created ProntoFill" story, text left + 16:9 looping video right, photo as fallback (media under the text on phones).
+{%- endcomment -%}
+<section class="ov-pf1" aria-labelledby="pf1-{{ section.id }}">
+  <div class="ov-pf1__text">
+    {%- if section.settings.eyebrow != blank -%}<span class="ov-pf1__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+    <h2 id="pf1-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {{ section.settings.body }}
+  </div>
+  <div class="ov-pf1__media">
+    {%- if section.settings.video != blank -%}
+      <video src="{{ section.settings.video | asset_url }}" poster="{{ section.settings.video | replace: '.mp4', '-video.webp' | asset_url }}" width="1280" height="720" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="{{ section.settings.alt | escape }}" onloadedmetadata="if(this.currentTime<.3)this.currentTime=.3"></video>
+    {%- else -%}
+      <img src="{{ section.settings.image | asset_url }}" alt="{{ section.settings.alt | escape }}" width="1000" height="1000" loading="lazy" decoding="async">
+    {%- endif -%}
+    {%- if section.settings.show_mark -%}<img class="ov-pf1__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" aria-hidden="true" width="40" height="21">{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Prontofill_banner1",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why we created ProntoFill®" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Filling a kettle shouldn't be a hassle." },
+    { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Open the lid, tilt it under the faucet, splash your hands, reach over the steam. We heard it for years, so in 2019 we redesigned the lid.</p><p><strong>ProntoFill®</strong>, our patented easy-fill technology, lets you fill right through the lid without opening it.</p>" },
+    { "type": "text", "id": "image", "label": "Photo file (theme asset)", "default": "prontofill-banner1.webp", "info": "Square photo, e.g. 1000x1000." },
+    { "type": "text", "id": "video", "label": "Video file (theme asset)", "default": "prontofill-banner1.mp4", "info": "16:9 looping clip (e.g. 1280x720); replaces the photo. A .webp named <name>-video.webp is the still before it plays. Clear to show the photo." },
+    { "type": "text", "id": "alt", "label": "Photo alt text", "default": "Water pouring straight through the ProntoFill® lid of an OVENTE stainless steel kettle" },
+    { "type": "checkbox", "id": "show_mark", "label": "Show OVENTE mark on the photo", "default": true }
+  ],
+  "presets": [{ "name": "Prontofill_banner1" }]
+}
+{% endschema %}

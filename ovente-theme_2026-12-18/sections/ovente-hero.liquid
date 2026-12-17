@@ -1,0 +1,35 @@
+<section class="ov-hero" data-section-id="{{ section.id }}">
+  {%- comment -%} The hero is video only; this gives the homepage its one H1 for screen readers, search engines and AI agents. {%- endcomment -%}
+  <h1 class="ov-visually-hidden">{{ shop.name }} – Kitchen &amp; Home Appliances</h1>
+  {%- assign src = section.settings.video_url -%}
+  {%- unless src contains '//' or src == blank -%}{%- assign src = src | asset_url -%}{%- endunless -%}{%- comment -%} a plain file name = theme asset {%- endcomment -%}
+  {%- if src != blank -%}
+    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"
+      {% if section.settings.poster != blank %}poster="{{ section.settings.poster | image_url: width: 1600 }}"{% endif %}>
+      <source src="{{ src }}" type="video/mp4">
+    </video>
+  {%- elsif section.settings.poster != blank -%}
+    <img class="ov-hero__img" src="{{ section.settings.poster | image_url: width: 2000 }}" alt="" loading="eager" width="2000" height="1000">
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "info": "A theme asset file name (e.g. hero-video.mp4) or a full video URL. Plays muted on a loop with no controls.",
+      "default": "https://ovente-landing-page-v5.ai.studio/ovente-video.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster / fallback image"
+    }
+  ],
+  "presets": [{ "name": "Hero video" }]
+}
+{% endschema %}

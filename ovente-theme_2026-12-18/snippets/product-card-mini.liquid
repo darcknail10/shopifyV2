@@ -1,0 +1,41 @@
+{%- comment -%}
+  Mini card for the "You might also like" row in the product modal.
+  Params: product
+{%- endcomment -%}
+{%- assign first_variant = product.variants.first -%}
+{%- assign model = product.metafields.custom.model | default: first_variant.sku -%}
+<article class="ov-mini">
+  <a class="ov-mini__img" href="{{ product.url }}" data-quickview="{{ product.url }}">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title | escape }}" width="300" height="300" loading="lazy">
+    {%- endif -%}
+  </a>
+  {%- if model != blank -%}<span class="ov-mini__model">{{ model }}</span>{%- endif -%}
+  <a class="ov-mini__name" href="{{ product.url }}" data-quickview="{{ product.url }}">{{ product.title }}</a>
+  {%- if product.metafields.custom.rating != blank -%}
+    <span class="ov-mini__rate">&#9733; {{ product.metafields.custom.rating }}{% if product.metafields.custom.review_count != blank %} ({{ product.metafields.custom.review_count }}){% endif %}</span>
+  {%- endif -%}
+  {%- if product.options_with_values.first.name == 'Finish' and product.variants.size > 1 -%}
+    <div class="ov-mini__dots">
+      {%- for value in product.options_with_values.first.values limit: 6 -%}
+        {%- capture hex %}{%- assign mv = product.variants | where: 'option1', value | first -%}{% render 'swatch-color', name: value, sku: mv.sku %}{% endcapture -%}
+        <i style="background: {{ hex }}" title="{{ value | escape }}"></i>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+  <div class="ov-mini__foot">
+    <span class="ov-price">
+      {%- assign pv = product.variants.first -%}{%- comment -%} Shopify Price of the first listed variant, same as the product modal {%- endcomment -%}
+      {{ pv.price | money }}
+      {%- if pv.compare_at_price > pv.price -%}<s>{{ pv.compare_at_price | money }}</s>{%- endif -%}
+    </span>
+    <span class="ov-card__actions">
+      <button type="button" class="ov-iconbtn ov-wish" data-wish="{{ product.handle }}" aria-label="Add to wishlist">{% render 'icon', name: 'heart' %}</button>
+      {%- if product.variants.size > 1 -%}
+        <button type="button" class="ov-iconbtn" data-quickview="{{ product.url }}" aria-label="Choose options">{% render 'icon', name: 'cart' %}</button>
+      {%- else -%}
+        <button type="button" class="ov-iconbtn" data-quick-add="{{ first_variant.id }}" aria-label="Add to cart" {% unless first_variant.available %}disabled{% endunless %}>{% render 'icon', name: 'cart' %}</button>
+      {%- endif -%}
+    </span>
+  </div>
+</article>

@@ -1,0 +1,145 @@
+{%- comment -%}
+  Filter on chosen sub-category pages: a red "Filter" tab hangs from the bottom of the banner; clicking it slides the
+  filter section down over the products (the bar keeps the tab's height, so the page never shifts). The tab shows how
+  many filters are on.
+  Price uses Shopify's own storefront price filter (filter.v.price.gte / .lte); Shopify allows one price range at a time.
+  Other groups come from collection.filters (set up in Shopify's Search & Discovery app), so new filters appear here on their own.
+  Sorting by price/capacity is done in main-collection.liquid from what each card shows.
+  Choices that would show no products are grayed out: Shopify counts the filter groups itself; the price ranges are
+  counted here over the cards the page shows (hidden_list products left out). While a price range is on, the page's
+  products are already price-filtered, so the script reads the counts from the same page without the price filter.
+{%- endcomment -%}
+<div class="ov-ftb" id="ov-price" data-ftb>
+  <button type="button" class="ov-ftb__tab" aria-expanded="false" aria-controls="ov-ftb-drawer" data-ftb-tab>
+    <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2h16M4 7h10M7 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filter
+  </button>
+  <div class="ov-ftb__drawer" id="ov-ftb-drawer" inert data-ftb-drawer>
+    <div class="ov-ftb__clip">
+      <div class="ov-ftb__inner ov-container">
+        <div class="ov-ftb__bar">
+          <div class="ov-ftb__chips" data-ftb-chips>
+            {%- for f in collection.filters -%}{%- if f.type == 'price_range' -%}{%- continue -%}{%- endif -%}
+              {%- for v in f.active_values -%}<a class="ov-ftb__chip" href="{{ v.url_to_remove }}#ov-price" aria-label="Remove {{ v.label | escape }}">{{ v.label }} <span aria-hidden="true">×</span></a>{%- endfor -%}
+            {%- endfor -%}
+          </div>
+          <a class="ov-ftb__clear" href="{{ request.path }}#ov-price" data-ftb-clear hidden>Clear all</a>
+        </div>
+        {%- comment -%} A div, not a label: a dropdown inside a label can get the click twice in Chrome and close as soon as it opens. {%- endcomment -%}
+        <div class="ov-ftb__sort"><span id="ov-ftb-sort-label">Sort by</span>
+            <select data-ftb-sort aria-labelledby="ov-ftb-sort-label">
+              <option value="manual">Featured</option>
+              <option value="price-ascending">Price: low to high</option>
+              <option value="price-descending">Price: high to low</option>
+              <option value="capacity">Capacity</option>
+            </select>
+          </div>
+        {%- comment -%} The form is display: contents, so Price sits under the chips (choices in a row) and the other groups under Sort by. {%- endcomment -%}
+        <form class="ov-ftb__groups" data-ftb-form>
+          <fieldset class="ov-ftb__price">
+            <legend>Price</legend>
+            {%- assign ranges = '0-25|Under $25,25-50|$25 – $50,50-100|$50 – $100' | split: ',' -%}
+            {%- assign price_on = false -%}
+            {%- for f in collection.filters -%}{%- if f.type == 'price_range' and f.min_value.value != nil or f.type == 'price_range' and f.max_value.value != nil -%}{%- assign price_on = true -%}{%- endif -%}{%- endfor -%}
+            {%- assign hidden = hidden_list | split: ',' -%}
+            {%- assign n0 = 0 -%}{%- assign n1 = 0 -%}{%- assign n2 = 0 -%}
+            {%- paginate collection.products by 250 -%}
+              {%- for product in collection.products -%}
+                {%- assign skip = false -%}
+                {%- for t in hidden -%}{%- if product.tags contains t -%}{%- assign skip = true -%}{%- endif -%}{%- endfor -%}
+                {%- if skip or product.title contains 'Heater' -%}{%- continue -%}{%- endif -%}
+                {%- comment -%} Shopify matches a product when any variant's price is in the range (both ends included). {%- endcomment -%}
+                {%- assign a = false -%}{%- assign b = false -%}{%- assign c = false -%}
+                {%- for v in product.variants -%}
+                  {%- if v.price <= 2500 -%}{%- assign a = true -%}{%- endif -%}
+                  {%- if v.price >= 2500 and v.price <= 5000 -%}{%- assign b = true -%}{%- endif -%}
+                  {%- if v.price >= 5000 and v.price <= 10000 -%}{%- assign c = true -%}{%- endif -%}
+                {%- endfor -%}
+                {%- if a -%}{%- assign n0 = n0 | plus: 1 -%}{%- endif -%}
+                {%- if b -%}{%- assign n1 = n1 | plus: 1 -%}{%- endif -%}
+                {%- if c -%}{%- assign n2 = n2 | plus: 1 -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endpaginate -%}
+            {%- assign counts = n0 | append: ',' | append: n1 | append: ',' | append: n2 | split: ',' -%}
+            {%- for r in ranges -%}{%- assign rr = r | split: '|' -%}{%- assign n = counts[forloop.index0] | plus: 0 -%}
+              {%- if price_on -%}
+                <label><input type="radio" name="price" value="{{ rr[0] }}"> {{ rr[1] }} <span data-ftb-n></span></label>
+              {%- else -%}
+                <label{% if n == 0 %} class="is-empty"{% endif %}><input type="radio" name="price" value="{{ rr[0] }}" data-n="{{ n }}"{% if n == 0 %} disabled{% endif %}> {{ rr[1] }} <span>({{ n }})</span></label>
+              {%- endif -%}
+            {%- endfor -%}
+          </fieldset>
+          {%- for f in collection.filters -%}
+            {%- if f.type == 'price_range' -%}{%- continue -%}{%- endif -%}
+            <fieldset>
+              <legend>{{ f.label }}</legend>
+              {%- for v in f.values -%}
+                <label{% if v.count == 0 and v.active == false %} class="is-empty"{% endif %}><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> {{ v.label }} <span>({{ v.count }})</span></label>
+              {%- endfor -%}
+            </fieldset>
+          {%- endfor -%}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var bar = document.querySelector('[data-ftb]');
+    if (!bar || bar.__ready) return;
+    bar.__ready = true;
+    var form = bar.querySelector('[data-ftb-form]'), tab = bar.querySelector('[data-ftb-tab]'), drawer = bar.querySelector('[data-ftb-drawer]');
+    var q = new URLSearchParams(location.search), g = q.get('filter.v.price.gte'), l = q.get('filter.v.price.lte');
+    var sort = bar.querySelector('[data-ftb-sort]');
+    sort.value = q.get('sort_by') || 'price-ascending';
+    function go(p) { p.delete('page'); var s = p.toString(); location.href = location.pathname + (s ? '?' + s : '') + '#ov-price'; }
+    function setOpen(open) { bar.classList.toggle('is-open', open); tab.setAttribute('aria-expanded', open); drawer.inert = !open; }
+    tab.addEventListener('click', function () { setOpen(!bar.classList.contains('is-open')); });
+
+    /* Price: tick the matching range and show it as a chip. */
+    if (g != null || l != null) {
+      var key = (g || 0) + '-' + (l || ''), r = form.querySelector('input[name="price"][value="' + key + '"]');
+      if (r) r.checked = true;
+      var label = l == null ? '$' + g + ' and up' : (g == null || +g === 0) ? 'Under $' + l : '$' + g + ' – $' + l;
+      var chip = document.createElement('a'); chip.className = 'ov-ftb__chip'; chip.setAttribute('aria-label', 'Remove ' + label);
+      var p = new URLSearchParams(location.search); p.delete('filter.v.price.gte'); p.delete('filter.v.price.lte'); p.delete('page');
+      chip.href = location.pathname + (p.toString() ? '?' + p : '') + '#ov-price';
+      chip.innerHTML = label + ' <span aria-hidden="true">×</span>';
+      bar.querySelector('[data-ftb-chips]').prepend(chip);
+      /* The products here are already price-filtered: get the range counts from the same page without the price filter. */
+      fetch(chip.href.split('#')[0]).then(function (res) { return res.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        form.querySelectorAll('input[name="price"]').forEach(function (inp) {
+          var src = doc.querySelector('input[name="price"][value="' + inp.value + '"]');
+          var n = src ? +src.getAttribute('data-n') : NaN;
+          if (isNaN(n)) return;
+          inp.parentNode.querySelector('[data-ftb-n]').textContent = '(' + n + ')';
+          if (n === 0 && !inp.checked) { inp.disabled = true; inp.parentNode.classList.add('is-empty'); }
+        });
+      }).catch(function () {});
+    }
+    var clear = bar.querySelector('[data-ftb-clear]');
+    if (bar.querySelector('.ov-ftb__chip')) clear.hidden = false;
+    if (q.get('sort_by')) clear.href = location.pathname + '?sort_by=' + encodeURIComponent(q.get('sort_by')) + '#ov-price';
+
+    /* The section overlays the products, so it starts closed; the tab shows how many filters are on. */
+    var on = bar.querySelectorAll('.ov-ftb__chip').length;
+    if (on) { var badge = document.createElement('span'); badge.className = 'ov-ftb__badge'; badge.textContent = on; badge.setAttribute('aria-label', on + (on === 1 ? ' filter on' : ' filters on')); tab.appendChild(badge); }
+    document.addEventListener('click', function (e) { if (bar.classList.contains('is-open') && !bar.contains(e.target)) setOpen(false); });
+
+    /* Any change applies straight away (keeps the current sort). */
+    form.addEventListener('change', function () {
+      var p = new URLSearchParams();
+      if (q.get('sort_by')) p.set('sort_by', q.get('sort_by'));
+      new FormData(form).forEach(function (v, k) {
+        if (k !== 'price') { p.append(k, v); return; }
+        var a = v.split('-');
+        if (+a[0] > 0) p.set('filter.v.price.gte', a[0]);
+        if (a[1]) p.set('filter.v.price.lte', a[1]);
+      });
+      go(p);
+    });
+    sort.addEventListener('change', function () { var p = new URLSearchParams(location.search); p.set('sort_by', this.value); go(p); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('is-open')) { setOpen(false); tab.focus(); } });
+  })();
+</script>

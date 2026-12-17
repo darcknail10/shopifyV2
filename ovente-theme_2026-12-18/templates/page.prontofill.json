@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+/* ProntoFill® page (/pages/prontofill): video hero, story, ProntoFill kettles carousel, clip, how it works, benefits, routine, shop CTA. */
+{
+  "sections": {
+    "hero": {
+      "type": "ovente-prontofill-hero",
+      "settings": {}
+    },
+    "prontofill_banner1": {
+      "type": "ovente-prontofill-banner-1",
+      "settings": {}
+    },
+    "prontofill_banner2": {
+      "type": "ovente-prontofill-banner-2",
+      "settings": {}
+    },
+    "prontofill_banner3": {
+      "type": "ovente-prontofill-banner-3",
+      "settings": {}
+    },
+    "prontofill_banner4": {
+      "type": "ovente-prontofill-banner-4",
+      "settings": {}
+    },
+    "prontofill_banner5": {
+      "type": "ovente-prontofill-banner-5",
+      "settings": {}
+    },
+    "prontofill_banner6": {
+      "type": "ovente-prontofill-banner-6",
+      "settings": {}
+    },
+    "prontofill_kettles": {
+      "type": "ovente-best-sellers",
+      "settings": {
+        "heading": "Shop ProntoFill® Kettles",
+        "tag": "prontofill",
+        "collection": "",
+        "limit": 16
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "prontofill_banner1",
+    "prontofill_kettles",
+    "prontofill_banner2",
+    "prontofill_banner3",
+    "prontofill_banner4",
+    "prontofill_banner5",
+    "prontofill_banner6"
+  ]
+}

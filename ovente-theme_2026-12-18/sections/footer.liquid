@@ -1,0 +1,110 @@
+{%- assign logo_src = 'ovente-logo.webp' | asset_url -%}
+<footer class="ov-footer">
+  <div class="ov-container">
+    <div class="ov-footer__grid">
+      <div class="ov-footer__brand">
+        {%- if logo_src != blank -%}<img src="{{ logo_src }}" alt="{{ shop.name | escape }}" width="230" height="30">{%- endif -%}
+        {%- if section.settings.blurb != blank -%}<p>{{ section.settings.blurb }}</p>{%- endif -%}
+        {%- if section.settings.brand_links != blank -%}
+          <ul class="ov-footer__brandlinks">
+            {%- assign lines = section.settings.brand_links | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}
+              {%- assign parts = line | strip | split: '|' -%}
+              {%- if parts.size >= 2 -%}<li><a href="{{ parts[1] | strip }}">{%- assign ic = parts[2] | strip -%}{%- if ic != blank -%}{% render 'icon', name: ic %}{%- endif -%}{{ parts[0] | strip }}</a></li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.title }}</h4>
+          {%- case block.type -%}
+            {%- when 'links' -%}
+              <ul>
+                {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign parts = line | strip | split: '|' -%}
+                  {%- if parts.size >= 2 -%}
+                    <li><a href="{{ parts[1] | strip }}">{%- assign ic = parts[2] | strip -%}{%- if ic != blank -%}{% render 'icon', name: ic %}{%- endif -%}{{ parts[0] | strip }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- when 'contact' -%}
+              <ul>
+                {%- assign lines = block.settings.lines | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign l = line | strip -%}
+                  {%- assign lp = l | split: '|' -%}
+                  {%- if lp.size >= 2 -%}<li><a href="{{ lp[1] | strip }}">{%- assign ic = lp[2] | strip -%}{%- if ic != blank -%}{% render 'icon', name: ic %}{%- endif -%}{{ lp[0] | strip }}</a></li>
+                  {%- elsif l != blank -%}<li>{{ l }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="ov-footer__bar">
+      <span>{{ section.settings.copyright }}</span>
+      <nav aria-label="Legal">
+        {%- assign lines = section.settings.legal_links | newline_to_br | split: '<br />' -%}
+        {%- for line in lines -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size >= 2 -%}<a href="{{ parts[1] | strip }}">{{ parts[0] | strip }}</a>{%- endif -%}
+        {%- endfor -%}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "blurb",
+      "label": "Brand blurb",
+      "default": "Ovente is a premiere US home & kitchen appliance brand dedicated to bringing modern design, rapid performance, and long-lasting quality to everyday living."
+    },
+    {
+      "type": "textarea",
+      "id": "brand_links",
+      "label": "Links under the logo",
+      "info": "One per line: Label|/url"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright line",
+      "default": "© 2026 Ovente. All Rights Reserved. www.ovente.com"
+    },
+    {
+      "type": "textarea",
+      "id": "legal_links",
+      "label": "Legal links",
+      "info": "One per line: Label|/url",
+      "default": "Privacy Policy|/policies/privacy-policy\nTerms of Service|/policies/terms-of-service\nAccessibility|/pages/accessibility"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Links" },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "One per line: Label|/url" }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Contact" },
+        { "type": "textarea", "id": "lines", "label": "Lines", "info": "One per line" }
+      ]
+    }
+  ]
+}
+{% endschema %}

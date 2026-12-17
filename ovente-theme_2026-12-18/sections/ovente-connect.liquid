@@ -1,0 +1,46 @@
+<section class="ov-connect" data-section-id="{{ section.id }}">
+  <div class="ov-container">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="ov-social">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.url != blank -%}
+          <a href="{{ block.settings.url }}" target="_blank" rel="noopener" aria-label="{{ block.settings.platform | capitalize }}" {{ block.shopify_attributes }}>
+            {% render 'icon', name: block.settings.platform %}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Connect with us",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Connect With Us" }
+  ],
+  "blocks": [
+    {
+      "type": "social",
+      "name": "Social link",
+      "settings": [
+        {
+          "type": "select",
+          "id": "platform",
+          "label": "Platform",
+          "options": [
+            { "value": "facebook", "label": "Facebook" },
+            { "value": "youtube", "label": "YouTube" },
+            { "value": "twitter", "label": "X / Twitter" },
+            { "value": "instagram", "label": "Instagram" }
+          ],
+          "default": "facebook"
+        },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Connect with us" }]
+}
+{% endschema %}

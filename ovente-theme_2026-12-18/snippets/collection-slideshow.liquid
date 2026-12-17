@@ -1,0 +1,114 @@
+{%- comment -%}
+  Category banner slideshow. `rows` = textarea, one slide per line: tag|image-file|Header|Tagline[|position].
+  Optional position (tablet/desktop): top, top-right or bottom-right. Default is bottom-left.
+  Only rows whose tag matches `tag` are shown. One slide = static banner (no dots/arrows); 2+ = auto-advancing.
+{%- endcomment -%}
+{%- assign all_rows = rows | newline_to_br | split: '<br />' -%}
+{%- assign total = 0 -%}
+{%- for row in all_rows -%}{%- assign k = row | split: '|' | first | strip -%}{%- if k == tag -%}{%- assign total = total | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<div class="ov-slides" data-slides aria-roledescription="carousel" aria-label="{{ label | escape }}">
+  {%- assign n = 0 -%}
+  {%- for row in all_rows -%}
+    {%- assign cols = row | split: '|' -%}
+    {%- assign k = cols[0] | strip -%}
+    {%- if k != tag -%}{%- continue -%}{%- endif -%}
+    {%- assign file = cols[1] | strip -%}
+    {%- assign n = n | plus: 1 -%}
+    {%- assign pos = cols[4] | strip -%}
+    <div class="ov-slide{% if n == 1 %} is-active{% endif %}{% if pos != blank %} ov-slide--{{ pos | handleize }}{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ n }} of {{ total }}">
+      {%- if file contains '.mp4' -%}
+        <video src="{{ file | asset_url }}" poster="{{ file | replace: '.mp4', '.webp' | asset_url }}" width="2000" height="1116" autoplay muted loop playsinline preload="{% if n == 1 %}auto{% else %}metadata{% endif %}" disablepictureinpicture aria-hidden="true"></video>
+      {%- elsif file == 'kettle-slide-all.webp' or file == 'slide-coffee-tea.webp' or file == 'cooking-slide-all.webp' or file == 'blend-slide-all.webp' or file == 'serve-slide-all.webp' or file == 'mirror-slide-all.webp' or file == 'wallmirror-slide-all.webp' -%}
+        {%- comment -%} Hover banners: hovering a product fades in its "on"/filled cut-out (kettle-on-N / coffee-on-N / cooking-on-N / blend-on-N.webp).
+          Each entry: file,left%,top%,width% of the 2000x560 photo. Items further back come first so front items win overlaps. {%- endcomment -%}
+        {%- assign cta = nil -%}{%- assign cta_one = nil -%}{%- assign cta_x = nil -%}
+        {%- if file == 'kettle-slide-all.webp' -%}
+          {%- assign spots = 'kettle-on-1.webp,18.5,31.429,15.2|kettle-on-2.webp,31.8,30.357,14.55|kettle-on-3.webp,44.2,28.214,15.4|kettle-on-4.webp,57.5,28.214,14.7|kettle-on-5.webp,69.9,27.143,15.3' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Turn-On the Kettle' -%}{%- assign cta_x = '50' -%}{%- assign tap = 'Tap Kettle to turn it ON' -%}
+        {%- elsif file == 'cooking-slide-all.webp' -%}
+          {%- assign spots = 'cooking-on-1.webp,25.4,18.75,14.4|cooking-on-2.webp,37.8,19.286,11.65|cooking-on-3.webp,48.4,10.0,10.45|cooking-on-4.webp,57.4,30.357,12.95|cooking-on-5.webp,69.1,35.357,13.45|cooking-on-6.webp,22.5,61.786,17.15|cooking-on-7.webp,37.5,59.286,16.55|cooking-on-8.webp,52.2,54.464,15.95|cooking-on-9.webp,65.2,64.286,14.05' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Cook' -%}{%- assign cta_x = '52.5' -%}{%- assign tap = 'Tap an appliance to start cooking' -%}
+        {%- elsif file == 'blend-slide-all.webp' -%}
+          {%- assign spots = 'blend-on-1.webp,24.0,5.357,17.65|blend-on-3.webp,48.75,7.143,9.7|blend-on-2.webp,39.9,46.071,9.25|blend-on-5.webp,63.1,25.357,11.55' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Blend' -%}{%- assign cta_x = '49' -%}{%- assign tap = 'Tap an appliance to fill it' -%}
+        {%- elsif file == 'mirror-slide-all.webp' -%}
+          {%- assign spots = 'mirror-on-1.webp,31.0,7.5,15.05|mirror-on-2.webp,44.4,7.5,13.65|mirror-on-3.webp,56.5,6.429,14.45' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Light Up' -%}{%- assign cta_x = '50.5' -%}{%- assign tap = 'Tap a mirror to light it up' -%}
+        {%- elsif file == 'wallmirror-slide-all.webp' -%}
+          {%- assign spots = 'wallmirror-on-1.webp,30.8,7.5,15.35|wallmirror-on-2.webp,44.6,10.0,15.95|wallmirror-on-3.webp,58.8,8.214,16.45' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Light Up' -%}{%- assign cta_x = '52' -%}{%- assign tap = 'Tap a mirror to light it up' -%}
+        {%- elsif file == 'serve-slide-all.webp' -%}
+          {%- assign spots = 'serve-on-3.webp,45.8,10.357,11.35|serve-on-1.webp,22.6,21.429,13.35|serve-on-2.webp,56.5,50.0,25.15' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Serve' -%}{%- assign cta_x = '52' -%}{%- assign tap = 'Tap an item to turn it on' -%}
+        {%- else -%}
+          {%- assign spots = 'coffee-on-2.webp,38.3,0.893,12.55|coffee-on-4.webp,50.75,11.607,13.4|coffee-on-6.webp,65.9,4.464,10.85|coffee-on-1.webp,30.6,6.25,11.75|coffee-on-3.webp,45.5,12.143,13.05' | split: '|' -%}
+          {%- assign cta_one = 'Hover to Brew' -%}{%- assign tap = 'Tap a brewer to fill it' -%}
+        {%- endif -%}
+        {%- comment -%} cta = one label under every product; cta_one = a single label under the group centred at cta_x%. {%- endcomment -%}
+        <div class="ov-khover">
+          <img src="{{ file | asset_url }}" alt="" width="2000" height="560" fetchpriority="high">
+          {%- for s in spots -%}{%- assign p = s | split: ',' -%}
+          <img class="ov-khover__on" src="{{ p[0] | asset_url }}" alt="" tabindex="-1" style="left:{{ p[1] }}%;top:{{ p[2] }}%;width:{{ p[3] }}%">
+          {%- if cta -%}<span class="ov-khover__cta" style="left:{{ p[3] | divided_by: 2.0 | plus: p[1] }}%" aria-hidden="true">{{ cta }}</span>{%- endif -%}
+          {%- endfor -%}
+          {%- if cta_one -%}<span class="ov-khover__cta" style="left:{{ cta_x | default: '53.6' }}%;top:92%" aria-hidden="true">{{ cta_one }}</span>{%- endif -%}
+        </div>
+        <p class="ov-khover__tap" aria-hidden="true">{{ tap }}</p>
+      {%- else -%}
+        <img src="{{ file | asset_url }}" alt="" width="2000" height="1116"{% if n == 1 %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+      {%- endif -%}
+      <div class="ov-slide__text ov-container">
+        {%- if n == 1 -%}<h1>{{ cols[2] | strip }}</h1>{%- else -%}<h2>{{ cols[2] | strip }}</h2>{%- endif -%}
+        {%- assign tagline = cols[3] | strip -%}
+        {%- if tagline != blank -%}<p>{{ tagline }}</p>{%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+  <img class="ov-slides__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">
+  {%- if n > 1 %}
+  <button type="button" class="ov-slides__arrow ov-slides__arrow--prev" data-prev aria-label="Previous slide">{% render 'icon', name: 'arrow-left' %}</button>
+  <button type="button" class="ov-slides__arrow ov-slides__arrow--next" data-next aria-label="Next slide">{% render 'icon', name: 'arrow-right' %}</button>
+  <div class="ov-slides__dots">
+    {%- for i in (1..n) -%}<button type="button" data-dot="{{ forloop.index0 }}" aria-label="Go to slide {{ i }}"{% if i == 1 %} aria-current="true"{% endif %}></button>{%- endfor -%}
+  </div>
+  {%- endif %}
+</div>
+
+<script>
+  /* Every 5s the current slide slides out left while the next slides in from the right. Pauses on hover/touch/focus. */
+  document.querySelectorAll('[data-slides]').forEach(function (root) {
+    var slides = root.querySelectorAll('.ov-slide'), dots = root.querySelectorAll('[data-dot]');
+    if (slides.length < 2) return;
+    var cur = 0, busy = false, paused = false, timer;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var opts = { duration: calm ? 500 : 800, easing: 'cubic-bezier(.65,0,.35,1)' };
+    function go(next, dir) {
+      if (busy || next === cur) return;
+      busy = true;
+      var a = slides[cur], b = slides[next];
+      b.classList.add('is-active');
+      var out = calm ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-dir * 100) + '%)' }];
+      var inn = calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateX(' + (dir * 100) + '%)' }, { transform: 'translateX(0)' }];
+      b.animate(inn, opts);
+      a.animate(out, opts).onfinish = function () { a.classList.remove('is-active'); busy = false; };
+      dots[cur].removeAttribute('aria-current'); dots[next].setAttribute('aria-current', 'true');
+      cur = next;
+    }
+    function step(dir) { go((cur + dir + slides.length) % slides.length, dir); }
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden) step(1); }, 5000); }
+    root.querySelector('[data-next]').addEventListener('click', function () { step(1); restart(); });
+    root.querySelector('[data-prev]').addEventListener('click', function () { step(-1); restart(); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { go(i, i > cur ? 1 : -1); restart(); }); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - x0; paused = false;
+      if (Math.abs(dx) > 40) { step(dx < 0 ? 1 : -1); restart(); }
+    });
+    restart();
+  });
+</script>

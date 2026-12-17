@@ -1,0 +1,489 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "ovente-scroll-tour",
+      "settings": {
+        "video": "home-tour.mp4",
+        "length": 8,
+        "headline": "Step inside the OVENTE home",
+        "cue": "Scroll to explore"
+      }
+    },
+    "categories": {
+      "type": "ovente-categories",
+      "blocks": {
+        "cat1": {
+          "type": "category",
+          "settings": {
+            "title": "Electric Kettle",
+            "text": "Discover our premium range of electric kettles engineered for rapid boiling, LED illumination, and precise temperature control to brew the perfect cup every morning.",
+            "link": "/collections/all/kettles",
+            "image_url": "cat-electric-kettle.webp"
+          }
+        },
+        "cat2": {
+          "type": "category",
+          "settings": {
+            "title": "Coffee & Tea",
+            "text": "Craft barista-quality coffee and artisanal loose-leaf teas with high-precision French presses, conical burr grinders, and temperature-controlled pour-over kettles.",
+            "link": "/collections/all/coffee",
+            "image_url": "cat-coffee-tea.webp"
+          }
+        },
+        "cat3": {
+          "type": "category",
+          "settings": {
+            "title": "Burner",
+            "text": "High-efficiency single and double induction burners and cast-iron cooktops offering rapid heating, flame-free temperature precision, and portable culinary power.",
+            "link": "/collections/all/burners",
+            "image_url": "cat-burner.webp"
+          }
+        },
+        "cat4": {
+          "type": "category",
+          "settings": {
+            "title": "Panini - Sandwich Maker",
+            "text": "Create cafe-style pressed paninis, artisan sandwiches, and grilled favorites with non-stick dual heating plates, floating hinges, and easy-clean surfaces.",
+            "link": "/collections/all/grills",
+            "image_url": "cat-panini.webp"
+          }
+        },
+        "cat5": {
+          "type": "category",
+          "settings": {
+            "title": "Bakeware",
+            "text": "Bring out the best in every roast, stew, and homemade pizza with durable ceramic baking dishes, cast iron cookware, and oven-to-table essentials built for even heat and easy cleanup.",
+            "link": "/collections/all/bakeware",
+            "image_url": "cat-bakeware.webp"
+          }
+        },
+        "cat6": {
+          "type": "category",
+          "settings": {
+            "title": "Vacuums",
+            "text": "Keep your floors and living spaces immaculately clean with lightweight bagless stick vacuums, multi-layer HEPA filtration, and versatile attachments.",
+            "link": "/collections/all/vacuums",
+            "image_url": "cat-vacuums.webp"
+          }
+        },
+        "cat7": {
+          "type": "category",
+          "settings": {
+            "title": "Fans",
+            "text": "Circulate fresh, whisper-quiet air throughout your home with high-velocity oscillating tower fans, whole-room air circulators, and customizable speed settings.",
+            "link": "/collections/all/fans",
+            "image_url": "cat-fans.webp"
+          }
+        },
+        "cat8": {
+          "type": "category",
+          "settings": {
+            "title": "Mirrors",
+            "text": "Elevate your daily grooming and beauty routine with ultra-bright dual-sided LED vanity mirrors featuring 360-degree rotation and precision magnification.",
+            "link": "/collections/all/mirrors",
+            "image_url": "cat-mirrors.webp"
+          }
+        }
+      },
+      "block_order": [
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4",
+        "cat5",
+        "cat6",
+        "cat7",
+        "cat8"
+      ],
+      "settings": {
+        "heading": "Our Products",
+        "subheading": "Discover our complete collection of premium kitchen and home appliances, designed to elevate your everyday living."
+      }
+    },
+    "best": {
+      "type": "ovente-best-sellers",
+      "settings": {
+        "heading": "Best Sellers",
+        "collection": "",
+        "limit": 16
+      }
+    },
+    "mv": {
+      "type": "ovente-main-banner-1",
+      "blocks": {
+        "tile1": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-1.webp",
+            "alt": "Ovente 1.8L electric kettle in White",
+            "url": ""
+          }
+        },
+        "tile2": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-2.webp",
+            "alt": "Ovente 1.8L electric kettle in Red",
+            "url": ""
+          }
+        },
+        "tile3": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-3.webp",
+            "alt": "Ovente 1.8L electric kettle in Black",
+            "url": ""
+          }
+        },
+        "tile4": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-4.webp",
+            "alt": "Ovente 1.8L electric kettle in Green",
+            "url": ""
+          }
+        },
+        "tile5": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-5.webp",
+            "alt": "Ovente 1.8L electric kettle in Mint",
+            "url": ""
+          }
+        },
+        "tile6": {
+          "type": "tile",
+          "settings": {
+            "image": "kettle-tile-6.webp",
+            "alt": "Ovente 1.8L electric kettle in Pink",
+            "url": ""
+          }
+        },
+        "wide_kitchen": {
+          "type": "wide",
+          "settings": {
+            "image": "banner1-kitchen.webp",
+            "alt": "Ovente kitchen appliances on a counter: kettle, slow cooker, fryer, sandwich maker, grill, hand blender and burner",
+            "url": "/collections/all",
+            "heading": "FROM KETTLE TO GRILL",
+            "text": "One kitchen. Endless ways to cook.",
+            "panel_bg": "#993332",
+            "panel_fg": "#ffffff"
+          }
+        },
+        "wide_beauty": {
+          "type": "wide",
+          "settings": {
+            "image": "banner1-beauty.webp",
+            "alt": "Ovente lighted mirrors, hair dryer, curling wand, massage gun and heated blanket on a vanity",
+            "url": "/collections/all/mirrors",
+            "heading": "YOUR DAILY RITUAL, ELEVATED",
+            "text": "Mirror-ready mornings. Cozy, restful nights.",
+            "panel_bg": "#dab080",
+            "panel_fg": "#3d2a14"
+          }
+        },
+        "wide_home": {
+          "type": "wide",
+          "settings": {
+            "image": "banner1-home.webp",
+            "alt": "Ovente vacuum, steam mop, duster, fan, cooler bag, humidifier lamp and blankets in a living room",
+            "url": "/collections/all/home",
+            "heading": "COMFORT STARTS AT HOME",
+            "text": "Fresh floors, easy breezes and warm evenings.",
+            "panel_bg": "#4c7f3e",
+            "panel_fg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "tile1",
+        "tile2",
+        "tile3",
+        "tile4",
+        "tile5",
+        "tile6",
+        "wide_kitchen",
+        "wide_beauty",
+        "wide_home"
+      ],
+      "settings": {
+        "url": "/collections/all/bpa-free-kettles",
+        "captions": "BPA-Free KP413 Series|Hot water in a hurry! 1500W of bubbly power, dressed to impress in terrific teal.\nFill Easy. Pour Happy.|Boil, click, chill! Auto shut-off and boil-dry protection keep your tea time drama-free.\nEVERY MEAL, COVERED|From the first brew to the final bite.\nGLOW, STYLE, RESET|Everything for your best look, and your best recovery.\nA CLEANER, COZIER HOME|Tidy up, cool down and settle in."
+      }
+    },
+    "mv2": {
+      "type": "ovente-main-banner-2",
+      "blocks": {
+        "vision": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "heading": "Hot, Golden, Irresistible.",
+            "text": "Perfect fries and crispy bites, every time.",
+            "button_label": "EXPLORE NOW",
+            "button_url": "/collections/all/fryers",
+            "banner_video": "main-banner-2.mp4",
+            "image_url": "vision-kettles.webp",
+            "reverse": false
+          }
+        }
+      },
+      "block_order": [
+        "vision"
+      ],
+      "settings": {}
+    },
+    "mv4": {
+      "type": "ovente-main-banner-4",
+      "settings": {
+        "video": "main-banner-4-reel.mp4"
+      }
+    },
+    "reviews": {
+      "type": "ovente-reviews",
+      "blocks": {
+        "rev1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "The Blue LED light is hypnotic & boils super fast!",
+            "body": "I bought the Ovente KG83 Glass Kettle 2 years ago and it still boils a full pot of water in under 4 minutes! The blue light ring looks amazing in the morning when my kitchen is dim. Zero plastic smell or taste.",
+            "author": "Sarah Jenkins",
+            "location": "Austin, TX",
+            "product": "Glass Electric Kettle (KG83B)",
+            "helpful": "142"
+          }
+        },
+        "rev2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "Game changer for my daily pour-over coffee ritual",
+            "body": "The temperature control kettle keeps my water at exactly 195°F for pour-overs. Having precise temperature presets without guessing has completely elevated my morning coffee routine.",
+            "author": "Marcus Vance",
+            "location": "Seattle, WA",
+            "product": "Stainless Steel Temp Control Kettle (KS88S)",
+            "helpful": "89"
+          }
+        },
+        "rev3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "7QT Air Fryer fits a whole chicken easily!",
+            "body": "Super easy to clean and cooks french fries to perfection with barely a drizzle of olive oil. The digital touch controls are super intuitive even for non-techy cooks.",
+            "author": "Elena Rostova",
+            "location": "Chicago, IL",
+            "product": "7-Quart Digital Air Fryer (AF500B)",
+            "helpful": "64"
+          }
+        },
+        "rev4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "headline": "Double induction burner saved our kitchen remodel!",
+            "body": "We were remodeling our kitchen for 3 months and used this Ovente induction burner on our patio table every single night. Heats cast iron pans faster than my old gas stove!",
+            "author": "David Chen",
+            "location": "San Francisco, CA",
+            "product": "Double Induction Cooktop (BGI102S)",
+            "helpful": "110"
+          }
+        }
+      },
+      "block_order": [
+        "rev1",
+        "rev2",
+        "rev3",
+        "rev4"
+      ],
+      "settings": {
+        "eyebrow": "VERIFIED CUSTOMER EXPERIENCES",
+        "heading": "Loved in",
+        "heading_highlight": "Millions of Homes.",
+        "subheading": "Real feedback from home chefs, coffee enthusiasts, and daily tea drinkers."
+      }
+    },
+    "connect": {
+      "type": "ovente-connect",
+      "blocks": {
+        "s1": {
+          "type": "social",
+          "settings": {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/"
+          }
+        },
+        "s2": {
+          "type": "social",
+          "settings": {
+            "platform": "youtube",
+            "url": "https://www.youtube.com/"
+          }
+        },
+        "s3": {
+          "type": "social",
+          "settings": {
+            "platform": "twitter",
+            "url": "https://x.com/"
+          }
+        },
+        "s4": {
+          "type": "social",
+          "settings": {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "Connect With Us"
+      }
+    },
+    "faq": {
+      "type": "ovente-faq",
+      "blocks": {
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the warranty on Ovente products?",
+            "answer": "Ovente electric kettles come with a 2-year limited warranty, and all other Ovente products come with a 1-year limited warranty, from the original date of purchase. This warranty covers defects in materials and workmanship under normal use."
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I clean my Ovente electric kettle?",
+            "answer": "To descale your kettle, mix a solution of equal parts water and white vinegar. Boil the solution, let it sit for an hour, then rinse thoroughly. Wipe the exterior with a damp cloth."
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy replacement parts?",
+            "answer": "Replacement parts such as filters, carafes, and blades can be purchased directly from our website under the 'Accessories & Parts' section."
+          }
+        },
+        "faq4": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the ProntoFill™ technology?",
+            "answer": "ProntoFill™ is our patented technology that allows you to fill your electric kettle directly through the lid without opening or removing it, making the process faster, easier, and safer."
+          }
+        },
+        "faq5": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I register my product?",
+            "answer": "You can register your product on our website by navigating to the Support page and clicking on 'Product Registration'. You will need your model number and purchase receipt."
+          }
+        }
+      },
+      "block_order": [
+        "faq1",
+        "faq2",
+        "faq3",
+        "faq4",
+        "faq5"
+      ],
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      }
+    },
+    "mv3": {
+      "type": "ovente-main-banner-3",
+      "blocks": {
+        "coming-soon": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "",
+            "heading": "OVENTE Smokeless Indoor Grill",
+            "text": "Real BBQ flavor indoors, year-round. Virtually smoke-free.",
+            "button_label": "SHOP NOW",
+            "button_url": "/products/sgr85",
+            "banner_video": "main-banner-3.mp4",
+            "image_url": "",
+            "reverse": false
+          }
+        }
+      },
+      "block_order": [
+        "coming-soon"
+      ],
+      "settings": {}
+    },
+    "mv5": {
+      "type": "ovente-main-banner-5",
+      "settings": {
+        "video": "main-banner-5.mp4"
+      }
+    },
+    "mv6": {
+      "type": "ovente-main-banner-6",
+      "blocks": {
+        "prontofill": {
+          "type": "image",
+          "settings": {
+            "image": "main-banner-6-prontofill.webp",
+            "alt": "Ovente ProntoFill electric kettle being filled from the tap with the lid on",
+            "url": "/collections/all/prontofill"
+          }
+        },
+        "aircrisp": {
+          "type": "image",
+          "settings": {
+            "image": "main-banner-6-aircrisp.webp",
+            "alt": "Ovente AirCrisp rapid-crisp air fryer basket full of crispy fried chicken",
+            "url": "/collections/all/fryers"
+          }
+        },
+        "freeblend": {
+          "type": "image",
+          "settings": {
+            "image": "main-banner-6-freeblend.webp",
+            "alt": "Ovente FreeBlend cordless rechargeable immersion blender blending soup in a glass bowl",
+            "url": "/collections/all/hand-blenders"
+          }
+        }
+      },
+      "block_order": [
+        "prontofill",
+        "aircrisp",
+        "freeblend"
+      ],
+      "settings": {
+        "label": "Featured product lines"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "best",
+    "mv",
+    "mv2",
+    "mv3",
+    "mv5",
+    "mv4",
+    "mv6",
+    "reviews",
+    "connect",
+    "faq"
+  ]
+}

@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "info": {
+          "type": "links",
+          "settings": {
+            "title": "Ovente Information",
+            "links": "My Account|/account|user\nShipping & Delivery|/pages/customer-service#shipping\nReturns & Replacements|/pages/customer-service#returns\nWarranty|/pages/customer-service#warranty|shield\nCalifornia AB 1200|/pages/california-ab-1200"
+          }
+        },
+        "warranty": {
+          "type": "links",
+          "settings": {
+            "title": "Warranty Steps",
+            "links": "1. Register Your Product|/pages/warranty-registration|award\n2. Provide Proof of Purchase|/pages/warranty-registration\n3. Request for Repair/Replacement|/pages/contact"
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Company Information",
+            "lines": "Call Us: 1 (855) 926-2626\nText Us: +1 (213) 955-4545\nSales: +1 (310) 815-1555\nMonday to Friday\n8:00 AM - 4:30 PM PST\n10940 Wilshire Blvd. #710 Los Angeles, CA 90024"
+          }
+        },
+        "email": {
+          "type": "contact",
+          "settings": {
+            "title": "Email Us",
+            "lines": "For product-related concerns / warranty assistance: support@ovente.com\nFor all other concerns: cs@ovente.com\nContact Us|/pages/contact|mail"
+          }
+        }
+      },
+      "block_order": ["info", "warranty", "contact", "email"],
+      "settings": {
+        "brand_links": "About Us|/pages/about-us\nAdvanced Search|/search\nOrders and Returns|/pages/customer-service#returns\nCareers|/pages/careers\nAccessibility Statement|/pages/accessibility\nCustomer Support|/pages/contact|headset",
+        "blurb": "",
+        "copyright": "© 2026 OVENTE. All Rights Reserved.",
+        "legal_links": ""
+      }
+    }
+  },
+  "order": ["footer"]
+}

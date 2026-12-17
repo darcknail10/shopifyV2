@@ -1,0 +1,34 @@
+{%- comment -%}
+  Main Banner 6: 3 square photos edge to edge, no gaps (same as Main Banner 1 slide 1), one per Image block, each linking to its category.
+{%- endcomment -%}
+<section class="ov-mb6" aria-label="{{ section.settings.label | escape }}">
+  <div class="ov-mb6__row">
+      {%- for block in section.blocks -%}
+        <a class="ov-mb6__item" href="{{ block.settings.url | default: '/collections/all' }}" {{ block.shopify_attributes }}>
+          <img src="{{ block.settings.image | asset_url }}" alt="{{ block.settings.alt | escape }}" width="1000" height="1000" loading="lazy" decoding="async">
+        </a>
+      {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Banner 6",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section name for screen readers", "default": "Featured product lines" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "text", "id": "image", "label": "Image file (theme asset)", "info": "Square photo, 1000x1000, e.g. main-banner-6-prontofill.webp" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "url", "label": "Link", "default": "/collections/all" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Main Banner 6" }]
+}
+{% endschema %}

@@ -1,0 +1,286 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" data-mode="{{ settings.color_mode | default: 'light' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{% if settings.color_mode == 'dark' %}#0C0D0E{% else %}#FFFFFF{% endif %}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'app-icon-192.png' | asset_url }}">
+    {%- endif -%}
+    {%- comment -%} PWA: installable app ("Install" in Chrome/Edge, "Add to Home Screen" on iPhone). Manifest: templates/index.manifest.liquid {%- endcomment -%}
+    <link rel="manifest" href="{{ routes.root_url }}?view=manifest">
+    <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Ovente">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>
+      {%- if current_tags and template.name == 'collection' -%}{{- current_tags.first | replace: '-', ' ' | capitalize -}}{%- else -%}{{- page_title -}}{%- endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- comment -%} Fallback description for pages without one (home, tag pages, cart, search); main-collection refines tag pages. {%- endcomment -%}
+    {%- liquid
+      assign meta_desc = page_description
+      if meta_desc == blank
+        assign meta_desc = 'OVENTE kitchen and home appliances: electric kettles, coffee and tea makers, cooking, blending, serveware, home and beauty essentials.'
+        if current_tags and template.name == 'collection'
+          assign tag_words = current_tags.first | replace: '-', ' '
+          assign meta_desc = 'Shop OVENTE ' | append: tag_words | append: ' at the official OVENTE store. ' | append: meta_desc
+        endif
+      endif
+    -%}
+    <meta name="description" content="{{ meta_desc | escape }}">
+    {%- if template.name == 'index' -%}
+      {%- assign search_target = shop.url | append: routes.search_url | append: '?q={search_term_string}' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ shop.url | append: '/' | json }}{% if settings.logo != blank %}, "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}{% endif %} },
+            { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | append: '/' | json }},
+              "potentialAction": { "@type": "SearchAction", "target": {{ search_target | json }}, "query-input": "required name=search_term_string" } }
+          ]
+        }
+      </script>
+    {%- endif -%}
+
+    <meta property="og:site_name" content="{{ shop.name }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:description" content="{{ meta_desc | escape }}">
+
+    <script>
+      /* saved choice, else the visitor's device setting, else the theme setting */
+      try {
+        var m = localStorage.getItem('ov_mode');
+        if (m !== 'dark' && m !== 'light') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : null);
+        if (m) document.documentElement.setAttribute('data-mode', m);
+      } catch (e) {}
+    </script>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip-link" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <div class="ov-toast" data-toast role="status" aria-live="polite" hidden></div>
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.OV = {
+        moneyFormat: {{ shop.money_format | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartJs: {{ routes.cart_url | append: '.js' | json }}
+        },
+        strings: {
+          added: {{ 'general.added_to_cart' | t | json }},
+          close: {{ 'general.close' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {%- comment -%} UserWay accessibility widget {%- endcomment -%}
+    <script>
+      (function(d){
+        var s = d.createElement("script");
+        s.setAttribute("data-account", "NBamRGxGnI");
+        s.setAttribute("data-position", 5); /* 5 = bottom left */
+        s.setAttribute("src", "https://cdn.userway.org/widget.js");
+        (d.body || d.head).appendChild(s);
+      })(document);
+    </script>
+    <noscript>Please ensure Javascript is enabled for purposes of <a href="https://userway.org">website accessibility</a></noscript>
+
+    {%- comment -%}
+      Zendesk chat (bottom right). Key is set in Theme settings → Chat.
+      Our "Chat" pill loads Zendesk only when clicked, opens the chat window directly (no Help screen),
+      and comes back when the visitor closes the chat.
+    {%- endcomment -%}
+    {%- if settings.zendesk_key != blank -%}
+      <button type="button" class="ov-chat-btn" aria-label="Chat with Ovente support" data-zendesk-key="{{ settings.zendesk_key | strip | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M19.5 20a4 4 0 0 1-4 2H13"/></svg>
+        <span>Chat</span>
+      </button>
+      <script>
+        (function () {
+          var btn = document.querySelector('.ov-chat-btn');
+          if (!btn) return;
+          var key = btn.getAttribute('data-zendesk-key');
+          var label = btn.innerHTML;
+          function fail() {
+            btn.disabled = false; btn.innerHTML = label;
+            window.location.href = '/pages/contact';
+          }
+          /* Widget look and wording. Set here so it applies right away (Zendesk's own settings are cached).
+             Hours must match Zendesk Admin Center → Schedules (Mon–Fri 8:00am–4:30pm Pacific). */
+          var hours = 'Mon–Fri, 8:00am–4:30pm PT';
+          var greeting = 'Good day! How may I help you?';
+          /* Ovente logo for the chat avatar and the message-form header (square favicon preferred). */
+          var avatar = {%- if settings.favicon != blank -%}{{ settings.favicon | image_url: width: 96, height: 96 | prepend: 'https:' | json }}{%- elsif settings.logo != blank -%}{{ settings.logo | image_url: width: 96, height: 96, crop: 'center' | prepend: 'https:' | json }}{%- else -%}''{%- endif -%};
+          var concierge = { name: 'Ovente Support', title: { '*': hours } };
+          if (avatar) concierge.avatarPath = avatar;
+          window.zESettings = {
+            webWidget: {
+              color: { theme: '#9e2a2b' },
+              launcher: { chatLabel: { '*': 'Chat' }, label: { '*': 'Chat' } },
+              /* Note: don't add helpCenter/contactForm "suppress" here: with this account it stops the widget from opening at all.
+                 When agents are online the widget opens into live chat; when offline it shows the message form. */
+              contactForm: { title: { '*': greeting } },
+              chat: {
+                /* Red header bar shows the greeting; the row under it shows "Ovente Support" + hours with the Ovente logo. */
+                title: { '*': greeting },
+                concierge: concierge,
+                prechatForm: { greeting: { '*': greeting } },
+                offlineForm: { greeting: { '*': greeting + " We're offline right now. Our team is available " + hours + ". Leave a message and we'll reply by email the next business day." } }
+              }
+            }
+          };
+          /* Logged-in Shopify customer: pre-fill their name and email in the chat form (still editable). */
+          var customer = {%- if customer -%}{ name: {{ customer.name | json }}, email: {{ customer.email | json }} }{%- else -%}null{%- endif -%};
+          function open() {
+            /* Classic Web Widget (Zendesk Chat): open straight into live chat. Agents online = live chat; offline = leave a message. */
+            if (customer) {
+              try {
+                window.zE('webWidget', 'prefill', {
+                  name: { value: customer.name || '' },
+                  email: { value: customer.email || '' }
+                });
+              } catch (e) {}
+            }
+            /* Classic widget exposes zE.version / zE.activate; the newer Messaging widget does not.
+               Only call the API that matches, so the other one doesn't log console errors. */
+            if (isClassic()) {
+              try {
+                window.zE('webWidget', 'show');
+                window.zE('webWidget', 'open');
+                /* The iframe appears a moment after open: try a few times, then the observer keeps it in place. */
+                [0, 300, 800, 1500, 3000].forEach(function (ms) { setTimeout(function () { try { addSupportRow(); } catch (e) {} }, ms); });
+                if (!bound) {
+                  bound = true;
+                  /* When the visitor closes the chat, hide Zendesk's launcher and bring our pill back. */
+                  window.zE('webWidget:on', 'close', function () {
+                    try { window.zE('webWidget', 'hide'); } catch (e) {}
+                    btn.disabled = false; btn.innerHTML = label; btn.hidden = false;
+                  });
+                }
+              } catch (e) {}
+            } else {
+              /* Newer Zendesk Messaging widget, if the account is switched to it later. */
+              try { window.zE('messenger', 'open'); } catch (e) {}
+            }
+            btn.disabled = false; btn.innerHTML = label;
+            btn.hidden = true;
+          }
+          var bound = false;
+          /* The offline "leave a message" form only lets us set its title, so add the same
+             "logo + Ovente Support + hours" row the live chat shows, right under the red header.
+             The widget iframe is same-origin; we re-add the row whenever Zendesk re-renders. */
+          var watching = false;
+          function addSupportRow() {
+            var frame = document.getElementById('webWidget');
+            var doc = frame && frame.contentDocument;
+            if (!doc || !doc.body) return;
+            if (!watching) {
+              watching = true;
+              new MutationObserver(addSupportRow).observe(doc.body, { childList: true, subtree: true });
+            }
+            /* Only on the message form. Live chat already shows Zendesk's own "Ovente Support" row,
+               so if that is on screen, drop ours (the widget can switch views while open). */
+            var mine = doc.getElementById('ov-support-row');
+            var squash = function (s) { return (s || '').replace(/\s+/g, ''); };
+            var conciergeText = squash('Ovente Support' + hours);
+            var title = null, conciergeName = null, all = doc.body.querySelectorAll('h1, h2, div, span, strong');
+            for (var i = 0; i < all.length; i++) {
+              if (all[i].children.length !== 0 || (mine && mine.contains(all[i]))) continue;
+              var t = all[i].textContent.trim();
+              if (!title && t === greeting) title = all[i];
+              if (!conciergeName && t === 'Ovente Support') conciergeName = all[i];
+            }
+            var isChat = !!doc.querySelector('textarea[placeholder*="message" i]');
+            if (conciergeName || isChat) {
+              if (mine) mine.remove();
+              /* Live chat: hide Zendesk's own "Ovente Support / hours" row too (no setting for it).
+                 Walk up only while the block holds nothing but that name + hours, so chat messages are never hidden. */
+              if (conciergeName) {
+                var box = conciergeName, found = false;
+                while (box.parentElement && box.parentElement !== doc.body) {
+                  var pt = squash(box.parentElement.textContent);
+                  if (pt === conciergeText) { found = true; box = box.parentElement; }
+                  else if (pt === squash('Ovente Support')) { box = box.parentElement; }
+                  else break;
+                }
+                if (found && box.style.display !== 'none') box.style.display = 'none';
+              }
+              return;
+            }
+            if (mine || !title || !doc.querySelector('input[type="file"]')) return;
+            /* Walk up to the whole header bar: the last ancestor that does not contain the form. */
+            var header = title;
+            while (header.parentElement && header.parentElement !== doc.body &&
+                   !header.parentElement.querySelector('input, textarea')) header = header.parentElement;
+            var row = doc.createElement('div');
+            row.id = 'ov-support-row';
+            row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #e5e5e5;background:#fff;flex-shrink:0;';
+            row.innerHTML =
+              (avatar ? '<img alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;">' : '') +
+              '<div style="line-height:1.3;font-size:13px;color:#2f3941;"><strong style="display:block;">Ovente Support</strong><span style="color:#68737d;"></span></div>';
+            if (avatar) row.querySelector('img').src = avatar;
+            row.querySelector('span').textContent = hours;
+            header.parentNode.insertBefore(row, header.nextSibling);
+          }
+          function isClassic() {
+            return !!window.zE && (typeof window.zE.activate === 'function' || !!window.zE.version || !!window.zEACLoaded);
+          }
+          /* zE exists as soon as the snippet loads, but the classic markers appear a moment later.
+             Wait for them (up to ~4s) so we call the right API instead of leaving the "Help" launcher showing. */
+          function whenReady(cb) {
+            var tries = 0;
+            (function check() {
+              if (isClassic() || ++tries > 40) return cb();
+              setTimeout(check, 100);
+            })();
+          }
+          btn.addEventListener('click', function () {
+            if (window.zE) return whenReady(open);
+            btn.disabled = true;
+            btn.innerHTML = '<span class="ov-chat-btn__spin" aria-hidden="true"></span><span>Connecting…</span>';
+            var s = document.createElement('script');
+            s.id = 'ze-snippet';
+            s.src = 'https://static.zdassets.com/ekr/snippet.js?key=' + encodeURIComponent(key);
+            s.onerror = fail;
+            s.onload = function () {
+              var tries = 0;
+              (function wait() {
+                if (window.zE) return whenReady(open);
+                if (++tries > 50) return fail();
+                setTimeout(wait, 100);
+              })();
+            };
+            document.body.appendChild(s);
+          });
+        })();
+      </script>
+    {%- endif -%}
+  </body>
+</html>

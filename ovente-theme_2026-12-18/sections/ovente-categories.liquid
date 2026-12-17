@@ -1,0 +1,55 @@
+<section class="ov-cats" data-section-id="{{ section.id }}">
+  <div class="ov-cats__head">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+  <div class="ov-cats__row">
+  {%- for block in section.blocks -%}
+    {%- assign img = block.settings.image | image_url: width: 1200 -%}
+    {%- if block.settings.image == blank -%}{%- assign img = block.settings.image_url -%}{%- endif -%}
+    {%- unless img contains '//' or img == blank -%}{%- assign img = img | asset_url -%}{%- endunless -%}
+    <article class="ov-cat{% if forloop.first %} is-active{% endif %}{% if block.settings.link contains '/mirrors' or block.settings.link contains '/kettles' %} ov-cat--text-bottom{% endif %}" {{ block.shopify_attributes }}>
+      <a class="ov-cat__media" href="{{ block.settings.link | default: routes.all_products_collection_url }}" tabindex="-1" aria-hidden="true">
+        {%- if img != blank -%}<img src="{{ img }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="1200" height="700">{%- endif -%}
+        <span class="ov-cat__vtitle" aria-hidden="true">{{ block.settings.title }}</span>
+      </a>
+      <img class="ov-cat__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="80" height="42" aria-hidden="true">
+      <div class="ov-cat__body">
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+        <a class="ov-btn" href="{{ block.settings.link | default: routes.all_products_collection_url }}">View Products</a>
+      </div>
+    </article>
+  {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product categories",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Products" },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover our complete collection of premium kitchen and home appliances, designed to elevate your everyday living."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Category" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_url", "label": "Fallback image URL", "info": "Used when no image is picked." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Product categories" }]
+}
+{% endschema %}

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Big product card (Best Sellers carousel + collection grid).
+  Params: product
+{%- endcomment -%}
+{%- assign first_variant = product.variants.first -%}{%- comment -%} the first variant as listed in Shopify admin (its Price is the one shown) {%- endcomment -%}
+{%- assign model = product.metafields.custom.model | default: first_variant.sku -%}
+<article class="ov-card">
+  <div class="ov-card__media">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="450" loading="lazy">
+    {%- endif -%}
+    <button type="button" class="ov-card__quick" data-quickview="{{ product.url }}" aria-label="Quick view {{ product.title | escape }}">Quick View</button>
+    {%- comment -%} Finish colours as circles down the right of the photo, each linking to that variant. First 3 show; a "+N" button reveals the rest in the same column. {%- endcomment -%}
+    {%- if product.options_with_values.first.name == 'Finish' and product.variants.size > 1 -%}
+      <div class="ov-card__colors">
+        {%- for v in product.variants -%}
+          {%- capture hex %}{% render 'swatch-color', name: v.option1, sku: v.sku %}{% endcapture -%}
+          <a class="ov-card__color{% if forloop.index > 3 %} is-extra{% endif %}" href="{{ v.url }}" style="--c: {{ hex }}" title="{{ v.option1 | escape }}" aria-label="{{ product.title | escape }} – {{ v.option1 | escape }}"></a>
+        {%- endfor -%}
+        {%- if product.variants.size > 3 -%}<button type="button" class="ov-card__more" data-colors-more aria-label="Show {{ product.variants.size | minus: 3 }} more colors">+{{ product.variants.size | minus: 3 }}</button>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="ov-card__body">
+    <h3 class="ov-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- if model != blank -%}<p class="ov-card__sku">SKU-Number: {{ model }}</p>{%- endif -%}
+    <div class="ov-card__foot">
+      <span class="ov-price">{%- comment -%} Shopify Price of the first listed variant, same as the product modal opens on {%- endcomment -%}
+        {{ first_variant.price | money }}
+      </span>
+      <div class="ov-card__actions">
+        <button type="button" class="ov-iconbtn ov-wish" data-wish="{{ product.handle }}" aria-label="Add to wishlist">{% render 'icon', name: 'heart' %}</button>
+        {%- if product.variants.size > 1 -%}
+          <button type="button" class="ov-iconbtn" data-quickview="{{ product.url }}" aria-label="Choose options">{% render 'icon', name: 'cart' %}</button>
+        {%- else -%}
+          <button type="button" class="ov-iconbtn" data-quick-add="{{ first_variant.id }}" aria-label="Add to cart" {% unless first_variant.available %}disabled{% endunless %}>{% render 'icon', name: 'cart' %}</button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</article>

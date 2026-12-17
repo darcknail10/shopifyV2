@@ -1,0 +1,36 @@
+<section class="ov-cart" data-section-id="{{ section.id }}">
+  <h1 style="font-size:36px;font-weight:800;margin-bottom:24px">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p style="color: var(--muted)">{{ 'cart.empty' | t }}</p>
+    <p style="margin-top:20px"><a class="ov-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <table>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>{%- if item.image -%}<img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="72" height="72" loading="lazy">{%- endif -%}</td>
+              <td><a href="{{ item.url }}">{{ item.product.title }}</a>{% unless item.variant.title contains 'Default' %}<br><small style="color:var(--muted)">{{ item.variant.title }}</small>{% endunless %}</td>
+              <td><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity"></td>
+              <td>{{ item.final_line_price | money }}</td>
+              <td><a href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="ov-cart__foot">
+        <p><strong>{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</strong></p>
+        <div style="display:flex;gap:12px">
+          <button type="submit" name="update" class="ov-btn ov-btn--outline">{{ 'cart.update' | t }}</button>
+          <button type="submit" name="checkout" class="ov-btn">{{ 'cart.checkout' | t }}</button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Cart"
+}
+{% endschema %}

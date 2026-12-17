@@ -1,0 +1,23 @@
+{%- comment -%}
+  ProntoFill page hero: the same video banner as the ProntoFill category page (title top-left on tablet/desktop).
+{%- endcomment -%}
+<div class="ov-pbanner{% if section.settings.position != blank %} ov-pbanner--{{ section.settings.position }}{% endif %}">
+  <video src="{{ section.settings.video | asset_url }}" poster="{{ section.settings.video | replace: '.mp4', '.webp' | asset_url }}" width="2000" height="1116" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <img class="ov-pbanner__mark" src="{{ 'ovente-mark.svg' | asset_url }}" alt="" width="60" height="32" aria-hidden="true">
+  <div class="ov-pbanner__title ov-container"><h1>{{ section.settings.heading }}</h1>{% if section.settings.subtext != blank %}<p class="ov-pbanner__sub">{{ section.settings.subtext }}</p>{% endif %}</div>
+</div>
+
+{% schema %}
+{
+  "name": "ProntoFill hero",
+  "settings": [
+    { "type": "text", "id": "video", "label": "Video file (theme asset)", "default": "prontofill-video.mp4", "info": "A .webp with the same name is used as the still before it plays." },
+    { "type": "text", "id": "heading", "label": "Title", "default": "Prontofill®" },
+    { "type": "text", "id": "subtext", "label": "Tagline", "default": "Fill with the lid on. <br class=\"ov-br-desk\">That’s the ProntoFill® difference." },
+    { "type": "select", "id": "position", "label": "Text position (tablet/desktop)", "default": "top", "options": [
+      { "value": "", "label": "Bottom left" }, { "value": "top", "label": "Top left" }, { "value": "top-center", "label": "Top center" },
+      { "value": "top-right", "label": "Top right" }, { "value": "bottom-right", "label": "Bottom right" } ] }
+  ],
+  "presets": [{ "name": "ProntoFill hero" }]
+}
+{% endschema %}

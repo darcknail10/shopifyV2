@@ -1,0 +1,11 @@
+<section class="ov-404" data-section-id="{{ section.id }}">
+  <h1>404</h1>
+  <p style="color: var(--muted); margin: 12px 0 24px">That page could not be found.</p>
+  <a class="ov-btn" href="{{ routes.root_url }}">{{ 'cart.continue' | t }}</a>
+</section>
+
+{% schema %}
+{
+  "name": "404"
+}
+{% endschema %}
